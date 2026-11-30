@@ -1,23 +1,29 @@
 ---
-// Usługi jako schemat jednokreskowy (SPEC 5.3): czerwony przewód biegnie w dół,
-// każda usługa jest symbolem na przewodzie. Ruch opisany w SPEC 4.6.
+// Usługi jako schemat jednokreskowy z dwoma odpływami (SPEC 5.3): z jednej szyny
+// zasilającej wychodzą dwie grupy usług. Mobile: jeden przewód przez całą sekcję.
+// Desktop: pozioma szyna i dwa pionowe przewody, każdy z własnym uziemieniem.
+// Ruch opisany w SPEC 4.6.
 import ServiceSymbol from './ServiceSymbol.astro';
-import { services } from '../data/site';
+import { serviceGroups } from '../data/site';
+
+// Kolejność "podawania napięcia": zasilanie, potem grupa 1 (węzeł, pozycje,
+// uziemienie desktopowe), grupa 2 tak samo, na końcu uziemienie mobilne.
+const krokGrupy = (gi: number) => 1 + gi * 6;
+const opoznienie = (indeks: number) => `--d:${(indeks * 0.22).toFixed(2)}s`;
 ---
 
 <section id="uslugi" class="section">
   <div class="container-page">
-    <h2 class="t-h2">Od przyłącza do maszyny</h2>
+    <h2 class="t-h2">Zakres usług</h2>
     <p class="t-lead mt-5">
-      Zakres prac ułożony tak, jak płynie prąd: od zasilania budynku, przez rozdzielnicę i
-      instalację, po sterowanie i pomiary końcowe.
+      Wsparcie techniczne dla przemysłu i firm oraz usługi elektryczne dla domu i małego biznesu.
     </p>
 
     <div id="schemat" class="schemat relative mt-14">
-      <div class="przewod absolute" aria-hidden="true"></div>
+      <div class="przewod-mobile absolute lg:hidden" aria-hidden="true"></div>
 
-      <div class="grid grid-cols-[3.5rem_1fr] items-center gap-x-4 md:grid-cols-[4rem_1fr] md:gap-x-8">
-        <div class="sym flex justify-center py-2" style="--d:0s" aria-hidden="true">
+      <div class="grid grid-cols-[3.5rem_1fr] items-center gap-x-4 lg:grid-cols-[4rem_1fr] lg:gap-x-8">
+        <div class="sym flex justify-center" style={opoznienie(0)} aria-hidden="true">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 44" class="h-11 w-14 text-ink" fill="none" stroke-width="2" stroke-linecap="round">
             <line x1="28" y1="0" x2="28" y2="44" stroke="var(--color-faza)"></line>
             <line x1="21" y1="14" x2="35" y2="8" stroke="currentColor"></line>
@@ -28,29 +34,56 @@ import { services } from '../data/site';
         <p class="t-narrow text-[0.95rem] text-ink-3">zasilanie 230/400 V</p>
       </div>
 
-      <ol class="list-none">
-        {services.map((usluga, i) => (
-          <li class="grid grid-cols-[3.5rem_1fr] items-center gap-x-4 md:grid-cols-[4rem_1fr] md:gap-x-8">
-            <div class="sym flex justify-center py-2" style={`--d:${((i + 1) * 0.22).toFixed(2)}s`} aria-hidden="true">
-              <ServiceSymbol kind={usluga.symbol} />
-            </div>
-            <div class:list={['py-7', i > 0 && 'border-t border-line', 'md:grid md:grid-cols-[19rem_1fr] md:gap-8']}>
-              <h3 class="t-h3">{usluga.name}</h3>
+      <div class="szyna hidden lg:block" aria-hidden="true"></div>
+
+      <div class="grupy lg:grid lg:grid-cols-2 lg:items-start lg:gap-16">
+        {serviceGroups.map((grupa, gi) => (
+          <section class="grupa relative">
+            <div class="przewod-grupy absolute hidden lg:block" aria-hidden="true"></div>
+
+            <header class="grid grid-cols-[3.5rem_1fr] items-center gap-x-4 pt-8 lg:grid-cols-[4rem_1fr] lg:gap-x-8 lg:pt-6">
+              <div class="sym flex justify-center" style={opoznienie(krokGrupy(gi))} aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" class="h-14 w-14" fill="none" stroke-width="2" stroke-linecap="round">
+                  <line x1="28" y1="0" x2="28" y2="56" stroke="var(--color-faza)"></line>
+                  <circle cx="28" cy="28" r="5" fill="var(--color-faza)"></circle>
+                </svg>
+              </div>
               <div>
-                <p class="mt-3 md:mt-0">{usluga.text}</p>
-                <ul class="inline-list t-narrow mt-3 text-[0.95rem] text-wire-soft">
-                  {usluga.jobs.map((praca) => (
-                    <li>{praca}</li>
-                  ))}
-                </ul>
+                <h3 class="t-h3">{grupa.name}</h3>
+                <p class="t-narrow mt-1 text-[0.95rem] text-ink-3">{grupa.note}</p>
+              </div>
+            </header>
+
+            <ul class="list-none">
+              {grupa.items.map((pozycja, i) => (
+                <li class="grid grid-cols-[3.5rem_1fr] items-center gap-x-4 lg:grid-cols-[4rem_1fr] lg:gap-x-8">
+                  <div class="sym flex justify-center" style={opoznienie(krokGrupy(gi) + 1 + i)} aria-hidden="true">
+                    <ServiceSymbol kind={pozycja.symbol} />
+                  </div>
+                  <div class:list={['py-6', i > 0 && 'border-t border-line']}>
+                    <h4 class="t-h3">{pozycja.name}</h4>
+                    <p class="mt-2">{pozycja.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <div class="hidden lg:grid lg:grid-cols-[4rem_1fr] lg:gap-x-8">
+              <div class="sym flex justify-center" style={opoznienie(krokGrupy(gi) + 5)} aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 44" class="h-11 w-14 text-ink" fill="none" stroke-width="2" stroke-linecap="round">
+                  <line x1="28" y1="0" x2="28" y2="20" stroke="var(--color-faza)"></line>
+                  <line x1="14" y1="20" x2="42" y2="20" stroke="currentColor"></line>
+                  <line x1="19" y1="27" x2="37" y2="27" stroke="currentColor"></line>
+                  <line x1="24" y1="34" x2="32" y2="34" stroke="currentColor"></line>
+                </svg>
               </div>
             </div>
-          </li>
+          </section>
         ))}
-      </ol>
+      </div>
 
-      <div class="grid grid-cols-[3.5rem_1fr] gap-x-4 md:grid-cols-[4rem_1fr] md:gap-x-8">
-        <div class="sym flex justify-center py-2" style="--d:1.54s" aria-hidden="true">
+      <div class="grid grid-cols-[3.5rem_1fr] gap-x-4 lg:hidden">
+        <div class="sym flex justify-center" style={opoznienie(13)} aria-hidden="true">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 44" class="h-11 w-14 text-ink" fill="none" stroke-width="2" stroke-linecap="round">
             <line x1="28" y1="0" x2="28" y2="20" stroke="var(--color-faza)"></line>
             <line x1="14" y1="20" x2="42" y2="20" stroke="currentColor"></line>
@@ -64,19 +97,13 @@ import { services } from '../data/site';
 </section>
 
 <style>
-  /* Przewód: 2 px czerwieni przez środek kolumny symboli, od zasilania do uziemienia. */
-  .przewod {
+  /* Mobile: jeden przewód 2 px przez środek kolumny symboli (56 px), całą sekcję. */
+  .przewod-mobile {
     top: 0;
     bottom: 0;
     width: 2px;
     left: calc(1.75rem - 1px);
     background-color: var(--color-faza);
-  }
-
-  @media (min-width: 48rem) {
-    .przewod {
-      left: calc(2rem - 1px);
-    }
   }
 
   /* Pola symboli mają tło sekcji, więc przerywają przewód tam, gdzie stoi symbol. */
@@ -85,10 +112,35 @@ import { services } from '../data/site';
     align-self: center;
   }
 
+  @media (min-width: 64rem) {
+    /* Pozioma szyna 2 px: od przewodu grupy 1 do przewodu grupy 2. */
+    .szyna {
+      height: 2px;
+      background-color: var(--color-faza);
+      margin-left: calc(2rem - 1px);
+      width: calc(50% + 2rem + 2px);
+    }
+
+    /* Pionowy przewód grupy: od szyny do własnego uziemienia. */
+    .przewod-grupy {
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      left: calc(2rem - 1px);
+      background-color: var(--color-faza);
+    }
+  }
+
   /* Ruch (SPEC 4.6): klasę .is-live dodaje dopiero JS, więc bez JS schemat jest narysowany. */
-  .schemat.is-live .przewod {
+  .schemat.is-live .przewod-mobile,
+  .schemat.is-live .przewod-grupy {
     transform-origin: top;
-    animation: rysowanie-przewodu 1.7s cubic-bezier(0.25, 0.6, 0.35, 1) both;
+    animation: rysowanie-pion 1.7s cubic-bezier(0.25, 0.6, 0.35, 1) both;
+  }
+
+  .schemat.is-live .szyna {
+    transform-origin: left;
+    animation: rysowanie-poziom 0.5s ease-out both;
   }
 
   .schemat.is-live .sym {
@@ -96,12 +148,21 @@ import { services } from '../data/site';
     animation-delay: var(--d, 0s);
   }
 
-  @keyframes rysowanie-przewodu {
+  @keyframes rysowanie-pion {
     from {
       transform: scaleY(0);
     }
     to {
       transform: scaleY(1);
+    }
+  }
+
+  @keyframes rysowanie-poziom {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
     }
   }
 
@@ -115,7 +176,9 @@ import { services } from '../data/site';
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .schemat.is-live .przewod,
+    .schemat.is-live .przewod-mobile,
+    .schemat.is-live .przewod-grupy,
+    .schemat.is-live .szyna,
     .schemat.is-live .sym {
       animation: none;
     }

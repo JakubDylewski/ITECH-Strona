@@ -4,7 +4,7 @@ import '@fontsource-variable/archivo/wdth.css';
 import archivoLatin from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import archivoLatinExt from '@fontsource-variable/archivo/files/archivo-latin-ext-wdth-normal.woff2?url';
 import '../styles/global.css';
-import { site, services, faq, towns, home } from '../data/site';
+import { site, serviceGroups, faq, towns, home } from '../data/site';
 
 interface Props {
   title?: string;
@@ -39,10 +39,15 @@ const jsonLd = {
       telephone: site.phoneE164,
       image: ogImage.href,
       description: site.description,
+      email: site.email,
       founder: {
         '@type': 'Person',
         name: site.owner,
         honorificPrefix: site.ownerTitle,
+        hasCredential: {
+          '@type': 'EducationalOccupationalCredential',
+          name: 'Świadectwo kwalifikacyjne SEP G1: eksploatacja i dozór do 1 kV',
+        },
       },
       address: {
         '@type': 'PostalAddress',
@@ -57,17 +62,21 @@ const jsonLd = {
         ...towns.map((t) => ({ '@type': 'City', name: t.name })),
       ],
       taxID: site.nip.replaceAll('-', ''),
-      knowsAbout: services.map((s) => s.name),
+      knowsAbout: serviceGroups.flatMap((g) => g.items.map((i) => i.name)),
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: site.name,
-        itemListElement: services.map((s) => ({
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: s.name,
-            description: s.text,
-          },
+        itemListElement: serviceGroups.map((g) => ({
+          '@type': 'OfferCatalog',
+          name: g.name,
+          itemListElement: g.items.map((i) => ({
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: i.name,
+              description: i.text,
+            },
+          })),
         })),
       },
     },

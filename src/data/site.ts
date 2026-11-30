@@ -1,6 +1,7 @@
 // Jedno źródło prawdy dla treści strony ITECH.
 // Stąd biorą dane: sekcje strony, meta tagi i dane strukturalne (schema.org).
 // Zmiana telefonu, usług czy miejscowości = zmiana tylko w tym pliku.
+// Treści usług i wyróżników pochodzą od klienta (30.11.2026), patrz SPEC.md sekcja 14.
 
 export const site = {
   // false = strona ma "noindex" (etap podglądu dla klienta).
@@ -12,14 +13,13 @@ export const site = {
 
   brand: 'ITECH',
   name: 'ITECH Usługi elektrotechniczne',
-  legalName: 'ITECH Usługi Elektrotechniczne Ireneusz Bykowski',
+  legalName: 'ITECH Usługi elektrotechniczne Ireneusz Bykowski',
   owner: 'Ireneusz Bykowski',
   ownerTitle: 'mgr inż.',
 
   phone: '504 408 171',
   phoneE164: '+48504408171',
-  // Publiczny e-mail: zostaw pusty, dopóki klient nie poda adresu do pokazania na stronie.
-  email: '',
+  email: 'ireneuszbykowski@o2.pl',
 
   street: 'ul. Dzieci Polskich 1 m. 45',
   postalCode: '97-200',
@@ -27,11 +27,12 @@ export const site = {
   region: 'łódzkie',
   nip: '773-170-82-66',
   regon: '101442317',
-  radiusKm: 30,
 
-  title: 'Elektryk Tomaszów Mazowiecki – ITECH Usługi elektrotechniczne',
+  credential: 'SEP G1: eksploatacja i dozór do 1 kV, pomiary',
+
+  title: 'Elektryk i automatyk Tomaszów Mazowiecki – ITECH',
   description:
-    'Instalacje elektryczne, pomiary, rozdzielnice i automatyka w Tomaszowie Mazowieckim i okolicach. mgr inż. Ireneusz Bykowski, tel. 504 408 171.',
+    'Elektryk i automatyk z Tomaszowa Mazowieckiego: instalacje, rozdzielnice, usuwanie awarii, szafy sterownicze i serwis maszyn. SEP G1. Tel. 504 408 171.',
 };
 
 export const nav = [
@@ -43,72 +44,85 @@ export const nav = [
   { href: '#kontakt', label: 'Kontakt' },
 ];
 
-export type SymbolKind = 'zrodlo' | 'wylacznik' | 'rozgalezienie' | 'cewka' | 'zwarcie' | 'miernik';
+export type SymbolKind = 'cewka' | 'zwarcie' | 'wylacznik' | 'silnik' | 'rozgalezienie' | 'lampa';
 
-// Kolejność = droga prądu: od zasilania do pomiarów końcowych.
-export const services: {
+// Zakres usług w dwóch grupach, tak jak podał klient.
+// name = krótka nazwa (nagłówek), text = brzmienie klienta.
+export const serviceGroups: {
   id: string;
-  symbol: SymbolKind;
   name: string;
-  text: string;
-  jobs: string[];
+  note: string;
+  items: { symbol: SymbolKind; name: string; text: string }[];
 }[] = [
   {
-    id: 'zasilanie',
-    symbol: 'zrodlo',
-    name: 'Zasilanie i przyłącza',
-    text: 'Doprowadzenie zasilania do budynku, hali, maszyny albo placu budowy. Przekroje przewodów i zabezpieczenia dobieram do rzeczywistego obciążenia.',
-    jobs: ['wewnętrzne linie zasilające', 'gniazda siłowe 400 V', 'zasilanie maszyn i urządzeń'],
+    id: 'przemysl',
+    name: 'Dla przemysłu i firm',
+    note: 'Współpraca B2B',
+    items: [
+      {
+        symbol: 'cewka',
+        name: 'Utrzymanie ruchu',
+        text: 'Wsparcie działów utrzymania ruchu.',
+      },
+      {
+        symbol: 'zwarcie',
+        name: 'Awarie maszyn i linii',
+        text: 'Diagnostyka i usuwanie awarii elektrycznych maszyn i linii produkcyjnych.',
+      },
+      {
+        symbol: 'wylacznik',
+        name: 'Szafy sterownicze',
+        text: 'Prefabrykacja, montaż i modernizacja szaf sterowniczych.',
+      },
+      {
+        symbol: 'silnik',
+        name: 'Uruchamianie i relokacja maszyn',
+        text: 'Pomoc przy uruchamianiu i relokacji maszyn.',
+      },
+    ],
   },
   {
-    id: 'rozdzielnice',
-    symbol: 'wylacznik',
-    name: 'Rozdzielnice i zabezpieczenia',
-    text: 'Montaż nowych rozdzielnic i porządkowanie starych. Po zakończeniu prac każdy obwód jest opisany, a zabezpieczenia dobrane do instalacji.',
-    jobs: ['wymiana rozdzielnic', 'wyłączniki różnicowoprądowe', 'ochrona przeciwprzepięciowa'],
-  },
-  {
-    id: 'instalacje',
-    symbol: 'rozgalezienie',
-    name: 'Instalacje elektryczne',
-    text: 'Nowe instalacje w domach, mieszkaniach i lokalach oraz wymiana starych, także aluminiowych. Od ułożenia przewodów po osprzęt i oświetlenie.',
-    jobs: ['instalacje w nowych domach', 'modernizacje w mieszkaniach', 'oświetlenie wnętrz i posesji'],
-  },
-  {
-    id: 'automatyka',
-    symbol: 'cewka',
-    name: 'Automatyka i sterowanie',
-    text: 'Układy sterowania maszyn i urządzeń: od prostych układów stycznikowych po sterowniki PLC i falowniki. Buduję nowe szafy sterownicze i modyfikuję istniejące.',
-    jobs: ['szafy sterownicze', 'sterowniki PLC i falowniki', 'uruchomienia i przeróbki'],
-  },
-  {
-    id: 'awarie',
-    symbol: 'zwarcie',
-    name: 'Diagnostyka i usuwanie awarii',
-    text: 'Wybijające zabezpieczenia, zanik fazy, maszyna, która nie startuje. Przyczyny szukam pomiarami, a nie metodą prób, i usuwam ją na miejscu, jeśli to możliwe.',
-    jobs: ['lokalizacja uszkodzeń', 'naprawy instalacji', 'usterki układów sterowania'],
-  },
-  {
-    id: 'pomiary',
-    symbol: 'miernik',
-    name: 'Pomiary i przeglądy',
-    text: 'Pomiary odbiorcze nowych instalacji i pomiary okresowe istniejących. Wyniki przekazuję w protokole, którego wymaga zarządca, ubezpieczyciel albo odbiór budynku.',
-    jobs: ['pomiary ochronne', 'przeglądy okresowe', 'protokoły z pomiarów'],
+    id: 'dom',
+    name: 'Dla domu i małego biznesu',
+    note: 'Klienci prywatni i małe firmy',
+    items: [
+      {
+        symbol: 'rozgalezienie',
+        name: 'Instalacje elektryczne',
+        text: 'Wykonywanie, modernizacja i naprawa instalacji elektrycznych.',
+      },
+      {
+        symbol: 'wylacznik',
+        name: 'Rozdzielnice',
+        text: 'Składanie, wymiana i porządkowanie rozdzielnic elektrycznych.',
+      },
+      {
+        symbol: 'zwarcie',
+        name: 'Usuwanie awarii',
+        text: 'Szybkie usuwanie awarii elektrycznych.',
+      },
+      {
+        symbol: 'lampa',
+        name: 'Podłączanie urządzeń',
+        text: 'Oświetlenie, płyty indukcyjne, bramy, siłowniki.',
+      },
+    ],
   },
 ];
 
-export const audiences = [
+// Trzy wyróżniki podane przez klienta. Nagłówki są jego, rozwinięcia nasze (do akceptacji).
+export const reasons = [
   {
-    name: 'Dom i mieszkanie',
-    text: 'Instalacja w budowanym domu, wymiana starej w mieszkaniu, dodatkowe obwody pod płytę indukcyjną, ładowarkę samochodu albo pompę ciepła, pomiary do odbioru.',
+    name: 'Bezpośredni kontakt',
+    text: 'Kto dzwoni pod numer z tej strony, rozmawia z osobą, która przyjedzie na miejsce i wykona pracę.',
   },
   {
-    name: 'Firma i lokal usługowy',
-    text: 'Instalacje w lokalach, biurach i warsztatach, oświetlenie, przeglądy okresowe wymagane przepisami oraz pomoc, gdy coś przestaje działać.',
+    name: 'Elastyczna forma współpracy',
+    text: 'Jednorazowe zlecenie, doraźna pomoc przy awarii albo stałe wsparcie działu utrzymania ruchu.',
   },
   {
-    name: 'Zakład produkcyjny',
-    text: 'Zasilanie i podłączanie maszyn, szafy sterownicze, modyfikacje układów automatyki i diagnostyka usterek na liniach.',
+    name: 'Uprawnienia SEP G1',
+    text: 'Świadectwa kwalifikacyjne w zakresie eksploatacji i dozoru do 1 kV, obejmujące pomiary.',
   },
 ];
 
@@ -126,12 +140,12 @@ export const steps = [
     text: 'Pracuję według ustalonego zakresu. O każdej zmianie informuję, zanim ją wprowadzę.',
   },
   {
-    name: 'Pomiary i odbiór',
-    text: 'Sprawdzam instalację pomiarami, przekazuję protokół i wystawiam fakturę.',
+    name: 'Odbiór',
+    text: 'Sprawdzam działanie, omawiam wykonane prace i wystawiam fakturę.',
   },
 ];
 
-// Współrzędne przybliżone, służą wyłącznie do schematu zasięgu w sekcji "Obszar".
+// Współrzędne przybliżone, służą wyłącznie do schematu w sekcji "Obszar".
 // label: z której strony punktu stoi podpis na schemacie (false = punkt bez podpisu).
 export const towns: {
   name: string;
@@ -158,19 +172,19 @@ export const home = { name: 'Tomaszów Mazowiecki', lat: 51.531, lon: 20.009 };
 export const faq = [
   {
     q: 'Na jakim terenie Pan pracuje?',
-    a: 'Najczęściej w Tomaszowie Mazowieckim i w promieniu około 30 km: od Piotrkowa Trybunalskiego i Sulejowa, przez Opoczno, po Rawę Mazowiecką i Koluszki. Dalsze zlecenia, zwłaszcza przemysłowe, ustalam indywidualnie.',
+    a: 'Na terenie Tomaszowa Mazowieckiego i okolic. Dla firm i zakładów produkcyjnych możliwe są także dalsze wyjazdy, po uzgodnieniu.',
   },
   {
     q: 'Ile kosztuje usługa i jak wygląda wycena?',
-    a: 'Cena zależy od zakresu prac, dlatego podaję ją po krótkiej rozmowie albo oględzinach, zawsze przed rozpoczęciem robót. Proste zlecenia często da się wycenić przez telefon.',
+    a: 'Cena zależy od zakresu prac. Proste zlecenia często da się wycenić przez telefon, większe po oględzinach na miejscu.',
   },
   {
-    q: 'Czy wykonuje Pan pomiary elektryczne z protokołem?',
-    a: 'Tak. Wykonuję pomiary odbiorcze nowych instalacji oraz pomiary okresowe, a wyniki przekazuję w protokole. Prawo budowlane wymaga kontroli instalacji elektrycznej w budynku co najmniej raz na 5 lat.',
+    q: 'Jakie ma Pan uprawnienia?',
+    a: 'Świadectwa kwalifikacyjne SEP G1 w zakresie eksploatacji i dozoru do 1 kV, obejmujące pomiary.',
   },
   {
-    q: 'Czy obsługuje Pan firmy i zakłady produkcyjne?',
-    a: 'Tak. Oprócz instalacji zajmuję się automatyką: szafami sterowniczymi, układami sterowania, falownikami i diagnostyką usterek maszyn.',
+    q: 'Czy współpracuje Pan z zakładami produkcyjnymi?',
+    a: 'Tak. Wspieram działy utrzymania ruchu: diagnozuję i usuwam awarie elektryczne maszyn i linii produkcyjnych, buduję i modernizuję szafy sterownicze, pomagam przy uruchamianiu i relokacji maszyn.',
   },
   {
     q: 'Co zrobić, gdy dojdzie do awarii?',

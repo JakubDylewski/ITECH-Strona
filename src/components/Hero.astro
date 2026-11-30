@@ -4,8 +4,9 @@ import { site } from '../data/site';
 
 const tabelka = [
   { etykieta: 'Wykonawca', wartosc: 'mgr inż. Ireneusz Bykowski' },
-  { etykieta: 'Zakres', wartosc: 'Instalacje, pomiary, automatyka' },
-  { etykieta: 'Teren', wartosc: 'Tomaszów Mazowiecki i ok. 30 km' },
+  { etykieta: 'Zakres', wartosc: 'Instalacje, serwis maszyn, wsparcie B2B' },
+  { etykieta: 'Uprawnienia', wartosc: 'SEP G1, do 1 kV' },
+  { etykieta: 'Teren', wartosc: 'Tomaszów Mazowiecki i okolice' },
   { etykieta: 'Telefon', wartosc: site.phone },
 ];
 ---
@@ -22,20 +23,19 @@ const tabelka = [
       </div>
 
       <h1 class="t-h1">
-        <span class="block">Usługi</span>
-        <span class="block">elektrotechniczne</span>
-        <span class="block">i automatyka</span>
+        <span class="block">Elektryk</span>
+        <span class="block">i automatyk</span>
         <span class="hero-dopisek mt-3 block">Tomaszów Mazowiecki i okolice</span>
       </h1>
 
       <p class="t-lead mt-7">
-        Instalacje elektryczne, pomiary, rozdzielnice i automatyka dla domów, firm i zakładów
-        produkcyjnych. Każde zlecenie prowadzę osobiście, od oględzin po protokół.
+        Usługi elektryczne dla domów i firm oraz wsparcie techniczne dla przemysłu: instalacje,
+        serwis maszyn, szafy sterownicze.
       </p>
 
       <div class="lg:flex lg:items-end lg:justify-between lg:gap-10">
         <div id="hero-cta" class="mt-9 flex flex-col gap-3 sm:flex-row">
-          <a href={'tel:' + site.phoneE164} class="btn btn-faza w-full sm:w-auto">Zadzwoń: {site.phone}</a>
+          <a href={'tel:' + site.phoneE164} class="btn btn-faza w-full sm:w-auto">Zadzwoń teraz: {site.phone}</a>
           <a href="#kontakt" class="btn btn-ghost w-full sm:w-auto">Wyślij zapytanie</a>
         </div>
 

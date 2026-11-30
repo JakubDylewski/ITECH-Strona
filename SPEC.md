@@ -2,29 +2,31 @@
 
 > Pamięć projektu. Decyzje trwałe zapisujemy tutaj, nie w promptach.
 > Nowe decyzje dopisujemy na końcu, w sekcji 14, z datą. Wcześniejszych sekcji nie przepisujemy po cichu.
-> Repozytorium jest publiczne: do repo nie trafia prywatny e-mail klienta, warunki umowy ani żadne hasła.
+> Repozytorium jest publiczne: do repo nie trafiają warunki umowy ani żadne hasła.
 
 ## 1. Klient i cel
 
-- Klient: ITECH Usługi Elektrotechniczne Ireneusz Bykowski, Tomaszów Mazowiecki. Jednoosobowa firma: elektrotechnika i automatyka. Właściciel: mgr inż. Ireneusz Bykowski.
-- Zakres strony: jedna przewijana strona-wizytówka (one page): o firmie, zakres usług, obszar działania, kontakt (telefon, formularz). Wersja na telefon i komputer, SSL, ustawienia pod Google.
+- Klient: ITECH Usługi elektrotechniczne Ireneusz Bykowski, Tomaszów Mazowiecki. Elektryk i automatyk: usługi elektryczne dla domów i małych firm oraz wsparcie techniczne dla przemysłu (B2B). Właściciel: mgr inż. Ireneusz Bykowski, uprawnienia SEP G1.
+- Zakres strony: jedna przewijana strona-wizytówka (one page): o firmie, zakres usług, obszar działania, kontakt (telefon, e-mail, formularz). Wersja na telefon i komputer, SSL, ustawienia pod Google.
 - Cel strony: telefon albo zapytanie od klienta z Tomaszowa Mazowieckiego i okolic.
-- Odbiorca: właściciel domu lub mieszkania, firma, zakład produkcyjny. Najczęściej na telefonie, często w pośpiechu (awaria, odbiór budynku, przegląd).
+- Odbiorca: dwie grupy wskazane przez klienta. Przemysł i firmy (działy utrzymania ruchu, kierownicy produkcji) oraz dom i mały biznes. Najczęściej na telefonie, często w pośpiechu (awaria).
 - Życzenie klienta co do wyglądu: układ jak strona Connectivy (ciemne tło, jeden kolor przebicia), ale ciemnogranatowe tło, czerwone przebicia i niebieskie akcenty.
 - Materiały od klienta: zdjęcie logo na koszulce (czerwone "ITECH", biały dopisek "Usługi elektrotechniczne", granatowo-niebieskie tło) oraz pieczątki. Klient sam pisze, że stare logo jest słabo czytelne, więc odrysowujemy je na czysto (sekcja 4.4).
+- Treści od klienta (plik z 30.11.2026): szkielet tekstów z nagłówkiem, zakresem usług w dwóch grupach, trzema wyróżnikami i danymi do stopki. Zdjęcia klient dośle później.
 
-## 2. Dane firmy (z pieczątki)
+## 2. Dane firmy (z pieczątki i pliku klienta)
 
 | Pole | Wartość |
 |---|---|
 | Nazwa na stronie | ITECH Usługi elektrotechniczne |
-| Pełna nazwa | ITECH Usługi Elektrotechniczne Ireneusz Bykowski |
+| Pełna nazwa | ITECH Usługi elektrotechniczne Ireneusz Bykowski |
 | Właściciel | mgr inż. Ireneusz Bykowski |
 | Telefon | 504 408 171 (link: `tel:+48504408171`) |
 | Adres | ul. Dzieci Polskich 1 m. 45, 97-200 Tomaszów Mazowiecki |
 | NIP | 773-170-82-66 |
 | REGON | 101442317 |
-| E-mail publiczny | brak (pole `email` puste, dopóki klient nie wskaże adresu do pokazania) |
+| E-mail | ireneuszbykowski@o2.pl (klient podał go do stopki, więc jest publiczny) |
+| Uprawnienia | SEP G1: eksploatacja i dozór do 1 kV, pomiary |
 
 ## 3. Stack i zasady techniczne
 
@@ -32,6 +34,9 @@
 - Zależności: `astro`, `tailwindcss`, `@tailwindcss/vite`, `@astrojs/sitemap`, `@fontsource-variable/archivo`. Nic więcej bez wpisu w sekcji 14.
 - `astro.config.mjs`: `site` (domena, sekcja 13), `trailingSlash: 'always'`, `build.inlineStylesheets: 'always'`, integracja sitemap, wtyczka Tailwind w `vite.plugins`.
 - Plik `.nvmrc` z wartością `22` (Cloudflare Pages).
+- Tailwind skanuje wyłącznie `src/` (`source(none)` i `@source` w `global.css`). Bez tego czytał SPEC.md i generował klasy z przykładów w tekście.
+- Kotwice sekcji mają `scroll-margin-top: 5.5rem`, żeby nie chowały się pod przyklejonym nagłówkiem.
+- Folder `.claude/` jest w `.gitignore` (lokalne ustawienia Claude Code nie trafiają do publicznego repo).
 - Font hostowany lokalnie z paczki fontsource (żadnych zapytań do Google Fonts). Import `@fontsource-variable/archivo/wdth.css` (oś szerokości i grubości). Preload dwóch plików: `archivo-latin-wdth-normal.woff2` i `archivo-latin-ext-wdth-normal.woff2` (import z `?url`).
 - Zero zewnętrznych skryptów, zero analityki, zero cookies na tym etapie. Dzięki temu nie ma banera cookies.
 - JS tylko inline (`<script is:inline>`), łącznie kilkadziesiąt linii: menu mobilne, pasek "Zadzwoń", formularz, jeden IntersectionObserver dla schematu usług. Strona ma działać i być czytelna bez JS.
@@ -47,8 +52,8 @@
 Strona pożycza formę z papierów, którymi elektrotechnik posługuje się na co dzień:
 
 1. Hero to arkusz rysunku technicznego: ramka, siatka i tabelka rysunkowa w prawym dolnym rogu.
-2. Usługi to schemat jednokreskowy: czerwony przewód biegnie w dół strony, a każda usługa jest symbolem na tym przewodzie. Kolejność usług to droga prądu, od zasilania do pomiarów.
-3. O firmie to kartka protokołu z odbitą pieczątką klienta.
+2. Usługi to schemat jednokreskowy: z jednej szyny zasilającej wychodzą dwa odpływy, czyli dwie grupy klientów podane przez klienta (przemysł i firmy, dom i mały biznes). Każda usługa jest symbolem na czerwonym przewodzie.
+3. O firmie to kartka dokumentu z odbitą pieczątką klienta.
 
 Mocne miejsce jest jedno: schemat usług. Reszta strony jest spokojna i zdyscyplinowana.
 
@@ -98,16 +103,16 @@ Jedna rodzina, Archivo Variable (oś szerokości 62–125%, grubość 100–900)
 | Tekst | 100% | 400 | 1.0625rem, line-height 1.6, linia do ok. 70 znaków |
 | Przyciski | 106% | 700 | 1.0625rem |
 
-Rozmiar H1 jest policzony, nie zgadywany. Najdłuższe słowo "elektrotechniczne" ma w tym kroju 11,2 em szerokości (zmierzone), więc:
+Rozmiar H1 jest policzony, nie zgadywany. Najdłuższa linia "i automatyk" ma w tym kroju 7,31 em szerokości (zmierzone), więc:
 
 ```css
-.t-h1 { font-size: min(calc((100vw - 2.5rem) / 11.25), 5.5rem); }
+.t-h1 { font-size: min(calc((100vw - 2.5rem) / 7.5), 6.5rem); }
 @media (min-width: 64rem) { /* odliczamy ramkę arkusza: 2 × 3.25rem + obramowanie */
-  .t-h1 { font-size: min(calc((100vw - 9rem - 2px) / 11.25), 5.5rem); }
+  .t-h1 { font-size: min(calc((100vw - 9rem - 2px) / 7.5), 6.5rem); }
 }
 ```
 
-Dzięki temu słowo wypełnia ekran telefonu od krawędzi do krawędzi i nigdy się nie łamie. Numer w sekcji kontaktu ("504 408 171" = 7,47 em): `font-size: min(calc((100vw - 2.5rem) / 7.8), 3.4rem)`.
+Dzięki temu linia wypełnia ekran telefonu od krawędzi do krawędzi i nigdy się nie łamie. Numer w sekcji kontaktu ("504 408 171" = 7,47 em): `font-size: min(calc((100vw - 2.5rem) / 7.8), 3.4rem)`.
 
 Czego nie robimy: żadnego kroju monospace, żadnych wersalików z trackingiem nad nagłówkami, żadnego numerowania sekcji (numery tylko w krokach współpracy, bo tam jest kolejność), żadnych strzałek w przyciskach, żadnego wyróżniania jednego słowa w nagłówku kolorem, żadnych identycznych kart z cieniem.
 
@@ -132,20 +137,20 @@ Sygnet słowny z prostych kształtów, wzorowany na logo z koszulki i pieczątek
 
 ### 4.5 Kształty
 
-- Zaokrąglenie 6 px tylko na przyciskach i polach formularza. Wszystko inne ma ostre narożniki (arkusz, tabelka, kartka protokołu).
+- Zaokrąglenie 6 px tylko na przyciskach i polach formularza. Wszystko inne ma ostre narożniki (arkusz, tabelka, kartka dokumentu).
 - Linie 1 px w kolorach `--color-line` i `--color-line-strong`. Przewód schematu 2 px.
 - Sekcje na przemian `navy-900` i `navy-850`. Odstęp pionowy sekcji: `clamp(4rem, 9vw, 7.5rem)`.
 - Kontener: `width: min(100% - 2.5rem, 74rem)`.
 
 ### 4.6 Ruch
 
-Na etapie wstępnym jeden zaplanowany ruch: gdy schemat usług wchodzi w ekran, czerwony przewód rysuje się z góry na dół (`transform: scaleY(0 → 1)`, `transform-origin: top`, ok. 1,7 s), a symbole kolejno "dostają napięcie" (`opacity 0.28 → 1`, opóźnienie rosnące co 0,22 s). Dzieje się raz. Tekst usług jest widoczny od początku, niezależnie od JS. Klasę startową animacji dodaje dopiero JS, więc bez JS schemat jest po prostu narysowany.
+Na etapie wstępnym jeden zaplanowany ruch: gdy schemat usług wchodzi w ekran, czerwone przewody rysują się z góry na dół (`transform: scaleY(0 → 1)`, `transform-origin: top`, ok. 1,7 s; pozioma szyna na desktopie `scaleX` od lewej), a symbole kolejno "dostają napięcie" (`opacity 0.28 → 1`, opóźnienie rosnące co 0,22 s). Dzieje się raz. Tekst usług jest widoczny od początku, niezależnie od JS. Klasę startową animacji dodaje dopiero JS, więc bez JS schemat jest po prostu narysowany.
 
 Poza tym tylko reakcje na działanie użytkownika: hover przycisków, obrót plusa w FAQ, wysuwany pasek "Zadzwoń". Żadnych wjazdów sekcji przy przewijaniu. Dalsze animacje to Etap 3.
 
 ## 5. Struktura strony
 
-Kolejność: nagłówek, hero, usługi, dla kogo, o firmie, współpraca, obszar, pytania, kontakt, stopka. Jeden `<h1>`, każda sekcja ma `<h2>`, pozycje w sekcjach `<h3>`. Sekcje nie mają nadtytułów ani numerów.
+Kolejność: nagłówek, hero, usługi, o firmie, współpraca, obszar, pytania, kontakt, stopka. Jeden `<h1>`, każda sekcja ma `<h2>`, grupy i pozycje w sekcjach `<h3>` i `<h4>`. Sekcje nie mają nadtytułów ani numerów.
 
 ### 5.1 Nagłówek (sticky)
 
@@ -160,75 +165,75 @@ Kolejność: nagłówek, hero, usługi, dla kogo, o firmie, współpraca, obszar
 ```
 mobile                               desktop (od 1024 px)
 +--------------------------+         +-1------2------3------4------5------6-+
-| Usługi                   |        A| Usługi                                |
-| elektrotechniczne        |         | elektrotechniczne                     |
-| i automatyka             |        B| i automatyka                          |
-| Tomaszów Maz. i okolice  |         | Tomaszów Mazowiecki i okolice         |
-|                          |        C|                                       |
-| lead                     |         | lead                   +-------------+|
-| [Zadzwoń: 504 408 171]   |        D| [Zadzwoń] [Zapytanie]  | tabelka     ||
-| [Wyślij zapytanie]       |         +------------------------+-------------+
+| Elektryk                 |        A| Elektryk                              |
+| i automatyk              |         | i automatyk                           |
+| Tomaszów Maz. i okolice  |        B| Tomaszów Mazowiecki i okolice         |
+|                          |         |                                       |
+| lead                     |        C| lead                   +-------------+|
+| [Zadzwoń teraz: 504...]  |         | [Zadzwoń teraz] [Zap.] | tabelka     ||
+| [Wyślij zapytanie]       |        D+------------------------+-------------+
 | +----------------------+ |
 | | tabelka rysunkowa    | |
 | +----------------------+ |
 +--------------------------+
 ```
 
-- H1, cztery linie w jednym `<h1>`: `Usługi` / `elektrotechniczne` / `i automatyka` (każda jako `display:block`, rola H1) oraz czwarta linia `Tomaszów Mazowiecki i okolice` w roli wąskiego dopisku (font-stretch 70%, weight 600, `clamp(1.25rem, 0.85rem + 1.9vw, 2.25rem)`, kolor `ink-2`). To ten sam układ co logo: szerokie nad wąskim.
-- Lead: "Instalacje elektryczne, pomiary, rozdzielnice i automatyka dla domów, firm i zakładów produkcyjnych. Każde zlecenie prowadzę osobiście, od oględzin po protokół."
-- Przyciski: czerwony "Zadzwoń: 504 408 171" (`tel:`) i konturowy "Wyślij zapytanie" (`#kontakt`). Na mobile oba na pełną szerokość.
+- H1, trzy linie w jednym `<h1>`: `Elektryk` / `i automatyk` (każda jako `display:block`, rola H1) oraz trzecia linia `Tomaszów Mazowiecki i okolice` w roli wąskiego dopisku (font-stretch 70%, weight 600, `clamp(1.25rem, 0.85rem + 1.9vw, 2.25rem)`, kolor `ink-2`). To ten sam układ co logo: szerokie nad wąskim.
+- Klient zaproponował nagłówek "Elektryk Automatyk – Instalacje, Serwis Maszyn i Wsparcie B2B". Do H1 bierzemy z niego "Elektryk i automatyk", a resztę przenosimy do leadu i tabelki. Powód: H1 ma zawierać miasto (Google) i mieścić się na telefonie w dwóch mocnych liniach.
+- Lead: "Usługi elektryczne dla domów i firm oraz wsparcie techniczne dla przemysłu: instalacje, serwis maszyn, szafy sterownicze."
+- Przyciski: czerwony "Zadzwoń teraz: 504 408 171" (`tel:`) i konturowy "Wyślij zapytanie" (`#kontakt`). Na mobile oba na pełną szerokość.
 - Tabelka rysunkowa (`<dl>`, siatka dwukolumnowa z liniami 1 px, etykieta wąskim krojem w `ink-3`, wartość weight 600 w `ink`):
   - Wykonawca: mgr inż. Ireneusz Bykowski
-  - Zakres: Instalacje, pomiary, automatyka
-  - Teren: Tomaszów Mazowiecki i ok. 30 km
+  - Zakres: Instalacje, serwis maszyn, wsparcie B2B
+  - Uprawnienia: SEP G1, do 1 kV
+  - Teren: Tomaszów Mazowiecki i okolice
   - Telefon: 504 408 171 (link)
 - Tło sekcji: siatka kreślarska z dwóch `linear-gradient` (linie 1 px, `rgb(91 147 255 / 0.075)`, oczko 2.5rem), wygaszona maską ku dołowi.
 - Od 1024 px: treść w ramce 1 px (`line-strong`, padding 3.25rem), tabelka przyklejona do prawego dolnego rogu ramki i dzieląca z nią krawędzie, jak na prawdziwym rysunku. Nad górną krawędzią cyfry stref 1–6, przy lewej litery A–D (wąski krój, 0.72rem, `ink-3`, `aria-hidden`). Na mobile ramki i stref nie ma.
 
-### 5.3 Usługi (`id="uslugi"`), schemat jednokreskowy
+### 5.3 Usługi (`id="uslugi"`), schemat jednokreskowy z dwoma odpływami
 
-- H2: "Od przyłącza do maszyny"
-- Wstęp: "Zakres prac ułożony tak, jak płynie prąd: od zasilania budynku, przez rozdzielnicę i instalację, po sterowanie i pomiary końcowe."
-- Lista `<ol>` z sześciu usług z danych (`services`), bez widocznych numerów. Każdy wiersz: kolumna symbolu (56 px mobile, 64 px desktop) i treść: H3 z nazwą, opis, lista trzech prac (`jobs`) w jednej linii, wąskim krojem w `wire-soft`, rozdzielona pionowymi kreskami 1 px.
-- Desktop: treść wiersza w dwóch kolumnach (nazwa 19rem, obok opis z listą prac). Wiersze rozdziela linia 1 px, która zaczyna się za kolumną symbolu.
-- Przewód: pionowa linia 2 px `--color-faza` przez środek kolumny symboli, od elementu "zasilanie" na górze do symbolu uziemienia na dole. Pola symboli mają tło sekcji, więc przerywają przewód tam, gdzie stoi symbol.
+- H2: "Zakres usług"
+- Wstęp: "Wsparcie techniczne dla przemysłu i firm oraz usługi elektryczne dla domu i małego biznesu."
+- Dane: `serviceGroups`, dwie grupy po cztery pozycje, dokładnie tak, jak podał klient. Grupa: H3 z nazwą i wąski dopisek (`note`) w `ink-3`. Pozycja: symbol na przewodzie, H4 z nazwą (wygląd roli H3 z 4.3) i jedno zdanie opisu.
+- Mobile: jeden przewód 2 px `--color-faza` przez całą sekcję, przez środek kolumny symboli (56 px). Kolejno od góry: element zasilania, grupa 1 (nagłówek obok czerwonego węzła r5 na przewodzie, potem cztery pozycje), grupa 2 (tak samo), symbol uziemienia.
+- Desktop (od 1024 px): na górze element zasilania i pozioma szyna 2 px `--color-faza` na szerokość obu kolumn. Z szyny schodzą dwa pionowe przewody, po jednym na grupę, każdy zakończony własnym symbolem uziemienia. Dwie równe kolumny, odstęp 4rem, kolumna symboli 64 px.
+- Pozycje rozdziela linia 1 px, która zaczyna się za kolumną symbolu. Pola symboli mają tło sekcji, więc przerywają przewód tam, gdzie stoi symbol.
 - Symbole: `viewBox="0 0 56 56"`, kreska 2 px, `fill="none"`, końcówki zaokrąglone. Odcinki przewodu wewnątrz symbolu w `--color-faza`, sam symbol w `currentColor` (`ink`):
 
-| Klucz | Usługa | Rysunek |
+| Klucz | Gdzie | Rysunek |
 |---|---|---|
-| `zrodlo` | Zasilanie i przyłącza | przewód 28,0→28,12; okrąg (28,28) r16; sinusoida `M19 28q4.5-9 9 0t9 0`; przewód 28,44→28,56 |
-| `wylacznik` | Rozdzielnice i zabezpieczenia | przewód 28,0→28,15; krzyżyk (24,11)–(32,19) i (32,11)–(24,19); styk ruchomy (28,41)→(16,19); przewód 28,41→28,56 |
+| `cewka` | Utrzymanie ruchu | przewód 28,0→28,17; prostokąt x13 y17 30×22; przewód 28,39→28,56; linia przerywana (43,28)→(55,28) |
+| `zwarcie` | Awarie maszyn i linii, Usuwanie awarii | przewód 28,0→28,56; błyskawica `52,7 40,23 47,25 34,41` z grotem `34,32 34,41 43,40` |
+| `wylacznik` | Szafy sterownicze, Rozdzielnice | przewód 28,0→28,15; krzyżyk (24,11)–(32,19) i (32,11)–(24,19); styk ruchomy (28,41)→(16,19); przewód 28,41→28,56 |
+| `silnik` | Uruchamianie i relokacja maszyn | przewód 28,0→28,12; okrąg (28,28) r16; litera M `20,36 20,21 28,31 36,21 36,36`; przewód 28,44→28,56 |
 | `rozgalezienie` | Instalacje elektryczne | przewód 28,0→28,56; węzeł (28,28) r4 wypełniony czerwienią; trzy odgałęzienia do (48,14), (50,28), (48,42) zakończone kółkami r3 |
-| `cewka` | Automatyka i sterowanie | przewód 28,0→28,17; prostokąt x13 y17 30×22; przewód 28,39→28,56; linia przerywana (43,28)→(55,28) |
-| `zwarcie` | Diagnostyka i usuwanie awarii | przewód 28,0→28,56; błyskawica `52,7 40,23 47,25 34,41` z grotem `34,32 34,41 43,40` |
-| `miernik` | Pomiary i przeglądy | przewód 28,0→28,12; okrąg r16; litera V `21,21 28,36 35,21`; przewód 28,44→28,56 |
+| `lampa` | Podłączanie urządzeń | przewód 28,0→28,12; okrąg (28,28) r16; krzyż (17,17)–(39,39) i (39,17)–(17,39); przewód 28,44→28,56 |
 
+- Symbole `zrodlo` i `miernik` z Etapu 1 wychodzą z użycia. Usuń je z `ServiceSymbol.astro`.
 - Góra schematu (56×44): przewód i trzy ukośne kreski w poprzek (oznaczenie trzech faz): (21,14)–(35,8), (21,22)–(35,16), (21,30)–(35,24). Obok podpis wąskim krojem: "zasilanie 230/400 V".
 - Dół schematu (56×44): przewód 28,0→28,20 i symbol uziemienia: (14,20)–(42,20), (19,27)–(37,27), (24,34)–(32,34).
 - Ruch: sekcja 4.6.
 
-### 5.4 Dla kogo
+### 5.4 Dla kogo: usunięte w Etapie 2
 
-- H2: "Dla domu, firmy i zakładu produkcyjnego"
-- Trzy kolumny z danych (`audiences`): H3 i akapit. Od 832 px obok siebie, rozdzielone pionową linią 1 px. Bez kart, bez ikon. Tło `navy-850`.
+Sekcję zastąpił podział usług na dwie grupy (5.3). Komponent `Audience.astro`, dane `audiences` i ich style usuwamy.
 
 ### 5.5 O firmie (`id="o-firmie"`)
 
 - H2: "Jedna osoba odpowiada za całość"
-- Akapity:
-  1. "ITECH to działalność, którą prowadzę osobiście: mgr inż. Ireneusz Bykowski. Kto dzwoni pod numer z tej strony, rozmawia z osobą, która przyjedzie na miejsce, wykona pracę i podpisze się pod nią własną pieczątką."
-  2. "Łączę dwie rzeczy, które zwykle zleca się osobno: klasyczną elektrykę i automatykę. Ta sama osoba poprowadzi instalację, uzbroi rozdzielnicę i uruchomi sterowanie."
-  3. "Pracuję w Tomaszowie Mazowieckim i okolicznych miejscowościach, dla klientów prywatnych, firm i zakładów produkcyjnych."
-- Obok (pod tekstem na mobile): kartka protokołu. Jasny papier `#eef1f7`, tekst `#1b2a57`, obrót 1,4°, miękki cień, szerokość do 23.5rem.
-  - Tytuł: "Protokół z pomiarów".
-  - Tabela z nagłówkami "Obwód", "Zabezpieczenie", "Wynik" i czterema pustymi wierszami. Żadnych zmyślonych wyników.
+- Wstęp: "ITECH to działalność, którą prowadzę osobiście: mgr inż. Ireneusz Bykowski, elektryk i automatyk z Tomaszowa Mazowieckiego."
+- Pod wstępem trzy wyróżniki z danych (`reasons`): H3 i jedno zdanie. Jeden pod drugim, rozdzielone linią 1 px. Bez ikon, bez kart, bez numerów.
+- Obok (pod tekstem na mobile): kartka dokumentu. Jasny papier `#eef1f7`, tekst `#1b2a57`, obrót 1,4°, miękki cień, szerokość do 23.5rem.
+  - Bez tytułu i bez tabeli. Nie sugerujemy protokołu z pomiarów, dopóki klient nie potwierdzi, że sprzedaje pomiary jako usługę (sekcja 12).
+  - Na górze trzy cienkie linie jak na druku (1 px, `#b9c2d8`, różnej długości), niżej wąskim krojem podpis "Wykonał:".
   - W prawym dolnym rogu pieczątka klienta w niebieskim tuszu `#2446b6`, obrócona o -4°, wyśrodkowana, w układzie z jego prawdziwej pieczątki:
     - "mgr inż. Ireneusz Bykowski" (Georgia, kursywa, bold),
     - sygnet ITECH (`mono`, szer. ok. 9.6rem),
     - "Usługi elektrotechniczne" (bold),
     - "tel. 504 408 171" (bold).
   - Lekka nierówność tuszu filtrem SVG: `feTurbulence` (fractalNoise, baseFrequency 0.9, numOctaves 2) + `feDisplacementMap` scale 2.
-  - Całość `aria-hidden="true"` z ukrytym opisem: "Pieczątka firmowa: mgr inż. Ireneusz Bykowski, ITECH Usługi elektrotechniczne".
+  - Cała kartka `aria-hidden="true"` z ukrytym opisem: "Pieczątka firmowa: mgr inż. Ireneusz Bykowski, ITECH Usługi elektrotechniczne".
 
 ### 5.6 Współpraca (`id="wspolpraca"`)
 
@@ -238,8 +243,8 @@ mobile                               desktop (od 1024 px)
 
 ### 5.7 Obszar (`id="obszar"`)
 
-- H2: "Dojazd w promieniu 30 km"
-- Tekst: "Jako elektryk i automatyk pracuję przede wszystkim w Tomaszowie Mazowieckim i w promieniu około 30 km. Dalsze zlecenia, zwłaszcza przemysłowe, ustalam indywidualnie."
+- H2: "Gdzie pracuję"
+- Tekst: "Jako elektryk i automatyk działam na terenie Tomaszowa Mazowieckiego i okolic. Dla firm i zakładów produkcyjnych możliwe są także dalsze wyjazdy."
 - Lista miejscowości (Tomaszów Mazowiecki + wszystkie z `towns`), wąskim krojem, w linii, rozdzielona kreskami 1 px.
 - Obok schemat zasięgu, inline SVG generowany z danych:
   - `viewBox="-200 -190 400 380"`, środek (0,0) = Tomaszów, skala 5 px na km.
@@ -248,7 +253,7 @@ mobile                               desktop (od 1024 px)
   - Cienki krzyż osi przez środek (`line`).
   - Środek: czerwony punkt r5 i podpis "Tomaszów Mazowiecki" nad nim (bold, `ink`, 13 px, wyśrodkowany, y = -16).
   - Miejscowości: punkty r3.5 w `wire-soft`. Podpis 13 px tylko tam, gdzie pole `label` w danych wskazuje stronę (`left`, `right`, `top`); pozostałe punkty bez podpisu, bo leżą zbyt blisko środka (są na liście obok).
-  - `role="img"` i `aria-label` z opisem: "Schemat zasięgu: Tomaszów Mazowiecki i miejscowości w promieniu 30 km".
+  - `role="img"` i `aria-label` z opisem: "Schemat okolicy: Tomaszów Mazowiecki i miejscowości w promieniu 30 km".
 
 ### 5.8 Pytania (`id="pytania"`)
 
@@ -261,15 +266,15 @@ mobile                               desktop (od 1024 px)
 - H2: "Zadzwoń albo opisz zlecenie"
 - Tekst: "Najszybciej przez telefon. Jeśli wygodniej napisać, wystarczy kilka zdań w formularzu, a oddzwonię."
 - Numer jako duży link `tel:` (rola H1, rozmiar z 4.3).
-- Pod numerem dane: pełna nazwa firmy, adres, NIP.
+- Pod numerem adres e-mail jako link `mailto:` (weight 600, `wire-soft`, podkreślenie 1 px), niżej dane: pełna nazwa firmy, adres, NIP.
 - Formularz: sekcja 8.
 - Desktop: dwie kolumny (tekst i numer, obok formularz). Mobile: jedna pod drugą.
 
 ### 5.10 Stopka
 
 - Logo w wersji z dopiskiem (szer. ok. 11.5rem).
-- Kolumny: Dane firmy (pełna nazwa, adres, NIP, REGON), Kontakt (telefon), Na stronie (kotwice).
-- Dolna linia: "© 2026 ITECH Usługi elektrotechniczne", link "Polityka prywatności", "Realizacja: Connectiva Studio" (link do https://connectiva.studio, `rel="noopener"`).
+- Kolumny: Dane firmy (pełna nazwa, adres, NIP, REGON), Kontakt (telefon, e-mail), Na stronie (kotwice).
+- Dolna linia: "© 2026 ITECH Usługi elektrotechniczne", link "Polityka prywatności i RODO" (brzmienie klienta), "Realizacja: Connectiva Studio" (link do https://connectiva.studio, `rel="noopener"`).
 - Na mobile dodatkowy dolny odstęp, żeby pasek "Zadzwoń" niczego nie zasłaniał.
 
 ### 5.11 Pasek "Zadzwoń" (tylko poniżej 832 px)
@@ -279,12 +284,13 @@ mobile                               desktop (od 1024 px)
 
 ## 6. Treści: `src/data/site.ts`
 
-Jedno źródło prawdy. Sekcje, meta tagi i dane strukturalne czytają z tego pliku. Wklej dosłownie:
+Jedno źródło prawdy. Sekcje, meta tagi i dane strukturalne czytają z tego pliku. Wersja z Etapu 2, podmień cały plik dosłownie:
 
 ```ts
 // Jedno źródło prawdy dla treści strony ITECH.
 // Stąd biorą dane: sekcje strony, meta tagi i dane strukturalne (schema.org).
 // Zmiana telefonu, usług czy miejscowości = zmiana tylko w tym pliku.
+// Treści usług i wyróżników pochodzą od klienta (30.11.2026), patrz SPEC.md sekcja 14.
 
 export const site = {
   // false = strona ma "noindex" (etap podglądu dla klienta).
@@ -296,14 +302,13 @@ export const site = {
 
   brand: 'ITECH',
   name: 'ITECH Usługi elektrotechniczne',
-  legalName: 'ITECH Usługi Elektrotechniczne Ireneusz Bykowski',
+  legalName: 'ITECH Usługi elektrotechniczne Ireneusz Bykowski',
   owner: 'Ireneusz Bykowski',
   ownerTitle: 'mgr inż.',
 
   phone: '504 408 171',
   phoneE164: '+48504408171',
-  // Publiczny e-mail: zostaw pusty, dopóki klient nie poda adresu do pokazania na stronie.
-  email: '',
+  email: 'ireneuszbykowski@o2.pl',
 
   street: 'ul. Dzieci Polskich 1 m. 45',
   postalCode: '97-200',
@@ -311,11 +316,12 @@ export const site = {
   region: 'łódzkie',
   nip: '773-170-82-66',
   regon: '101442317',
-  radiusKm: 30,
 
-  title: 'Elektryk Tomaszów Mazowiecki – ITECH Usługi elektrotechniczne',
+  credential: 'SEP G1: eksploatacja i dozór do 1 kV, pomiary',
+
+  title: 'Elektryk i automatyk Tomaszów Mazowiecki – ITECH',
   description:
-    'Instalacje elektryczne, pomiary, rozdzielnice i automatyka w Tomaszowie Mazowieckim i okolicach. mgr inż. Ireneusz Bykowski, tel. 504 408 171.',
+    'Elektryk i automatyk z Tomaszowa Mazowieckiego: instalacje, rozdzielnice, usuwanie awarii, szafy sterownicze i serwis maszyn. SEP G1. Tel. 504 408 171.',
 };
 
 export const nav = [
@@ -327,72 +333,85 @@ export const nav = [
   { href: '#kontakt', label: 'Kontakt' },
 ];
 
-export type SymbolKind = 'zrodlo' | 'wylacznik' | 'rozgalezienie' | 'cewka' | 'zwarcie' | 'miernik';
+export type SymbolKind = 'cewka' | 'zwarcie' | 'wylacznik' | 'silnik' | 'rozgalezienie' | 'lampa';
 
-// Kolejność = droga prądu: od zasilania do pomiarów końcowych.
-export const services: {
+// Zakres usług w dwóch grupach, tak jak podał klient.
+// name = krótka nazwa (nagłówek), text = brzmienie klienta.
+export const serviceGroups: {
   id: string;
-  symbol: SymbolKind;
   name: string;
-  text: string;
-  jobs: string[];
+  note: string;
+  items: { symbol: SymbolKind; name: string; text: string }[];
 }[] = [
   {
-    id: 'zasilanie',
-    symbol: 'zrodlo',
-    name: 'Zasilanie i przyłącza',
-    text: 'Doprowadzenie zasilania do budynku, hali, maszyny albo placu budowy. Przekroje przewodów i zabezpieczenia dobieram do rzeczywistego obciążenia.',
-    jobs: ['wewnętrzne linie zasilające', 'gniazda siłowe 400 V', 'zasilanie maszyn i urządzeń'],
+    id: 'przemysl',
+    name: 'Dla przemysłu i firm',
+    note: 'Współpraca B2B',
+    items: [
+      {
+        symbol: 'cewka',
+        name: 'Utrzymanie ruchu',
+        text: 'Wsparcie działów utrzymania ruchu.',
+      },
+      {
+        symbol: 'zwarcie',
+        name: 'Awarie maszyn i linii',
+        text: 'Diagnostyka i usuwanie awarii elektrycznych maszyn i linii produkcyjnych.',
+      },
+      {
+        symbol: 'wylacznik',
+        name: 'Szafy sterownicze',
+        text: 'Prefabrykacja, montaż i modernizacja szaf sterowniczych.',
+      },
+      {
+        symbol: 'silnik',
+        name: 'Uruchamianie i relokacja maszyn',
+        text: 'Pomoc przy uruchamianiu i relokacji maszyn.',
+      },
+    ],
   },
   {
-    id: 'rozdzielnice',
-    symbol: 'wylacznik',
-    name: 'Rozdzielnice i zabezpieczenia',
-    text: 'Montaż nowych rozdzielnic i porządkowanie starych. Po zakończeniu prac każdy obwód jest opisany, a zabezpieczenia dobrane do instalacji.',
-    jobs: ['wymiana rozdzielnic', 'wyłączniki różnicowoprądowe', 'ochrona przeciwprzepięciowa'],
-  },
-  {
-    id: 'instalacje',
-    symbol: 'rozgalezienie',
-    name: 'Instalacje elektryczne',
-    text: 'Nowe instalacje w domach, mieszkaniach i lokalach oraz wymiana starych, także aluminiowych. Od ułożenia przewodów po osprzęt i oświetlenie.',
-    jobs: ['instalacje w nowych domach', 'modernizacje w mieszkaniach', 'oświetlenie wnętrz i posesji'],
-  },
-  {
-    id: 'automatyka',
-    symbol: 'cewka',
-    name: 'Automatyka i sterowanie',
-    text: 'Układy sterowania maszyn i urządzeń: od prostych układów stycznikowych po sterowniki PLC i falowniki. Buduję nowe szafy sterownicze i modyfikuję istniejące.',
-    jobs: ['szafy sterownicze', 'sterowniki PLC i falowniki', 'uruchomienia i przeróbki'],
-  },
-  {
-    id: 'awarie',
-    symbol: 'zwarcie',
-    name: 'Diagnostyka i usuwanie awarii',
-    text: 'Wybijające zabezpieczenia, zanik fazy, maszyna, która nie startuje. Przyczyny szukam pomiarami, a nie metodą prób, i usuwam ją na miejscu, jeśli to możliwe.',
-    jobs: ['lokalizacja uszkodzeń', 'naprawy instalacji', 'usterki układów sterowania'],
-  },
-  {
-    id: 'pomiary',
-    symbol: 'miernik',
-    name: 'Pomiary i przeglądy',
-    text: 'Pomiary odbiorcze nowych instalacji i pomiary okresowe istniejących. Wyniki przekazuję w protokole, którego wymaga zarządca, ubezpieczyciel albo odbiór budynku.',
-    jobs: ['pomiary ochronne', 'przeglądy okresowe', 'protokoły z pomiarów'],
+    id: 'dom',
+    name: 'Dla domu i małego biznesu',
+    note: 'Klienci prywatni i małe firmy',
+    items: [
+      {
+        symbol: 'rozgalezienie',
+        name: 'Instalacje elektryczne',
+        text: 'Wykonywanie, modernizacja i naprawa instalacji elektrycznych.',
+      },
+      {
+        symbol: 'wylacznik',
+        name: 'Rozdzielnice',
+        text: 'Składanie, wymiana i porządkowanie rozdzielnic elektrycznych.',
+      },
+      {
+        symbol: 'zwarcie',
+        name: 'Usuwanie awarii',
+        text: 'Szybkie usuwanie awarii elektrycznych.',
+      },
+      {
+        symbol: 'lampa',
+        name: 'Podłączanie urządzeń',
+        text: 'Oświetlenie, płyty indukcyjne, bramy, siłowniki.',
+      },
+    ],
   },
 ];
 
-export const audiences = [
+// Trzy wyróżniki podane przez klienta. Nagłówki są jego, rozwinięcia nasze (do akceptacji).
+export const reasons = [
   {
-    name: 'Dom i mieszkanie',
-    text: 'Instalacja w budowanym domu, wymiana starej w mieszkaniu, dodatkowe obwody pod płytę indukcyjną, ładowarkę samochodu albo pompę ciepła, pomiary do odbioru.',
+    name: 'Bezpośredni kontakt',
+    text: 'Kto dzwoni pod numer z tej strony, rozmawia z osobą, która przyjedzie na miejsce i wykona pracę.',
   },
   {
-    name: 'Firma i lokal usługowy',
-    text: 'Instalacje w lokalach, biurach i warsztatach, oświetlenie, przeglądy okresowe wymagane przepisami oraz pomoc, gdy coś przestaje działać.',
+    name: 'Elastyczna forma współpracy',
+    text: 'Jednorazowe zlecenie, doraźna pomoc przy awarii albo stałe wsparcie działu utrzymania ruchu.',
   },
   {
-    name: 'Zakład produkcyjny',
-    text: 'Zasilanie i podłączanie maszyn, szafy sterownicze, modyfikacje układów automatyki i diagnostyka usterek na liniach.',
+    name: 'Uprawnienia SEP G1',
+    text: 'Świadectwa kwalifikacyjne w zakresie eksploatacji i dozoru do 1 kV, obejmujące pomiary.',
   },
 ];
 
@@ -410,12 +429,12 @@ export const steps = [
     text: 'Pracuję według ustalonego zakresu. O każdej zmianie informuję, zanim ją wprowadzę.',
   },
   {
-    name: 'Pomiary i odbiór',
-    text: 'Sprawdzam instalację pomiarami, przekazuję protokół i wystawiam fakturę.',
+    name: 'Odbiór',
+    text: 'Sprawdzam działanie, omawiam wykonane prace i wystawiam fakturę.',
   },
 ];
 
-// Współrzędne przybliżone, służą wyłącznie do schematu zasięgu w sekcji "Obszar".
+// Współrzędne przybliżone, służą wyłącznie do schematu w sekcji "Obszar".
 // label: z której strony punktu stoi podpis na schemacie (false = punkt bez podpisu).
 export const towns: {
   name: string;
@@ -442,19 +461,19 @@ export const home = { name: 'Tomaszów Mazowiecki', lat: 51.531, lon: 20.009 };
 export const faq = [
   {
     q: 'Na jakim terenie Pan pracuje?',
-    a: 'Najczęściej w Tomaszowie Mazowieckim i w promieniu około 30 km: od Piotrkowa Trybunalskiego i Sulejowa, przez Opoczno, po Rawę Mazowiecką i Koluszki. Dalsze zlecenia, zwłaszcza przemysłowe, ustalam indywidualnie.',
+    a: 'Na terenie Tomaszowa Mazowieckiego i okolic. Dla firm i zakładów produkcyjnych możliwe są także dalsze wyjazdy, po uzgodnieniu.',
   },
   {
     q: 'Ile kosztuje usługa i jak wygląda wycena?',
-    a: 'Cena zależy od zakresu prac, dlatego podaję ją po krótkiej rozmowie albo oględzinach, zawsze przed rozpoczęciem robót. Proste zlecenia często da się wycenić przez telefon.',
+    a: 'Cena zależy od zakresu prac. Proste zlecenia często da się wycenić przez telefon, większe po oględzinach na miejscu.',
   },
   {
-    q: 'Czy wykonuje Pan pomiary elektryczne z protokołem?',
-    a: 'Tak. Wykonuję pomiary odbiorcze nowych instalacji oraz pomiary okresowe, a wyniki przekazuję w protokole. Prawo budowlane wymaga kontroli instalacji elektrycznej w budynku co najmniej raz na 5 lat.',
+    q: 'Jakie ma Pan uprawnienia?',
+    a: 'Świadectwa kwalifikacyjne SEP G1 w zakresie eksploatacji i dozoru do 1 kV, obejmujące pomiary.',
   },
   {
-    q: 'Czy obsługuje Pan firmy i zakłady produkcyjne?',
-    a: 'Tak. Oprócz instalacji zajmuję się automatyką: szafami sterowniczymi, układami sterowania, falownikami i diagnostyką usterek maszyn.',
+    q: 'Czy współpracuje Pan z zakładami produkcyjnymi?',
+    a: 'Tak. Wspieram działy utrzymania ruchu: diagnozuję i usuwam awarie elektryczne maszyn i linii produkcyjnych, buduję i modernizuję szafy sterownicze, pomagam przy uruchamianiu i relokacji maszyn.',
   },
   {
     q: 'Co zrobić, gdy dojdzie do awarii?',
@@ -467,11 +486,11 @@ export const faq = [
 ];
 ```
 
-Zasady języka: pierwsza osoba liczby pojedynczej (klient pracuje sam, do potwierdzenia w sekcji 12), prosty polski bez żargonu sprzedażowego, bez obietnic nie do sprawdzenia (żadnych "najlepszy", "24/7", liczby lat doświadczenia, opinii czy liczb realizacji, dopóki klient ich nie poda).
+Zasady języka: pierwsza osoba liczby pojedynczej (klient sam pisze "działam"), prosty polski bez żargonu sprzedażowego, bez obietnic nie do sprawdzenia (żadnych "najlepszy", "24/7", liczby lat doświadczenia, opinii czy liczb realizacji, dopóki klient ich nie poda).
 
 ## 7. SEO
 
-Główne frazy: elektryk Tomaszów Mazowiecki, usługi elektryczne Tomaszów Mazowiecki, instalacje elektryczne, pomiary elektryczne, przegląd instalacji elektrycznej, rozdzielnice, automatyka przemysłowa, szafy sterownicze, awarie elektryczne, plus nazwy okolicznych miejscowości.
+Główne frazy: elektryk Tomaszów Mazowiecki, automatyk Tomaszów Mazowiecki, usługi elektryczne, instalacje elektryczne, rozdzielnice elektryczne, awarie elektryczne, szafy sterownicze, utrzymanie ruchu, serwis maszyn, relokacja maszyn, plus nazwy okolicznych miejscowości.
 
 W kodzie:
 - `<html lang="pl">`, `<title>` i `description` z `site`, jeden H1 z frazą usługi i miastem.
@@ -480,15 +499,15 @@ W kodzie:
 - Open Graph i Twitter Card: `og:type=website`, `og:locale=pl_PL`, `og:site_name`, tytuł, opis, URL, obraz `/og-image.png` 1200×630 z wymiarami i altem, `twitter:card=summary_large_image`.
 - `theme-color` `#091330`, `format-detection` `telephone=no`.
 - Dane strukturalne JSON-LD, jeden `@graph`:
-  - `Electrician` (`@id` = adres strony + `#firma`): `name`, `legalName`, `url`, `telephone` (+48…), `image`, `description`, `founder` (Person, `honorificPrefix: "mgr inż."`), `address` (PostalAddress: ulica, kod, miasto, region, `PL`), `areaServed` (City dla Tomaszowa i każdej miejscowości), `taxID` (NIP bez kresek), `knowsAbout` (nazwy usług), `hasOfferCatalog` (OfferCatalog z usługami: `Offer` → `itemOffered: Service` z nazwą i opisem). Bez `geo`, bez `openingHours`, bez `aggregateRating`, dopóki nie ma potwierdzonych danych.
+  - `Electrician` (`@id` = adres strony + `#firma`): `name`, `legalName`, `url`, `telephone` (+48…), `image`, `description`, `email`, `founder` (Person, `honorificPrefix: "mgr inż."`, `hasCredential`: EducationalOccupationalCredential o nazwie "Świadectwo kwalifikacyjne SEP G1: eksploatacja i dozór do 1 kV"), `address` (PostalAddress: ulica, kod, miasto, region, `PL`), `areaServed` (City dla Tomaszowa i każdej miejscowości), `taxID` (NIP bez kresek), `knowsAbout` (nazwy pozycji z obu grup), `hasOfferCatalog` (OfferCatalog z dwoma podkatalogami, po jednym na grupę z `serviceGroups`: `Offer` → `itemOffered: Service` z nazwą i opisem). Bez `geo`, bez `openingHours`, bez `aggregateRating`, dopóki nie ma potwierdzonych danych.
   - `WebSite` (`inLanguage: "pl-PL"`, `publisher` wskazuje na firmę).
   - `FAQPage` z pytań w danych.
 - `@astrojs/sitemap` oraz `src/pages/robots.txt.ts`: `User-agent: *`, `Allow: /`, linia `Sitemap:` z adresem z `Astro.site`.
 - `src/pages/404.astro` (noindex) z linkiem do strony głównej i numerem telefonu.
 - `public/_headers` dla Cloudflare Pages: długi cache dla `/_astro/*` (`public, max-age=31536000, immutable`), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`.
-- `public/og-image.png` 1200×630 i `public/apple-touch-icon.png` 180×180: wygeneruj skryptem `scripts/make-images.mjs` z użyciem `sharp` (jest w zależnościach Astro) z SVG złożonego z samych kształtów logo, granatowego tła z siatką i tekstów w kroju Arial (systemowy, więc renderuje się wszędzie): dopisek "Usługi elektrotechniczne", "Tomaszów Mazowiecki i okolice", "tel. 504 408 171".
+- `public/og-image.png` 1200×630 i `public/apple-touch-icon.png` 180×180: wygeneruj skryptem `scripts/make-images.mjs` z użyciem `sharp` (jest w zależnościach Astro) z SVG złożonego z samych kształtów logo, granatowego tła z siatką i tekstów w kroju Arial (systemowy, więc renderuje się wszędzie): dopisek "Usługi elektrotechniczne", "Elektryk i automatyk", "Tomaszów Mazowiecki i okolice", "tel. 504 408 171".
 
-Poza kodem (Etap 4): wizytówka Google (Profil Firmy), Search Console z mapą witryny, te same dane firmy wszędzie, gdzie firma jest wpisana, prośba o opinie po zleceniach. Uczciwie wobec klienta: jedna strona nie gwarantuje pozycji; o widoczności lokalnej w dużej mierze decyduje wizytówka Google i opinie.
+Poza kodem (Etap 5): wizytówka Google (Profil Firmy), Search Console z mapą witryny, te same dane firmy wszędzie, gdzie firma jest wpisana, prośba o opinie po zleceniach. Uczciwie wobec klienta: jedna strona nie gwarantuje pozycji; o widoczności lokalnej w dużej mierze decyduje wizytówka Google i opinie.
 
 ## 8. Formularz kontaktowy
 
@@ -497,7 +516,7 @@ Poza kodem (Etap 4): wizytówka Google (Profil Firmy), Search Console z mapą wi
   1. "Imię i nazwisko lub firma" (`name`, wymagane, `autocomplete="name"`)
   2. "Telefon" (`phone`, wymagane, `type="tel"`, `autocomplete="tel"`, `inputmode="tel"`)
   3. "E-mail" z dopiskiem "(opcjonalnie)" (`email`, `type="email"`)
-  4. "Czego dotyczy zlecenie" (`topic`, `<select>`): Instalacja elektryczna, Pomiary i przeglądy, Rozdzielnica, Automatyka i sterowanie, Awaria, Inne
+  4. "Czego dotyczy zlecenie" (`topic`, `<select>`): Instalacja elektryczna, Rozdzielnica, Awaria, Podłączenie urządzeń, Szafa sterownicza, Maszyny i utrzymanie ruchu, Inne
   5. "Miejscowość" (`city`, `autocomplete="address-level2"`)
   6. "Opis zlecenia" (`message`, wymagane, `<textarea>`)
 - Przycisk: "Wyślij zapytanie" (czerwony).
@@ -513,7 +532,7 @@ Poza kodem (Etap 4): wizytówka Google (Profil Firmy), Search Console z mapą wi
 
 Osobna prosta podstrona w tym samym układzie (nagłówek, stopka). Treść prostym językiem, w punktach:
 
-1. Administrator: ITECH Usługi Elektrotechniczne Ireneusz Bykowski, ul. Dzieci Polskich 1 m. 45, 97-200 Tomaszów Mazowiecki, NIP 773-170-82-66, tel. 504 408 171.
+1. Administrator: ITECH Usługi elektrotechniczne Ireneusz Bykowski, ul. Dzieci Polskich 1 m. 45, 97-200 Tomaszów Mazowiecki, NIP 773-170-82-66, tel. 504 408 171, e-mail ireneuszbykowski@o2.pl.
 2. Jakie dane i po co: dane z formularza i rozmowy telefonicznej (imię i nazwisko lub firma, telefon, e-mail, miejscowość, opis zlecenia) służą do odpowiedzi na zapytanie, wyceny i wykonania usługi. Podstawa: art. 6 ust. 1 lit. b RODO (działania przed zawarciem umowy) oraz lit. f (prawnie uzasadniony interes: obsługa korespondencji i ewentualnych roszczeń).
 3. Odbiorcy: dostawca formularza (Web3Forms), dostawca hostingu (Cloudflare), dostawca poczty e-mail. Dostawcy ci mogą przetwarzać dane poza Europejskim Obszarem Gospodarczym; odbywa się to z zabezpieczeniami wymaganymi przez RODO, np. na podstawie standardowych klauzul umownych.
 4. Okres: przez czas korespondencji i realizacji zlecenia, a potem do upływu terminu przedawnienia roszczeń.
@@ -532,7 +551,7 @@ scripts/       make-images.mjs
 src/data/      site.ts
 src/styles/    global.css           (tokeny, baza, klasy komponentów)
 src/layouts/   Base.astro           (head, SEO, JSON-LD, skip link)
-src/components/ Logo, Header, Hero, Services, ServiceSymbol, Audience, About, Process, Area, Faq, Contact, Footer, CallBar
+src/components/ Logo, Header, Hero, Services, ServiceSymbol, About, Process, Area, Faq, Contact, Footer, CallBar
 src/pages/     index.astro  polityka-prywatnosci.astro  404.astro  robots.txt.ts
 ```
 
@@ -542,39 +561,59 @@ Style: tokeny w `@theme`, klasy komponentów w `@layer components` w `global.css
 
 Jeden etap naraz. Po każdym: `npm run build`, podsumowanie, STOP. Commit robi Jakub po sprawdzeniu na telefonie.
 
-**Etap 1: projekt wstępny (cała strona).** Inicjalizacja projektu, system stylów, logo, wszystkie sekcje z rozdziału 5, SEO z rozdziału 7, formularz w trybie podglądu, polityka prywatności, 404, obrazy z `scripts/make-images.mjs`, README z komendami.
+**Etap 1: projekt wstępny (cała strona).** Wykonany 30.11.2026. Odstępstwa zapisane w sekcji 14.
 
-Kryteria odbioru Etapu 1:
+**Etap 2: treści od klienta.** Strona ma mówić to, co klient przysłał w pliku z 30.11.2026. Zakres:
+
+1. Podmień cały `src/data/site.ts` na wersję z sekcji 6.
+2. Hero według 5.2: nowy H1, lead, przycisk "Zadzwoń teraz: 504 408 171", tabelka z wierszem "Uprawnienia", nowy rozmiar H1 z 4.3.
+3. Usługi według 5.3: dwie grupy, dwa odpływy schematu, sześć symboli z tabeli (dwa nowe: `silnik`, `lampa`; dwa do usunięcia: `zrodlo`, `miernik`).
+4. Usuń sekcję "Dla kogo" (5.4) razem z komponentem i stylami.
+5. O firmie według 5.5: wstęp, trzy wyróżniki z `reasons`, kartka bez tytułu i tabeli, z podpisem "Wykonał:".
+6. Obszar według 5.7 (nowy nagłówek i tekst). Współpraca i Pytania biorą nowe teksty z danych.
+7. Kontakt i stopka według 5.9 i 5.10: e-mail jako `mailto:`, link "Polityka prywatności i RODO".
+8. SEO według 7: `email` i `hasCredential` w JSON-LD, katalog usług z dwóch grup, nowe teksty na obrazie OG (uruchom ponownie `scripts/make-images.mjs`).
+9. Formularz: nowe opcje listy "Czego dotyczy zlecenie" (sekcja 8). Polityka prywatności: e-mail administratora (sekcja 9).
+10. Porządek w repo: dopisz `.claude/` do `.gitignore` i wykonaj `git rm -r --cached .claude` (tylko indeks, bez commita).
+
+Kryteria odbioru Etapu 2:
 - `npm run build` przechodzi bez błędów i ostrzeżeń.
-- Przy szerokości 320, 360, 390, 768, 1024 i 1440 px nie ma poziomego przewijania, a słowo "elektrotechniczne" w H1 mieści się w jednej linii.
-- W `dist/index.html` jest dokładnie jeden `<h1>`, `noindex` w meta robots, poprawny JSON-LD (parsuje się jako JSON), a wszystkie kotwice z nawigacji mają swoje `id`.
+- Przy szerokości 320, 360, 390, 768, 1024 i 1440 px nie ma poziomego przewijania, a linia "i automatyk" w H1 mieści się bez łamania.
+- W `dist/index.html` jest dokładnie jeden `<h1>`, `noindex` w meta robots, JSON-LD parsuje się i zawiera `email`, a wszystkie kotwice z nawigacji mają swoje `id`.
+- Na stronie nie ma już słów: "PLC", "falownik", "protokół", "pomiary okresowe", "aluminiow", "przepięciow" (wyszukaj w `dist/`). Słowo "pomiary" występuje wyłącznie przy uprawnieniach SEP G1.
 - Wszystkie teksty zgadzają się z SPEC co do litery. Nic nie zostało dopisane.
-- Strona jest czytelna i kompletna z wyłączonym JS.
+- Schemat usług czytelny bez JS; na desktopie dwa przewody wychodzą z jednej szyny.
 
-**Etap 2: poprawki po rozmowie z klientem.** Lista z sekcji 12, zdjęcia z realizacji, jeśli klient je przyśle (sekcja "Realizacje" między "O firmie" a "Współpraca").
+**Etap 3: poprawki po rozmowie z klientem.** Otwarte punkty z sekcji 12 oraz zdjęcia, gdy klient je przyśle (sekcja "Realizacje" między "O firmie" a "Współpraca").
 
-**Etap 3: ruch.** Dodatkowe animacje w granicach zasad z 3 i 4.6, test na prawdziwym telefonie rozstrzyga.
+**Etap 4: ruch.** Dodatkowe animacje w granicach zasad z 3 i 4.6, test na prawdziwym telefonie rozstrzyga.
 
-**Etap 4: start.** Sekcja 13.
+**Etap 5: start.** Sekcja 13.
 
-## 12. Do potwierdzenia z klientem
+## 12. Ustalenia z klientem
 
-Treści są napisane na podstawie nazwy firmy, pieczątki i rozmowy. Zanim strona wystartuje, klient potwierdza:
+Potwierdzone plikiem klienta z 30.11.2026:
 
-1. Listę sześciu usług: co się zgadza, co usunąć, co dopisać.
-2. Czy obsługuje klientów prywatnych (domy, mieszkania), czy głównie firmy i przemysł. Od tego zależy, czy pozycjonujemy frazę "elektryk".
-3. Czy wykonuje pomiary z protokołem i jakie ma uprawnienia (np. świadectwa kwalifikacyjne, uprawnienia budowlane). Na stronie nie ma teraz żadnej informacji o uprawnieniach, a to mocny argument.
-4. Czy pracuje sam. Teksty są w pierwszej osobie.
-5. Obszar: promień ok. 30 km i lista miejscowości.
-6. Adres: ul. Dzieci Polskich 1 m. 45 wygląda na adres mieszkania. Czy ma być widoczny w stopce i w danych dla Google, czy wystarczy samo miasto.
-7. E-mail do pokazania na stronie (jeśli w ogóle) i skrzynka, na którą mają trafiać zapytania z formularza.
-8. Godziny, w których odbiera telefon, i czy przyjmuje zgłoszenia awarii poza nimi.
-9. Zdjęcia z realizacji (3–5) do sekcji "Realizacje".
-10. Logo: czy odrysowany sygnet (ścięta góra litery "I") jest zgodny z jego oczekiwaniem.
-11. Domena.
-12. Zgoda na podpis "Realizacja: Connectiva Studio" w stopce.
+- Zakres usług: dwie grupy po cztery pozycje (sekcja 6). Obsługuje i przemysł, i klientów prywatnych, sam nazywa się "Elektryk Automatyk", więc fraza "elektryk" jest uzasadniona.
+- Uprawnienia: SEP G1, eksploatacja i dozór do 1 kV, z pomiarami.
+- Pisze w pierwszej osobie ("działam"), wyróżnik "Bezpośredni kontakt". Teksty zostają w pierwszej osobie.
+- Teren: Tomaszów Mazowiecki i okolice, możliwe wyjazdy B2B.
+- Stopka: pełna nazwa, adres z ulicą, NIP, REGON, telefon i e-mail. Adres i e-mail są więc jawne.
+- Zdjęcia dośle później.
 
-## 13. Start na domenie (Etap 4)
+Nadal otwarte, do omówienia przy pokazaniu projektu:
+
+1. Czy wykonuje pomiary z protokołem jako osobną usługę. Ma uprawnienia obejmujące pomiary, ale nie wpisał pomiarów do zakresu. Jeśli tak, wraca usługa "Pomiary" i kartka z protokołem.
+2. Lista miejscowości i okręgi 10, 20, 30 km na schemacie okolicy: nasze założenie.
+3. "Elastyczna forma współpracy": nagłówek jest klienta, rozwinięcie nasze (jednorazowe zlecenie, pomoc doraźna, stałe wsparcie utrzymania ruchu). Czy trafne.
+4. Sekcje dopisane przez nas, których klient nie miał w szkielecie: Współpraca (cztery kroki) i Pytania. Do akceptacji albo skrócenia.
+5. Nagłówek: z jego propozycji zostało "Elektryk i automatyk", reszta trafiła do leadu i tabelki (uzasadnienie w 5.2).
+6. Godziny, w których odbiera telefon.
+7. Logo: czy odrysowany sygnet (ścięta góra litery "I") jest zgodny z jego oczekiwaniem.
+8. Domena.
+9. Zgoda na podpis "Realizacja: Connectiva Studio" w stopce.
+
+## 13. Start na domenie (Etap 5)
 
 1. Domena zarejestrowana na klienta i podpięta do Cloudflare Pages.
 2. `astro.config.mjs`: prawdziwy adres w `SITE_URL`.
@@ -589,3 +628,10 @@ Treści są napisane na podstawie nazwy firmy, pieczątki i rozmowy. Zanim stron
 - 2026-11-30: Powstaje SPEC. Stack jak w demach Connectivy (Astro 5, Tailwind 4, Cloudflare Pages). Adres roboczy w `SITE_URL`: `https://itech-tomaszow.pl` (domena jeszcze niekupiona, do podmiany). Strona w podglądzie ma `noindex`.
 - 2026-11-30: Jedna rodzina pisma (Archivo Variable) zamiast pary krojów. Powód: logo klienta samo jest zestawieniem szerokiego i wąskiego pisma.
 - 2026-11-30: Bez zdjęć na etapie wstępnym. Nie używamy zdjęć stockowych ani generowanych; czekamy na zdjęcia klienta.
+- 2026-11-30, Etap 1, przyjęte odstępstwa wykonawcze: (1) Tailwind skanuje tylko `src/`; (2) przycisk telefonu w nagłówku poniżej 416 px ma mniejszy poziomy padding, żeby nagłówek mieścił się na 320 px; (3) pasek "Zadzwoń" ma tło `navy-950` z kryciem 0.96 i górną linię 1 px; (4) drobne teksty-spoiwo spoza SPEC: treść strony 404, nagłówki punktów polityki, etykiety aria; (5) `aria-hidden` obejmuje całą kartkę dokumentu; (6) kotwice mają `scroll-margin-top: 5.5rem`.
+- 2026-11-30, treści od klienta: klient przysłał szkielet tekstów. Usługi przechodzą z sześciu pozycji "po drodze prądu" na dwie grupy po cztery pozycje w jego brzmieniu. Znikają pozycje, których nie podał: zasilanie i przyłącza, PLC i falowniki, pomiary i przeglądy.
+- 2026-11-30: H1 zmieniony na "Elektryk i automatyk" z miastem w trzeciej linii. Nagłówek klienta w całości byłby za długi na telefon i nie zawierał miasta.
+- 2026-11-30: Sekcja "Dla kogo" usunięta, bo dubluje podział usług na dwie grupy.
+- 2026-11-30: Kartka w "O firmie" przestaje być protokołem z pomiarów. Zostaje neutralny dokument z pieczątką, dopóki klient nie potwierdzi pomiarów jako usługi.
+- 2026-11-30: E-mail klienta jest publiczny (sam podał go do stopki), więc trafia do danych strony i do repo.
+

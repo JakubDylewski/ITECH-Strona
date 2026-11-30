@@ -5,10 +5,11 @@ import { site } from '../data/site';
 
 const tematy = [
   'Instalacja elektryczna',
-  'Pomiary i przeglądy',
   'Rozdzielnica',
-  'Automatyka i sterowanie',
   'Awaria',
+  'Podłączenie urządzeń',
+  'Szafa sterownicza',
+  'Maszyny i utrzymanie ruchu',
   'Inne',
 ];
 ---
@@ -23,6 +24,9 @@ const tematy = [
       </p>
       <p class="mt-9">
         <a href={'tel:' + site.phoneE164} class="t-tel">{site.phone}</a>
+      </p>
+      <p class="mt-5">
+        <a href={'mailto:' + site.email} class="kontakt-mail">{site.email}</a>
       </p>
       <p class="mt-8 text-ink-2">
         {site.legalName}<br />
@@ -79,6 +83,21 @@ const tematy = [
     </form>
   </div>
 </section>
+
+<style>
+  /* Adres e-mail pod numerem (SPEC 5.9): weight 600, wire-soft, podkreślenie 1 px. */
+  .kontakt-mail {
+    font-weight: 600;
+    color: var(--color-wire-soft);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .kontakt-mail:hover {
+    color: var(--color-ink);
+  }
+</style>
 
 <script is:inline>
   (() => {

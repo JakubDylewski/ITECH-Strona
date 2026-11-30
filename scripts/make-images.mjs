@@ -35,11 +35,12 @@ const siatka = (szer, wys, oczko) => {
 const ogSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="${NAVY}"/>
   ${siatka(1200, 630, 40)}
-  ${sygnet(80, 140, 1.1, FAZA)}
+  ${sygnet(80, 120, 1.1, FAZA)}
   <g font-family="Arial, Helvetica, sans-serif">
-    <text x="82" y="330" font-size="46" font-weight="bold" fill="${INK}">Usługi elektrotechniczne</text>
-    <text x="82" y="398" font-size="34" fill="${INK2}">Tomaszów Mazowiecki i okolice</text>
-    <text x="82" y="490" font-size="44" font-weight="bold" fill="${INK}">tel. 504 408 171</text>
+    <text x="82" y="306" font-size="44" font-weight="bold" fill="${INK}">Usługi elektrotechniczne</text>
+    <text x="82" y="376" font-size="34" fill="${INK2}">Elektryk i automatyk</text>
+    <text x="82" y="424" font-size="34" fill="${INK2}">Tomaszów Mazowiecki i okolice</text>
+    <text x="82" y="512" font-size="44" font-weight="bold" fill="${INK}">tel. 504 408 171</text>
   </g>
 </svg>`;
 

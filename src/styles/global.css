@@ -66,19 +66,20 @@
   }
 
   /* Typografia: role z sekcji 4.3 SPEC. */
+  /* Najdłuższa linia "i automatyk" ma 7,31 em szerokości (zmierzone, SPEC 4.3). */
   .t-h1 {
     font-stretch: 125%;
     font-weight: 800;
     line-height: 0.98;
     letter-spacing: -0.012em;
     color: var(--color-ink);
-    font-size: min(calc((100vw - 2.5rem) / 11.25), 5.5rem);
+    font-size: min(calc((100vw - 2.5rem) / 7.5), 6.5rem);
   }
 
   @media (min-width: 64rem) {
     /* odliczamy ramkę arkusza: 2 × 3.25rem + obramowanie */
     .t-h1 {
-      font-size: min(calc((100vw - 9rem - 2px) / 11.25), 5.5rem);
+      font-size: min(calc((100vw - 9rem - 2px) / 7.5), 6.5rem);
     }
   }
 
