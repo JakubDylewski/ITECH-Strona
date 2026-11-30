@@ -30,10 +30,12 @@ const podpis = (p: (typeof punkty)[number]) => {
         Jako elektryk i automatyk działam na terenie Tomaszowa Mazowieckiego i okolic. Dla firm i
         zakładów produkcyjnych możliwe są także dalsze wyjazdy.
       </p>
-      <ul class="inline-list t-narrow mt-7 text-[0.95rem] text-ink-2">
-        <li>{home.name}</li>
-        {towns.map((t) => <li>{t.name}</li>)}
-      </ul>
+      <div class="inline-list-clip mt-7">
+        <ul class="inline-list t-narrow text-[0.95rem] text-ink-2">
+          <li>{home.name}</li>
+          {towns.map((t) => <li>{t.name}</li>)}
+        </ul>
+      </div>
     </div>
 
     <svg

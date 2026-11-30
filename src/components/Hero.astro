@@ -28,15 +28,16 @@ const tabelka = [
         <span class="hero-dopisek mt-3 block">Tomaszów Mazowiecki i okolice</span>
       </h1>
 
-      <p class="t-lead mt-7">
-        Usługi elektryczne dla domów i firm oraz wsparcie techniczne dla przemysłu: instalacje,
-        serwis maszyn, szafy sterownicze.
-      </p>
-
       <div class="lg:flex lg:items-end lg:justify-between lg:gap-10">
-        <div id="hero-cta" class="mt-9 flex flex-col gap-3 sm:flex-row">
-          <a href={'tel:' + site.phoneE164} class="btn btn-faza w-full sm:w-auto">Zadzwoń teraz: {site.phone}</a>
-          <a href="#kontakt" class="btn btn-ghost w-full sm:w-auto">Wyślij zapytanie</a>
+        <div class="lg:min-w-0 lg:flex-1">
+          <p class="t-lead mt-7">
+            Usługi elektryczne dla domów i firm oraz wsparcie techniczne dla przemysłu: instalacje,
+            serwis maszyn, szafy sterownicze.
+          </p>
+          <div id="hero-cta" class="mt-9 flex flex-col gap-3 sm:flex-row lg:mt-7">
+            <a href={'tel:' + site.phoneE164} class="btn btn-faza w-full sm:w-auto">Zadzwoń teraz: {site.phone}</a>
+            <a href="#kontakt" class="btn btn-ghost w-full sm:w-auto">Wyślij zapytanie</a>
+          </div>
         </div>
 
         <dl class="hero-tabelka mt-10 lg:mt-0">
@@ -118,6 +119,7 @@ const tabelka = [
     /* Tabelka dzieli krawędzie z ramką arkusza: wchodzi w jej prawy dolny róg. */
     .hero-tabelka {
       width: 24rem;
+      flex: none;
       margin-right: -3.25rem;
       margin-bottom: -3.25rem;
       border-width: 1px 0 0 1px;
