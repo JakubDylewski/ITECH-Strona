@@ -1,0 +1,76 @@
+---
+// Współpraca (SPEC 5.6): cztery kroki z dużymi czerwonymi cyframi.
+// Desktop: cztery kolumny pod wspólną linią 2 px z niebieskimi punktami.
+import { steps } from '../data/site';
+---
+
+<section id="wspolpraca" class="section bg-navy-850">
+  <div class="container-page">
+    <h2 class="t-h2">Jak wygląda współpraca</h2>
+    <ol class="kroki mt-12 list-none">
+      {steps.map((krok, i) => (
+        <li class="krok">
+          <span class="krok-cyfra">{i + 1}</span>
+          <div>
+            <h3 class="t-h3">{krok.name}</h3>
+            <p class="mt-2.5">{krok.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .kroki {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .krok {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.25rem;
+  }
+
+  .krok-cyfra {
+    font-stretch: 125%;
+    font-weight: 800;
+    font-size: 2.6rem;
+    line-height: 1;
+    color: var(--color-faza);
+  }
+
+  @media (min-width: 64rem) {
+    .kroki {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+
+    .krok {
+      grid-template-columns: 1fr;
+      gap: 0;
+      position: relative;
+      border-top: 2px solid var(--color-line-strong);
+      padding-top: 2rem;
+      padding-right: 2.25rem;
+    }
+
+    /* Niebieski punkt na początku każdego kroku, na wspólnej linii. */
+    .krok::before {
+      content: '';
+      position: absolute;
+      top: -5px;
+      left: 0;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--color-wire);
+    }
+
+    .krok-cyfra {
+      font-size: 3.4rem;
+      margin-bottom: 1.1rem;
+    }
+  }
+</style>

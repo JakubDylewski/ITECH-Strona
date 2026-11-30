@@ -1,0 +1,31 @@
+---
+// Strona główna: kolejność sekcji wg SPEC 5.
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import Audience from '../components/Audience.astro';
+import About from '../components/About.astro';
+import Process from '../components/Process.astro';
+import Area from '../components/Area.astro';
+import Faq from '../components/Faq.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import CallBar from '../components/CallBar.astro';
+---
+
+<Base schema>
+  <Header />
+  <main id="tresc">
+    <Hero />
+    <Services />
+    <Audience />
+    <About />
+    <Process />
+    <Area />
+    <Faq />
+    <Contact />
+  </main>
+  <Footer />
+  <CallBar />
+</Base>

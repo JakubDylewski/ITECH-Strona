@@ -1,0 +1,126 @@
+---
+// Hero jako arkusz rysunku technicznego (SPEC 5.2): siatka, ramka, tabelka rysunkowa.
+import { site } from '../data/site';
+
+const tabelka = [
+  { etykieta: 'Wykonawca', wartosc: 'mgr inż. Ireneusz Bykowski' },
+  { etykieta: 'Zakres', wartosc: 'Instalacje, pomiary, automatyka' },
+  { etykieta: 'Teren', wartosc: 'Tomaszów Mazowiecki i ok. 30 km' },
+  { etykieta: 'Telefon', wartosc: site.phone },
+];
+---
+
+<section id="top" class="relative overflow-hidden">
+  <div class="hero-grid absolute inset-0" aria-hidden="true"></div>
+  <div class="container-page section relative">
+    <div class="hero-frame relative lg:border lg:border-line-strong lg:p-13">
+      <div class="hero-marks absolute inset-x-0 -top-6 hidden justify-between lg:flex" aria-hidden="true">
+        <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+      </div>
+      <div class="hero-marks absolute inset-y-0 -left-5 hidden flex-col justify-between lg:flex" aria-hidden="true">
+        <span>A</span><span>B</span><span>C</span><span>D</span>
+      </div>
+
+      <h1 class="t-h1">
+        <span class="block">Usługi</span>
+        <span class="block">elektrotechniczne</span>
+        <span class="block">i automatyka</span>
+        <span class="hero-dopisek mt-3 block">Tomaszów Mazowiecki i okolice</span>
+      </h1>
+
+      <p class="t-lead mt-7">
+        Instalacje elektryczne, pomiary, rozdzielnice i automatyka dla domów, firm i zakładów
+        produkcyjnych. Każde zlecenie prowadzę osobiście, od oględzin po protokół.
+      </p>
+
+      <div class="lg:flex lg:items-end lg:justify-between lg:gap-10">
+        <div id="hero-cta" class="mt-9 flex flex-col gap-3 sm:flex-row">
+          <a href={'tel:' + site.phoneE164} class="btn btn-faza w-full sm:w-auto">Zadzwoń: {site.phone}</a>
+          <a href="#kontakt" class="btn btn-ghost w-full sm:w-auto">Wyślij zapytanie</a>
+        </div>
+
+        <dl class="hero-tabelka mt-10 lg:mt-0">
+          {tabelka.map((wiersz) => (
+            <>
+              <dt class="t-narrow">{wiersz.etykieta}</dt>
+              <dd>
+                {wiersz.etykieta === 'Telefon' ? (
+                  <a href={'tel:' + site.phoneE164}>{wiersz.wartosc}</a>
+                ) : (
+                  wiersz.wartosc
+                )}
+              </dd>
+            </>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Siatka kreślarska: dwa gradienty liniowe, oczko 2.5rem, wygaszona ku dołowi. */
+  .hero-grid {
+    background-image:
+      linear-gradient(to right, rgb(91 147 255 / 0.075) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(91 147 255 / 0.075) 1px, transparent 1px);
+    background-size: 2.5rem 2.5rem;
+    mask-image: linear-gradient(to bottom, black, transparent);
+  }
+
+  .hero-dopisek {
+    font-stretch: 70%;
+    font-weight: 600;
+    font-size: clamp(1.25rem, 0.85rem + 1.9vw, 2.25rem);
+    line-height: 1.2;
+    letter-spacing: 0;
+    color: var(--color-ink-2);
+  }
+
+  .hero-marks {
+    font-stretch: 75%;
+    font-weight: 500;
+    font-size: 0.72rem;
+    color: var(--color-ink-3);
+  }
+
+  /* Tabelka rysunkowa: siatka dwukolumnowa z liniami 1 px. */
+  .hero-tabelka {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    border: 1px solid var(--color-line-strong);
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .hero-tabelka dt {
+    padding: 0.55rem 0.9rem;
+    color: var(--color-ink-3);
+    border-right: 1px solid var(--color-line);
+  }
+
+  .hero-tabelka dd {
+    padding: 0.55rem 0.9rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .hero-tabelka dd ~ dt,
+  .hero-tabelka dd ~ dd {
+    border-top: 1px solid var(--color-line);
+  }
+
+  .hero-tabelka a {
+    color: var(--color-ink);
+  }
+
+  @media (min-width: 64rem) {
+    /* Tabelka dzieli krawędzie z ramką arkusza: wchodzi w jej prawy dolny róg. */
+    .hero-tabelka {
+      width: 24rem;
+      margin-right: -3.25rem;
+      margin-bottom: -3.25rem;
+      border-width: 1px 0 0 1px;
+    }
+  }
+</style>

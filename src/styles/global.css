@@ -1,0 +1,208 @@
+/* Klasy zbieramy tylko z src/ — bez source(none) Tailwind skanowałby też SPEC.md i README. */
+@import 'tailwindcss' source(none);
+@source "../";
+
+@theme {
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-stamp: Georgia, "Times New Roman", Times, serif;
+
+  --color-navy-950: #060d24; /* kontakt, stopka */
+  --color-navy-900: #091330; /* tło strony */
+  --color-navy-850: #0c1838; /* co druga sekcja */
+  --color-navy-800: #111f47; /* pola formularza */
+  --color-navy-700: #1c2e62;
+
+  --color-faza: #e0222f;     /* czerwień logo: przewód, przycisk "Zadzwoń", cyfry kroków */
+  --color-faza-hot: #f0434d; /* hover przycisku */
+  --color-wire: #5b93ff;     /* niebieski akcent: fokus, linie, punkty */
+  --color-wire-soft: #a9c4ff;/* linki, drobne wyróżnienia tekstowe */
+
+  --color-ink: #f2f5fc;      /* nagłówki */
+  --color-ink-2: #b9c5e0;    /* tekst */
+  --color-ink-3: #8a9ac0;    /* podpisy */
+
+  --color-line: rgb(169 196 255 / 0.16);
+  --color-line-strong: rgb(169 196 255 / 0.34);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-navy-900);
+    color: var(--color-ink-2);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-wire);
+    outline-offset: 2px;
+  }
+
+  /* Kotwice nie mogą chować się pod przyklejonym nagłówkiem. */
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+@layer components {
+  .container-page {
+    width: min(100% - 2.5rem, 74rem);
+    margin-inline: auto;
+  }
+
+  .section {
+    padding-block: clamp(4rem, 9vw, 7.5rem);
+  }
+
+  /* Typografia: role z sekcji 4.3 SPEC. */
+  .t-h1 {
+    font-stretch: 125%;
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.012em;
+    color: var(--color-ink);
+    font-size: min(calc((100vw - 2.5rem) / 11.25), 5.5rem);
+  }
+
+  @media (min-width: 64rem) {
+    /* odliczamy ramkę arkusza: 2 × 3.25rem + obramowanie */
+    .t-h1 {
+      font-size: min(calc((100vw - 9rem - 2px) / 11.25), 5.5rem);
+    }
+  }
+
+  .t-h2 {
+    font-stretch: 125%;
+    font-weight: 800;
+    font-size: clamp(1.5rem, 0.95rem + 2.9vw, 3.1rem);
+    line-height: 1.05;
+    text-wrap: balance;
+    color: var(--color-ink);
+  }
+
+  .t-h3 {
+    font-stretch: 112%;
+    font-weight: 700;
+    font-size: clamp(1.2rem, 1.08rem + 0.5vw, 1.45rem);
+    color: var(--color-ink);
+  }
+
+  .t-narrow {
+    font-stretch: 75%;
+    font-weight: 600;
+  }
+
+  .t-lead {
+    font-size: clamp(1.125rem, 1.02rem + 0.5vw, 1.35rem);
+    line-height: 1.5;
+    max-width: 40rem;
+  }
+
+  /* Duży numer telefonu w sekcji kontaktu: "504 408 171" = 7,47 em. */
+  .t-tel {
+    font-stretch: 125%;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.012em;
+    color: var(--color-ink);
+    font-size: min(calc((100vw - 2.5rem) / 7.8), 3.4rem);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.6rem 1.3rem;
+    border-radius: 6px;
+    font-stretch: 106%;
+    font-weight: 700;
+    font-size: 1.0625rem;
+  }
+
+  .btn-faza {
+    background-color: var(--color-faza);
+    color: #ffffff;
+  }
+
+  .btn-faza:hover {
+    background-color: var(--color-faza-hot);
+  }
+
+  .btn-ghost {
+    border: 1px solid var(--color-line-strong);
+    color: var(--color-ink);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--color-wire);
+  }
+
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 2.75rem;
+    background-color: var(--color-navy-800);
+    border: 1px solid var(--color-line-strong);
+    border-radius: 6px;
+    padding: 0.6rem 0.85rem;
+    color: var(--color-ink);
+  }
+
+  .field:focus-visible {
+    outline: 2px solid var(--color-wire);
+    outline-offset: 0;
+    border-color: var(--color-wire);
+  }
+
+  .link {
+    color: var(--color-wire-soft);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .link:hover {
+    color: var(--color-ink);
+  }
+
+  /* Lista w jednej linii rozdzielona pionowymi kreskami 1 px (prace, miejscowości). */
+  .inline-list {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 0.4rem;
+  }
+
+  .inline-list > li + li {
+    border-left: 1px solid var(--color-line-strong);
+    margin-left: 0.7rem;
+    padding-left: 0.7rem;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    z-index: 100;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    background-color: var(--color-navy-800);
+    color: var(--color-ink);
+    transform: translateY(-300%);
+  }
+
+  .skip-link:focus-visible {
+    transform: none;
+  }
+}

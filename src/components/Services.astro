@@ -1,0 +1,140 @@
+---
+// Usługi jako schemat jednokreskowy (SPEC 5.3): czerwony przewód biegnie w dół,
+// każda usługa jest symbolem na przewodzie. Ruch opisany w SPEC 4.6.
+import ServiceSymbol from './ServiceSymbol.astro';
+import { services } from '../data/site';
+---
+
+<section id="uslugi" class="section">
+  <div class="container-page">
+    <h2 class="t-h2">Od przyłącza do maszyny</h2>
+    <p class="t-lead mt-5">
+      Zakres prac ułożony tak, jak płynie prąd: od zasilania budynku, przez rozdzielnicę i
+      instalację, po sterowanie i pomiary końcowe.
+    </p>
+
+    <div id="schemat" class="schemat relative mt-14">
+      <div class="przewod absolute" aria-hidden="true"></div>
+
+      <div class="grid grid-cols-[3.5rem_1fr] items-center gap-x-4 md:grid-cols-[4rem_1fr] md:gap-x-8">
+        <div class="sym flex justify-center py-2" style="--d:0s" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 44" class="h-11 w-14 text-ink" fill="none" stroke-width="2" stroke-linecap="round">
+            <line x1="28" y1="0" x2="28" y2="44" stroke="var(--color-faza)"></line>
+            <line x1="21" y1="14" x2="35" y2="8" stroke="currentColor"></line>
+            <line x1="21" y1="22" x2="35" y2="16" stroke="currentColor"></line>
+            <line x1="21" y1="30" x2="35" y2="24" stroke="currentColor"></line>
+          </svg>
+        </div>
+        <p class="t-narrow text-[0.95rem] text-ink-3">zasilanie 230/400 V</p>
+      </div>
+
+      <ol class="list-none">
+        {services.map((usluga, i) => (
+          <li class="grid grid-cols-[3.5rem_1fr] items-center gap-x-4 md:grid-cols-[4rem_1fr] md:gap-x-8">
+            <div class="sym flex justify-center py-2" style={`--d:${((i + 1) * 0.22).toFixed(2)}s`} aria-hidden="true">
+              <ServiceSymbol kind={usluga.symbol} />
+            </div>
+            <div class:list={['py-7', i > 0 && 'border-t border-line', 'md:grid md:grid-cols-[19rem_1fr] md:gap-8']}>
+              <h3 class="t-h3">{usluga.name}</h3>
+              <div>
+                <p class="mt-3 md:mt-0">{usluga.text}</p>
+                <ul class="inline-list t-narrow mt-3 text-[0.95rem] text-wire-soft">
+                  {usluga.jobs.map((praca) => (
+                    <li>{praca}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div class="grid grid-cols-[3.5rem_1fr] gap-x-4 md:grid-cols-[4rem_1fr] md:gap-x-8">
+        <div class="sym flex justify-center py-2" style="--d:1.54s" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 44" class="h-11 w-14 text-ink" fill="none" stroke-width="2" stroke-linecap="round">
+            <line x1="28" y1="0" x2="28" y2="20" stroke="var(--color-faza)"></line>
+            <line x1="14" y1="20" x2="42" y2="20" stroke="currentColor"></line>
+            <line x1="19" y1="27" x2="37" y2="27" stroke="currentColor"></line>
+            <line x1="24" y1="34" x2="32" y2="34" stroke="currentColor"></line>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Przewód: 2 px czerwieni przez środek kolumny symboli, od zasilania do uziemienia. */
+  .przewod {
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    left: calc(1.75rem - 1px);
+    background-color: var(--color-faza);
+  }
+
+  @media (min-width: 48rem) {
+    .przewod {
+      left: calc(2rem - 1px);
+    }
+  }
+
+  /* Pola symboli mają tło sekcji, więc przerywają przewód tam, gdzie stoi symbol. */
+  .sym {
+    background-color: var(--color-navy-900);
+    align-self: center;
+  }
+
+  /* Ruch (SPEC 4.6): klasę .is-live dodaje dopiero JS, więc bez JS schemat jest narysowany. */
+  .schemat.is-live .przewod {
+    transform-origin: top;
+    animation: rysowanie-przewodu 1.7s cubic-bezier(0.25, 0.6, 0.35, 1) both;
+  }
+
+  .schemat.is-live .sym {
+    animation: napiecie 0.45s ease-out both;
+    animation-delay: var(--d, 0s);
+  }
+
+  @keyframes rysowanie-przewodu {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+
+  @keyframes napiecie {
+    from {
+      opacity: 0.28;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .schemat.is-live .przewod,
+    .schemat.is-live .sym {
+      animation: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const schemat = document.getElementById('schemat');
+    if (!schemat || !('IntersectionObserver' in window)) return;
+    const obserwator = new IntersectionObserver(
+      (wpisy) => {
+        if (wpisy.some((wpis) => wpis.isIntersecting)) {
+          schemat.classList.add('is-live');
+          obserwator.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+    obserwator.observe(schemat);
+  })();
+</script>

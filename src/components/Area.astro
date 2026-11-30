@@ -1,0 +1,89 @@
+---
+// Obszar (SPEC 5.7): lista miejscowości i schemat zasięgu liczony z danych.
+// Środek (0,0) = Tomaszów Mazowiecki, skala 5 px na km.
+import { towns, home } from '../data/site';
+
+const SKALA = 5;
+const x = (lon: number) => Number(((lon - home.lon) * 69.26 * SKALA).toFixed(1));
+const y = (lat: number) => Number((-(lat - home.lat) * 111.2 * SKALA).toFixed(1));
+
+const punkty = towns.map((t) => ({ ...t, x: x(t.lon), y: y(t.lat) }));
+const okregi = [
+  { r: 50, podpis: '10 km' },
+  { r: 100, podpis: '20 km' },
+  { r: 150, podpis: '30 km' },
+];
+
+const podpis = (p: (typeof punkty)[number]) => {
+  if (p.label === 'left') return { x: p.x - 7, y: p.y + 4, anchor: 'end' };
+  if (p.label === 'right') return { x: p.x + 7, y: p.y + 4, anchor: 'start' };
+  if (p.label === 'top') return { x: p.x, y: p.y - 8, anchor: 'middle' };
+  return { x: p.x, y: p.y + 14, anchor: 'middle' };
+};
+---
+
+<section id="obszar" class="section">
+  <div class="container-page grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
+    <div>
+      <h2 class="t-h2">Dojazd w promieniu 30 km</h2>
+      <p class="t-lead mt-6">
+        Jako elektryk i automatyk pracuję przede wszystkim w Tomaszowie Mazowieckim i w promieniu
+        około 30 km. Dalsze zlecenia, zwłaszcza przemysłowe, ustalam indywidualnie.
+      </p>
+      <ul class="inline-list t-narrow mt-7 text-[0.95rem] text-ink-2">
+        <li>{home.name}</li>
+        {towns.map((t) => <li>{t.name}</li>)}
+      </ul>
+    </div>
+
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="-200 -190 400 380"
+      class="mx-auto w-full max-w-[26rem] lg:max-w-none"
+      role="img"
+      aria-label="Schemat zasięgu: Tomaszów Mazowiecki i miejscowości w promieniu 30 km"
+    >
+      <line x1="-200" y1="0" x2="200" y2="0" stroke="var(--color-line)" stroke-width="1"></line>
+      <line x1="0" y1="-190" x2="0" y2="190" stroke="var(--color-line)" stroke-width="1"></line>
+
+      {okregi.map((o, i) => (
+        <>
+          <circle
+            cx="0"
+            cy="0"
+            r={o.r}
+            fill="none"
+            stroke="var(--color-line-strong)"
+            stroke-width="1"
+            stroke-dasharray={i === okregi.length - 1 ? '4 5' : undefined}
+          ></circle>
+          <text x="-5" y={-(o.r + 5)} text-anchor="end" font-size="11" fill="var(--color-ink-3)">
+            {o.podpis}
+          </text>
+        </>
+      ))}
+
+      {punkty.map((p) => (
+        <>
+          <circle cx={p.x} cy={p.y} r="3.5" fill="var(--color-wire-soft)"></circle>
+          {p.label && (
+            <text
+              x={podpis(p).x}
+              y={podpis(p).y}
+              text-anchor={podpis(p).anchor}
+              font-size="13"
+              fill="var(--color-ink-2)"
+            >
+              {p.name}
+            </text>
+          )}
+        </>
+      ))}
+
+      <circle cx="0" cy="0" r="5" fill="var(--color-faza)"></circle>
+      <text x="0" y="-16" text-anchor="middle" font-size="13" font-weight="700" fill="var(--color-ink)">
+        {home.name}
+      </text>
+    </svg>
+  </div>
+</section>

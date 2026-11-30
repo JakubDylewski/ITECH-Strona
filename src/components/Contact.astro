@@ -1,0 +1,113 @@
+---
+// Kontakt (SPEC 5.9) z formularzem Web3Forms (SPEC 8).
+// Bez JS formularz wysyła się zwykłym POST; z JS pokazuje komunikat w role="status".
+import { site } from '../data/site';
+
+const tematy = [
+  'Instalacja elektryczna',
+  'Pomiary i przeglądy',
+  'Rozdzielnica',
+  'Automatyka i sterowanie',
+  'Awaria',
+  'Inne',
+];
+---
+
+<section id="kontakt" class="section border-t-2 border-faza bg-navy-950">
+  <div class="container-page grid gap-14 lg:grid-cols-2 lg:gap-16">
+    <div>
+      <h2 class="t-h2">Zadzwoń albo opisz zlecenie</h2>
+      <p class="t-lead mt-6">
+        Najszybciej przez telefon. Jeśli wygodniej napisać, wystarczy kilka zdań w formularzu, a
+        oddzwonię.
+      </p>
+      <p class="mt-9">
+        <a href={'tel:' + site.phoneE164} class="t-tel">{site.phone}</a>
+      </p>
+      <p class="mt-8 text-ink-2">
+        {site.legalName}<br />
+        {site.street}, {site.postalCode} {site.city}<br />
+        NIP {site.nip}
+      </p>
+    </div>
+
+    <form action="https://api.web3forms.com/submit" method="POST" id="formularz">
+      <input type="hidden" name="access_key" value={site.web3formsKey} />
+      <input type="hidden" name="subject" value="Zapytanie ze strony ITECH" />
+      <input type="hidden" name="from_name" value="Strona ITECH" />
+      <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" aria-hidden="true" />
+
+      <div class="grid gap-5">
+        <div>
+          <label for="pole-name" class="mb-1.5 block font-semibold text-ink">Imię i nazwisko lub firma</label>
+          <input id="pole-name" name="name" type="text" required autocomplete="name" class="field" />
+        </div>
+        <div>
+          <label for="pole-phone" class="mb-1.5 block font-semibold text-ink">Telefon</label>
+          <input id="pole-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" class="field" />
+        </div>
+        <div>
+          <label for="pole-email" class="mb-1.5 block font-semibold text-ink">
+            E-mail <span class="font-normal text-ink-3">(opcjonalnie)</span>
+          </label>
+          <input id="pole-email" name="email" type="email" autocomplete="email" class="field" />
+        </div>
+        <div>
+          <label for="pole-topic" class="mb-1.5 block font-semibold text-ink">Czego dotyczy zlecenie</label>
+          <select id="pole-topic" name="topic" class="field">
+            {tematy.map((temat) => <option value={temat}>{temat}</option>)}
+          </select>
+        </div>
+        <div>
+          <label for="pole-city" class="mb-1.5 block font-semibold text-ink">Miejscowość</label>
+          <input id="pole-city" name="city" type="text" autocomplete="address-level2" class="field" />
+        </div>
+        <div>
+          <label for="pole-message" class="mb-1.5 block font-semibold text-ink">Opis zlecenia</label>
+          <textarea id="pole-message" name="message" required rows="5" class="field"></textarea>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-faza mt-7 w-full sm:w-auto">Wyślij zapytanie</button>
+
+      <p class="mt-4 text-[0.95rem] text-ink-3">
+        Dane z formularza służą wyłącznie do odpowiedzi na zapytanie.
+        <a href="/polityka-prywatnosci/" class="link">Polityka prywatności</a>
+      </p>
+
+      <p id="formularz-status" role="status" class="mt-3 min-h-6 font-semibold text-ink"></p>
+    </form>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const formularz = document.getElementById('formularz');
+    const status = document.getElementById('formularz-status');
+    if (!formularz || !status) return;
+
+    formularz.addEventListener('submit', async (zdarzenie) => {
+      zdarzenie.preventDefault();
+      const klucz = formularz.querySelector('input[name="access_key"]').value;
+
+      if (klucz === 'TODO_WEB3FORMS_KEY') {
+        status.textContent =
+          'Tryb podglądu: formularz zacznie wysyłać wiadomości po podpięciu skrzynki klienta.';
+        return;
+      }
+
+      try {
+        const odpowiedz = await fetch(formularz.action, {
+          method: 'POST',
+          body: new FormData(formularz),
+          headers: { Accept: 'application/json' },
+        });
+        if (!odpowiedz.ok) throw new Error('HTTP ' + odpowiedz.status);
+        status.textContent = 'Zapytanie wysłane. Oddzwonię pod podany numer.';
+        formularz.reset();
+      } catch {
+        status.textContent = 'Nie udało się wysłać zapytania. Zadzwoń: 504 408 171.';
+      }
+    });
+  })();
+</script>

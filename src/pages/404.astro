@@ -1,0 +1,24 @@
+---
+// Strona 404 (SPEC 7): noindex, link do strony głównej i numer telefonu.
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+---
+
+<Base title={'Nie znaleziono strony – ' + site.name} noindex>
+  <Header />
+  <main id="tresc">
+    <div class="container-page section">
+      <h1 class="t-h2">Nie ma takiej strony</h1>
+      <p class="t-lead mt-6">
+        Adres jest błędny albo strona została przeniesiona.
+      </p>
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+        <a href="/" class="btn btn-ghost w-full sm:w-auto">Wróć na stronę główną</a>
+        <a href={'tel:' + site.phoneE164} class="btn btn-faza w-full sm:w-auto">Zadzwoń: {site.phone}</a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Base>

@@ -1,0 +1,65 @@
+---
+// Symbole schematu jednokreskowego (SPEC 5.3): kreska 2 px, końcówki zaokrąglone.
+// Odcinki przewodu w --color-faza, sam symbol w currentColor.
+import type { SymbolKind } from '../data/site';
+
+interface Props {
+  kind: SymbolKind;
+}
+
+const { kind } = Astro.props;
+
+const symbole: Record<SymbolKind, string> = {
+  zrodlo: [
+    '<line x1="28" y1="0" x2="28" y2="12" stroke="var(--color-faza)"/>',
+    '<circle cx="28" cy="28" r="16" stroke="currentColor"/>',
+    '<path d="M19 28q4.5-9 9 0t9 0" stroke="currentColor"/>',
+    '<line x1="28" y1="44" x2="28" y2="56" stroke="var(--color-faza)"/>',
+  ].join(''),
+  wylacznik: [
+    '<line x1="28" y1="0" x2="28" y2="15" stroke="var(--color-faza)"/>',
+    '<line x1="24" y1="11" x2="32" y2="19" stroke="currentColor"/>',
+    '<line x1="32" y1="11" x2="24" y2="19" stroke="currentColor"/>',
+    '<line x1="28" y1="41" x2="16" y2="19" stroke="currentColor"/>',
+    '<line x1="28" y1="41" x2="28" y2="56" stroke="var(--color-faza)"/>',
+  ].join(''),
+  rozgalezienie: [
+    '<line x1="28" y1="0" x2="28" y2="56" stroke="var(--color-faza)"/>',
+    '<line x1="28" y1="28" x2="48" y2="14" stroke="currentColor"/>',
+    '<line x1="28" y1="28" x2="50" y2="28" stroke="currentColor"/>',
+    '<line x1="28" y1="28" x2="48" y2="42" stroke="currentColor"/>',
+    '<circle cx="48" cy="14" r="3" stroke="currentColor" fill="var(--color-navy-900)"/>',
+    '<circle cx="50" cy="28" r="3" stroke="currentColor" fill="var(--color-navy-900)"/>',
+    '<circle cx="48" cy="42" r="3" stroke="currentColor" fill="var(--color-navy-900)"/>',
+    '<circle cx="28" cy="28" r="4" fill="var(--color-faza)"/>',
+  ].join(''),
+  cewka: [
+    '<line x1="28" y1="0" x2="28" y2="17" stroke="var(--color-faza)"/>',
+    '<rect x="13" y="17" width="30" height="22" stroke="currentColor"/>',
+    '<line x1="28" y1="39" x2="28" y2="56" stroke="var(--color-faza)"/>',
+    '<line x1="43" y1="28" x2="55" y2="28" stroke="currentColor" stroke-dasharray="3 4"/>',
+  ].join(''),
+  zwarcie: [
+    '<line x1="28" y1="0" x2="28" y2="56" stroke="var(--color-faza)"/>',
+    '<polyline points="52,7 40,23 47,25 34,41" stroke="currentColor" stroke-linejoin="round"/>',
+    '<polyline points="34,32 34,41 43,40" stroke="currentColor" stroke-linejoin="round"/>',
+  ].join(''),
+  miernik: [
+    '<line x1="28" y1="0" x2="28" y2="12" stroke="var(--color-faza)"/>',
+    '<circle cx="28" cy="28" r="16" stroke="currentColor"/>',
+    '<polyline points="21,21 28,36 35,21" stroke="currentColor" stroke-linejoin="round"/>',
+    '<line x1="28" y1="44" x2="28" y2="56" stroke="var(--color-faza)"/>',
+  ].join(''),
+};
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 56 56"
+  class="h-14 w-14 text-ink"
+  fill="none"
+  stroke-width="2"
+  stroke-linecap="round"
+  aria-hidden="true"
+  set:html={symbole[kind]}
+/>

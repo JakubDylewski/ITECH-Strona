@@ -1,0 +1,19 @@
+{
+  "name": "itech-strona",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "images": "node scripts/make-images.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.6.0",
+    "@fontsource-variable/archivo": "^5.2.8",
+    "@tailwindcss/vite": "^4.1.0",
+    "astro": "^5.18.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

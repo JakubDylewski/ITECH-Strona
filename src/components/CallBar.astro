@@ -1,0 +1,55 @@
+---
+// Pasek "Zadzwoń" (SPEC 5.11): tylko poniżej 832 px, wysuwa się, gdy przyciski hero
+// znikną z ekranu, i chowa się, gdy widać sekcję kontaktu. Bez JS pozostaje schowany.
+import { site } from '../data/site';
+---
+
+<div id="pasek-zadzwon" class="pasek fixed inset-x-0 bottom-0 z-40 min-[52rem]:hidden">
+  <div class="container-page flex gap-2.5 py-3">
+    <a href={'tel:' + site.phoneE164} class="btn btn-faza grow-[2] basis-0">Zadzwoń</a>
+    <a href="#kontakt" class="btn btn-ghost grow basis-0">Napisz</a>
+  </div>
+</div>
+
+<style>
+  .pasek {
+    background-color: rgb(6 13 36 / 0.96);
+    border-top: 1px solid var(--color-line);
+    padding-bottom: env(safe-area-inset-bottom);
+    transform: translateY(110%);
+    transition: transform 0.3s ease;
+  }
+
+  .pasek.is-on {
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pasek {
+      transition: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const pasek = document.getElementById('pasek-zadzwon');
+    const cta = document.getElementById('hero-cta');
+    const kontakt = document.getElementById('kontakt');
+    if (!pasek || !cta || !kontakt || !('IntersectionObserver' in window)) return;
+
+    let ctaWidoczne = true;
+    let kontaktWidoczny = false;
+
+    const obserwator = new IntersectionObserver((wpisy) => {
+      for (const wpis of wpisy) {
+        if (wpis.target === cta) ctaWidoczne = wpis.isIntersecting;
+        if (wpis.target === kontakt) kontaktWidoczny = wpis.isIntersecting;
+      }
+      pasek.classList.toggle('is-on', !ctaWidoczne && !kontaktWidoczny);
+    });
+
+    obserwator.observe(cta);
+    obserwator.observe(kontakt);
+  })();
+</script>

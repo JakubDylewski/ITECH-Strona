@@ -1,0 +1,41 @@
+---
+// Sygnet słowny ITECH odrysowany na czysto (SPEC 4.4).
+// lockup = wersja z dopiskiem "Usługi elektrotechniczne" pod sygnetem.
+// mono = wypełnienie currentColor (pieczątka); bez mono sygnet jest czerwony.
+interface Props {
+  lockup?: boolean;
+  mono?: boolean;
+  class?: string;
+}
+
+const { lockup = false, mono = false, class: className } = Astro.props;
+const fill = mono ? 'currentColor' : 'var(--color-faza)';
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox={lockup ? '0 0 518 172' : '0 0 518 100'}
+  class={className}
+  aria-hidden="true"
+>
+  <g fill={fill}>
+    <polygon points="0,100 0,20 28,0 28,100"></polygon>
+    <rect x="42" y="0" width="110" height="28"></rect><rect x="83" y="0" width="28" height="100"></rect>
+    <rect x="166" y="0" width="28" height="100"></rect><rect x="166" y="0" width="104" height="26"></rect>
+    <rect x="166" y="37" width="94" height="26"></rect><rect x="166" y="74" width="104" height="26"></rect>
+    <path d="M392 0H300Q284 0 284 16V84Q284 100 300 100H392V74H312V26H392Z"></path>
+    <rect x="406" y="0" width="28" height="100"></rect><rect x="490" y="0" width="28" height="100"></rect>
+    <rect x="406" y="37" width="112" height="26"></rect>
+  </g>
+  {lockup && (
+    <text
+      x="0"
+      y="160"
+      textLength="518"
+      lengthAdjust="spacingAndGlyphs"
+      font-size="58"
+      font-weight="700"
+      style="font-stretch:70%"
+      fill="currentColor">Usługi elektrotechniczne</text>
+  )}
+</svg>

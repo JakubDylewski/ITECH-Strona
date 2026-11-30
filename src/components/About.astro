@@ -1,0 +1,124 @@
+---
+// O firmie (SPEC 5.5): tekst i kartka protokołu z odbitą pieczątką klienta.
+import Logo from './Logo.astro';
+---
+
+<section id="o-firmie" class="section">
+  <div class="container-page grid gap-14 lg:grid-cols-2 lg:items-center lg:gap-16">
+    <div>
+      <h2 class="t-h2">Jedna osoba odpowiada za całość</h2>
+      <p class="mt-7">
+        ITECH to działalność, którą prowadzę osobiście: mgr inż. Ireneusz Bykowski. Kto dzwoni pod
+        numer z tej strony, rozmawia z osobą, która przyjedzie na miejsce, wykona pracę i podpisze
+        się pod nią własną pieczątką.
+      </p>
+      <p class="mt-5">
+        Łączę dwie rzeczy, które zwykle zleca się osobno: klasyczną elektrykę i automatykę. Ta sama
+        osoba poprowadzi instalację, uzbroi rozdzielnicę i uruchomi sterowanie.
+      </p>
+      <p class="mt-5">
+        Pracuję w Tomaszowie Mazowieckim i okolicznych miejscowościach, dla klientów prywatnych,
+        firm i zakładów produkcyjnych.
+      </p>
+    </div>
+
+    <div>
+      <div class="protokol" aria-hidden="true">
+        <p class="protokol-tytul">Protokół z pomiarów</p>
+        <table class="protokol-tabela">
+          <thead>
+            <tr><th>Obwód</th><th>Zabezpieczenie</th><th>Wynik</th></tr>
+          </thead>
+          <tbody>
+            <tr><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+        <div class="pieczatka">
+          <p class="pieczatka-imie">mgr inż. Ireneusz Bykowski</p>
+          <div class="pieczatka-sygnet"><Logo mono class="h-auto w-full" /></div>
+          <p class="pieczatka-linia">Usługi elektrotechniczne</p>
+          <p class="pieczatka-linia">tel. 504 408 171</p>
+        </div>
+      </div>
+      <p class="sr-only">
+        Pieczątka firmowa: mgr inż. Ireneusz Bykowski, ITECH Usługi elektrotechniczne
+      </p>
+      <svg width="0" height="0" class="absolute" aria-hidden="true">
+        <filter id="tusz">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="szum"></feTurbulence>
+          <feDisplacementMap in="SourceGraphic" in2="szum" scale="2"></feDisplacementMap>
+        </filter>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Kartka protokołu: jasny papier, lekki obrót, miękki cień. */
+  .protokol {
+    max-width: 23.5rem;
+    background-color: #eef1f7;
+    color: #1b2a57;
+    transform: rotate(1.4deg);
+    box-shadow: 0 18px 45px rgb(2 6 20 / 0.45);
+    padding: 1.6rem 1.5rem 1.4rem;
+  }
+
+  .protokol-tytul {
+    font-weight: 700;
+    font-stretch: 112%;
+    font-size: 1.1rem;
+  }
+
+  .protokol-tabela {
+    width: 100%;
+    margin-top: 0.9rem;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+
+  .protokol-tabela th {
+    text-align: left;
+    font-weight: 600;
+    padding: 0.35rem 0.5rem;
+    border: 1px solid rgb(27 42 87 / 0.35);
+  }
+
+  .protokol-tabela td {
+    height: 1.9rem;
+    border: 1px solid rgb(27 42 87 / 0.35);
+  }
+
+  /* Pieczątka w niebieskim tuszu, układ z prawdziwej pieczątki klienta. */
+  .pieczatka {
+    margin-top: 1.4rem;
+    margin-left: auto;
+    width: fit-content;
+    text-align: center;
+    color: #2446b6;
+    transform: rotate(-4deg);
+    filter: url(#tusz);
+    line-height: 1.35;
+  }
+
+  .pieczatka-imie {
+    font-family: var(--font-stamp);
+    font-style: italic;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  .pieczatka-sygnet {
+    width: 9.6rem;
+    height: auto;
+    margin: 0.35rem auto 0.3rem;
+  }
+
+  .pieczatka-linia {
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+</style>

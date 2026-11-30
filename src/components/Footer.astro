@@ -1,0 +1,51 @@
+---
+// Stopka (SPEC 5.10). Dodatkowy dolny odstęp na mobile, żeby pasek "Zadzwoń" nic nie zasłaniał.
+import Logo from './Logo.astro';
+import { site, nav } from '../data/site';
+---
+
+<footer class="border-t border-line bg-navy-950 pt-14 pb-28 min-[52rem]:pb-10">
+  <div class="container-page">
+    <div class="text-ink-2">
+      <Logo lockup class="h-auto w-[11.5rem]" />
+    </div>
+
+    <div class="mt-12 grid gap-10 sm:grid-cols-3">
+      <div>
+        <h3 class="t-h3 text-[1.05rem]">Dane firmy</h3>
+        <p class="mt-3 text-[0.95rem]">
+          {site.legalName}<br />
+          {site.street}<br />
+          {site.postalCode} {site.city}<br />
+          NIP {site.nip}<br />
+          REGON {site.regon}
+        </p>
+      </div>
+      <div>
+        <h3 class="t-h3 text-[1.05rem]">Kontakt</h3>
+        <p class="mt-3 text-[0.95rem]">
+          <a href={'tel:' + site.phoneE164} class="link">tel. {site.phone}</a>
+        </p>
+      </div>
+      <div>
+        <h3 class="t-h3 text-[1.05rem]">Na stronie</h3>
+        <ul class="mt-3 text-[0.95rem]">
+          {nav.map((item) => (
+            <li class="mt-1 first:mt-0">
+              <a href={'/' + item.href} class="hover:text-ink">{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-5 text-[0.9rem] text-ink-3">
+      <p>© 2026 ITECH Usługi elektrotechniczne</p>
+      <a href="/polityka-prywatnosci/" class="link">Polityka prywatności</a>
+      <p>
+        Realizacja:
+        <a href="https://connectiva.studio" rel="noopener" class="link">Connectiva Studio</a>
+      </p>
+    </div>
+  </div>
+</footer>

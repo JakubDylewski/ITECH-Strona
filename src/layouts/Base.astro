@@ -1,0 +1,125 @@
+---
+// Wspólny szkielet strony: head, SEO, dane strukturalne, skip link (SPEC 7).
+import '@fontsource-variable/archivo/wdth.css';
+import archivoLatin from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import archivoLatinExt from '@fontsource-variable/archivo/files/archivo-latin-ext-wdth-normal.woff2?url';
+import '../styles/global.css';
+import { site, services, faq, towns, home } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  schema?: boolean;
+}
+
+const {
+  title = site.title,
+  description = site.description,
+  noindex = false,
+  schema = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og-image.png', Astro.site);
+const robots =
+  noindex || !site.indexable ? 'noindex, nofollow' : 'index, follow, max-image-preview:large';
+
+const firmaId = new URL('/', Astro.site).href + '#firma';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Electrician',
+      '@id': firmaId,
+      name: site.name,
+      legalName: site.legalName,
+      url: new URL('/', Astro.site).href,
+      telephone: site.phoneE164,
+      image: ogImage.href,
+      description: site.description,
+      founder: {
+        '@type': 'Person',
+        name: site.owner,
+        honorificPrefix: site.ownerTitle,
+      },
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: site.street,
+        postalCode: site.postalCode,
+        addressLocality: site.city,
+        addressRegion: site.region,
+        addressCountry: 'PL',
+      },
+      areaServed: [
+        { '@type': 'City', name: home.name },
+        ...towns.map((t) => ({ '@type': 'City', name: t.name })),
+      ],
+      taxID: site.nip.replaceAll('-', ''),
+      knowsAbout: services.map((s) => s.name),
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: site.name,
+        itemListElement: services.map((s) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: s.name,
+            description: s.text,
+          },
+        })),
+      },
+    },
+    {
+      '@type': 'WebSite',
+      url: new URL('/', Astro.site).href,
+      name: site.name,
+      inLanguage: 'pl-PL',
+      publisher: { '@id': firmaId },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faq.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonical.href} />
+    <meta name="theme-color" content="#091330" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" as="font" type="font/woff2" href={archivoLatin} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={archivoLatinExt} crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={ogImage.href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={site.name} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a href="#tresc" class="skip-link">Przejdź do treści</a>
+    <slot />
+  </body>
+</html>
