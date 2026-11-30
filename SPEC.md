@@ -139,7 +139,7 @@ Sygnet słowny z prostych kształtów, wzorowany na logo z koszulki i pieczątek
 
 - Zaokrąglenie 6 px tylko na przyciskach i polach formularza. Wszystko inne ma ostre narożniki (arkusz, tabelka, kartka dokumentu).
 - Linie 1 px w kolorach `--color-line` i `--color-line-strong`. Przewód schematu 2 px.
-- Sekcje na przemian `navy-900` i `navy-850`. Odstęp pionowy sekcji: `clamp(4rem, 9vw, 7.5rem)`.
+- Tła sekcji na przemian: hero i usługi `navy-900`, o firmie `navy-850`, współpraca `navy-900`, obszar `navy-850`, pytania `navy-900`, kontakt `navy-950`. Odstęp pionowy sekcji: `clamp(4rem, 9vw, 7.5rem)`.
 - Kontener: `width: min(100% - 2.5rem, 74rem)`.
 
 ### 4.6 Ruch
@@ -222,6 +222,7 @@ Sekcję zastąpił podział usług na dwie grupy (5.3). Komponent `Audience.astr
 ### 5.5 O firmie (`id="o-firmie"`)
 
 - H2: "Jedna osoba odpowiada za całość"
+- Tło `navy-850`.
 - Wstęp: "ITECH to działalność, którą prowadzę osobiście: mgr inż. Ireneusz Bykowski, elektryk i automatyk z Tomaszowa Mazowieckiego."
 - Pod wstępem trzy wyróżniki z danych (`reasons`): H3 i jedno zdanie. Jeden pod drugim, rozdzielone linią 1 px. Bez ikon, bez kart, bez numerów.
 - Obok (pod tekstem na mobile): kartka dokumentu. Jasny papier `#eef1f7`, tekst `#1b2a57`, obrót 1,4°, miękki cień, szerokość do 23.5rem.
@@ -239,11 +240,12 @@ Sekcję zastąpił podział usług na dwie grupy (5.3). Komponent `Audience.astr
 
 - H2: "Jak wygląda współpraca"
 - `<ol>` z czterech kroków (`steps`). Tu numery są uzasadnione, bo to kolejność: duże czerwone cyfry 1–4 (rola H1, 2.6rem mobile, 3.4rem desktop), H3 i akapit.
-- Mobile: kroki jeden pod drugim, cyfra po lewej. Desktop: cztery kolumny, nad nimi wspólna linia 2 px z niebieskim punktem na początku każdego kroku. Tło `navy-850`.
+- Mobile: kroki jeden pod drugim, cyfra po lewej. Desktop: cztery kolumny, nad nimi wspólna linia 2 px z niebieskim punktem na początku każdego kroku. Tło `navy-900`.
 
 ### 5.7 Obszar (`id="obszar"`)
 
 - H2: "Gdzie pracuję"
+- Tło `navy-850`.
 - Tekst: "Jako elektryk i automatyk działam na terenie Tomaszowa Mazowieckiego i okolic. Dla firm i zakładów produkcyjnych możliwe są także dalsze wyjazdy."
 - Lista miejscowości (Tomaszów Mazowiecki + wszystkie z `towns`), wąskim krojem, w linii, rozdzielona kreskami 1 px.
 - Obok schemat zasięgu, inline SVG generowany z danych:
@@ -258,7 +260,7 @@ Sekcję zastąpił podział usług na dwie grupy (5.3). Komponent `Audience.astr
 ### 5.8 Pytania (`id="pytania"`)
 
 - H2: "Częste pytania"
-- Sześć `<details>` z danych (`faq`), wspólny atrybut `name="pytania"` (otwarte naraz jedno). `summary` bez domyślnego znacznika, po prawej plus w `wire-soft`, który po otwarciu obraca się o 45°. Linie 1 px między pytaniami. Szerokość do 52rem. Tło `navy-850`.
+- Sześć `<details>` z danych (`faq`), wspólny atrybut `name="pytania"` (otwarte naraz jedno). `summary` bez domyślnego znacznika, po prawej plus w `wire-soft`, który po otwarciu obraca się o 45°. Linie 1 px między pytaniami. Szerokość do 52rem. Tło `navy-900`.
 
 ### 5.9 Kontakt (`id="kontakt"`)
 
@@ -634,4 +636,6 @@ Nadal otwarte, do omówienia przy pokazaniu projektu:
 - 2026-11-30: Sekcja "Dla kogo" usunięta, bo dubluje podział usług na dwie grupy.
 - 2026-11-30: Kartka w "O firmie" przestaje być protokołem z pomiarów. Zostaje neutralny dokument z pieczątką, dopóki klient nie potwierdzi pomiarów jako usługi.
 - 2026-11-30: E-mail klienta jest publiczny (sam podał go do stopki), więc trafia do danych strony i do repo.
+- 2026-11-30, poprawka 2.1: po usunięciu "Dla kogo" trzy sekcje z rzędu miały tło `navy-900`, więc tła idą teraz na przemian: hero i usługi `navy-900`, o firmie `navy-850`, współpraca `navy-900`, obszar `navy-850`, pytania `navy-900`, kontakt `navy-950` (zapisane w 4.5, poprawione w 5.5–5.8). Pola symboli schematu zostają na `navy-900`, bo sekcja usług nie zmienia tła.
+- 2026-11-30, Etap 2, przyjęte odstępstwa wykonawcze: (1) kafle symboli bez pionowego paddingu, żeby odcinki przewodu wewnątrz symboli stykały się z przewodem w tle; (2) węzeł r5 przy nagłówku grupy widoczny także na desktopie, jako punkt odgałęzienia od szyny; (3) kolumny grup na desktopie mają różne długości, a uziemienie stoi tuż po ostatniej pozycji grupy; (4) rozmieszczenie i wielkości tekstów na obrazie OG to wybór wykonawczy (SPEC podaje tylko treści napisów).
 
