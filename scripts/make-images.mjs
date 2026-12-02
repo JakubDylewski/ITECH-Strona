@@ -16,7 +16,7 @@ const INK2 = '#b9c5e0';
 // Sygnet ITECH ze SPEC 4.4 (viewBox 0 0 518 100).
 const sygnet = (x, y, skala, fill) => `
   <g transform="translate(${x} ${y}) scale(${skala})" fill="${fill}">
-    <polygon points="0,100 0,20 28,0 28,100"/>
+    <rect x="0" y="0" width="28" height="100"/>
     <rect x="42" y="0" width="110" height="28"/><rect x="83" y="0" width="28" height="100"/>
     <rect x="166" y="0" width="28" height="100"/><rect x="166" y="0" width="104" height="26"/>
     <rect x="166" y="37" width="94" height="26"/><rect x="166" y="74" width="104" height="26"/>
@@ -38,7 +38,7 @@ const ogSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"
   ${sygnet(80, 120, 1.1, FAZA)}
   <g font-family="Arial, Helvetica, sans-serif">
     <text x="82" y="306" font-size="44" font-weight="bold" fill="${INK}">Usługi elektrotechniczne</text>
-    <text x="82" y="376" font-size="34" fill="${INK2}">Elektryk i automatyk</text>
+    <text x="82" y="376" font-size="34" fill="${INK2}">Elektryk automatyk</text>
     <text x="82" y="424" font-size="34" fill="${INK2}">Tomaszów Mazowiecki i okolice</text>
     <text x="82" y="512" font-size="44" font-weight="bold" fill="${INK}">tel. 504 408 171</text>
   </g>
@@ -46,7 +46,7 @@ const ogSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"
 
 const ikonaSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 64 64">
   <rect width="64" height="64" fill="${NAVY}"/>
-  <polygon points="10,50 10,21 20,14 20,50" fill="${FAZA}"/>
+  <rect x="10" y="14" width="10" height="36" fill="${FAZA}"/>
   <rect x="26" y="14" width="30" height="10" fill="${INK}"/>
   <rect x="36" y="14" width="10" height="36" fill="${INK}"/>
 </svg>`;

@@ -6,7 +6,7 @@
 
 ## 1. Klient i cel
 
-- Klient: ITECH Usługi elektrotechniczne Ireneusz Bykowski, Tomaszów Mazowiecki. Elektryk i automatyk: usługi elektryczne dla domów i małych firm oraz wsparcie techniczne dla przemysłu (B2B). Właściciel: mgr inż. Ireneusz Bykowski, uprawnienia SEP G1.
+- Klient: ITECH Usługi elektrotechniczne Ireneusz Bykowski, Tomaszów Mazowiecki. Elektryk automatyk: usługi elektryczne dla domów i małych firm oraz wsparcie techniczne dla przemysłu (B2B). Właściciel: mgr inż. Ireneusz Bykowski, uprawnienia SEP G1.
 - Zakres strony: jedna przewijana strona-wizytówka (one page): o firmie, zakres usług, obszar działania, kontakt (telefon, e-mail, formularz). Wersja na telefon i komputer, SSL, ustawienia pod Google.
 - Cel strony: telefon albo zapytanie od klienta z Tomaszowa Mazowieckiego i okolic.
 - Odbiorca: dwie grupy wskazane przez klienta. Przemysł i firmy (działy utrzymania ruchu, kierownicy produkcji) oraz dom i mały biznes. Najczęściej na telefonie, często w pośpiechu (awaria).
@@ -103,12 +103,12 @@ Jedna rodzina, Archivo Variable (oś szerokości 62–125%, grubość 100–900)
 | Tekst | 100% | 400 | 1.0625rem, line-height 1.6, linia do ok. 70 znaków |
 | Przyciski | 106% | 700 | 1.0625rem |
 
-Rozmiar H1 jest policzony, nie zgadywany. Najdłuższa linia "i automatyk" ma w tym kroju 7,31 em szerokości (zmierzone), więc:
+Rozmiar H1 jest policzony, nie zgadywany. Najdłuższa linia "automatyk" ma w tym kroju 6,70 em szerokości (zmierzone), więc:
 
 ```css
-.t-h1 { font-size: min(calc((100vw - 2.5rem) / 7.5), 6.5rem); }
+.t-h1 { font-size: min(calc((100vw - 2.5rem) / 6.9), 6.5rem); }
 @media (min-width: 64rem) { /* odliczamy ramkę arkusza: 2 × 3.25rem + obramowanie */
-  .t-h1 { font-size: min(calc((100vw - 9rem - 2px) / 7.5), 6.5rem); }
+  .t-h1 { font-size: min(calc((100vw - 9rem - 2px) / 6.9), 6.5rem); }
 }
 ```
 
@@ -118,10 +118,10 @@ Czego nie robimy: żadnego kroju monospace, żadnych wersalików z trackingiem n
 
 ### 4.4 Logo (odrysowane na czysto, SVG)
 
-Sygnet słowny z prostych kształtów, wzorowany na logo z koszulki i pieczątek: szerokie, ciężkie litery, "I" ze ściętą górą. `viewBox="0 0 518 100"`, wypełnienie `var(--color-faza)`:
+Sygnet słowny z prostych kształtów, wzorowany na logo z koszulki i pieczątek: szerokie, ciężkie litery. `viewBox="0 0 518 100"`, wypełnienie `var(--color-faza)`:
 
 ```svg
-<polygon points="0,100 0,20 28,0 28,100"/>                                   <!-- I -->
+<rect x="0" y="0" width="28" height="100"/>                                  <!-- I -->
 <rect x="42" y="0" width="110" height="28"/><rect x="83" y="0" width="28" height="100"/> <!-- T -->
 <rect x="166" y="0" width="28" height="100"/><rect x="166" y="0" width="104" height="26"/>
 <rect x="166" y="37" width="94" height="26"/><rect x="166" y="74" width="104" height="26"/> <!-- E -->
@@ -133,7 +133,7 @@ Sygnet słowny z prostych kształtów, wzorowany na logo z koszulki i pieczątek
 - Komponent `Logo.astro` z propsami: `lockup` (z dopiskiem) i `mono` (wypełnienie `currentColor`, do pieczątki).
 - Wersja z dopiskiem: `viewBox="0 0 518 172"`, pod sygnetem `<text x="0" y="160" textLength="518" lengthAdjust="spacingAndGlyphs" font-size="58" font-weight="700" style="font-stretch:70%" fill="currentColor">Usługi elektrotechniczne</text>`. Dopisek ma szerokość sygnetu, jak na koszulce.
 - Nagłówek strony: sam sygnet (wys. 20 px mobile, 23 px desktop), od 640 px obok niego dopisek jako zwykły tekst. Stopka: wersja z dopiskiem.
-- Favicon (`public/favicon.svg`, 64×64): granatowy kwadrat `#091330`, czerwone "I" ze ściętą górą i białe "T".
+- Favicon (`public/favicon.svg`, 64×64): granatowy kwadrat `#091330`, czerwone "I" i białe "T".
 
 ### 4.5 Kształty
 
@@ -166,7 +166,7 @@ Kolejność: nagłówek, hero, usługi, o firmie, współpraca, obszar, pytania,
 mobile                               desktop (od 1024 px)
 +--------------------------+         +-1------2------3------4------5------6-+
 | Elektryk                 |        A| Elektryk                              |
-| i automatyk              |         | i automatyk                           |
+| automatyk                |         | automatyk                             |
 | Tomaszów Maz. i okolice  |        B| Tomaszów Mazowiecki i okolice         |
 |                          |         |                                       |
 | lead                     |        C| lead                   +-------------+|
@@ -178,8 +178,8 @@ mobile                               desktop (od 1024 px)
 +--------------------------+
 ```
 
-- H1, trzy linie w jednym `<h1>`: `Elektryk` / `i automatyk` (każda jako `display:block`, rola H1) oraz trzecia linia `Tomaszów Mazowiecki i okolice` w roli wąskiego dopisku (font-stretch 70%, weight 600, `clamp(1.25rem, 0.85rem + 1.9vw, 2.25rem)`, kolor `ink-2`). To ten sam układ co logo: szerokie nad wąskim.
-- Klient zaproponował nagłówek "Elektryk Automatyk – Instalacje, Serwis Maszyn i Wsparcie B2B". Do H1 bierzemy z niego "Elektryk i automatyk", a resztę przenosimy do leadu i tabelki. Powód: H1 ma zawierać miasto (Google) i mieścić się na telefonie w dwóch mocnych liniach.
+- H1, trzy linie w jednym `<h1>`: `Elektryk` / `automatyk` (każda jako `display:block`, rola H1) oraz trzecia linia `Tomaszów Mazowiecki i okolice` w roli wąskiego dopisku (font-stretch 70%, weight 600, `clamp(1.25rem, 0.85rem + 1.9vw, 2.25rem)`, kolor `ink-2`). To ten sam układ co logo: szerokie nad wąskim.
+- Klient zaproponował nagłówek "Elektryk Automatyk – Instalacje, Serwis Maszyn i Wsparcie B2B". Do H1 bierzemy z niego "Elektryk automatyk" (bez "i", decyzja klienta z 2.12.2026), a resztę przenosimy do leadu i tabelki. Powód: H1 ma zawierać miasto (Google) i mieścić się na telefonie w dwóch mocnych liniach.
 - Lead: "Usługi elektryczne dla domów i firm oraz wsparcie techniczne dla przemysłu: instalacje, serwis maszyn, szafy sterownicze."
 - Przyciski: czerwony "Zadzwoń teraz: 504 408 171" (`tel:`) i konturowy "Wyślij zapytanie" (`#kontakt`). Na mobile oba na pełną szerokość.
 - Tabelka rysunkowa (`<dl>`, siatka dwukolumnowa z liniami 1 px, etykieta wąskim krojem w `ink-3`, wartość weight 600 w `ink`):
@@ -223,7 +223,7 @@ Sekcję zastąpił podział usług na dwie grupy (5.3). Komponent `Audience.astr
 
 - H2: "Jedna osoba odpowiada za całość"
 - Tło `navy-850`.
-- Wstęp: "ITECH to działalność, którą prowadzę osobiście: mgr inż. Ireneusz Bykowski, elektryk i automatyk z Tomaszowa Mazowieckiego."
+- Wstęp: "ITECH to działalność, którą prowadzę osobiście: mgr inż. Ireneusz Bykowski, elektryk automatyk z Tomaszowa Mazowieckiego."
 - Pod wstępem trzy wyróżniki z danych (`reasons`): H3 i jedno zdanie. Jeden pod drugim, rozdzielone linią 1 px. Bez ikon, bez kart, bez numerów.
 - Obok (pod tekstem na mobile): kartka dokumentu. Jasny papier `#eef1f7`, tekst `#1b2a57`, obrót 1,4°, miękki cień, szerokość do 23.5rem.
   - Bez tytułu i bez tabeli. Nie sugerujemy protokołu z pomiarów, dopóki klient nie potwierdzi, że sprzedaje pomiary jako usługę (sekcja 12).
@@ -246,7 +246,7 @@ Sekcję zastąpił podział usług na dwie grupy (5.3). Komponent `Audience.astr
 
 - H2: "Gdzie pracuję"
 - Tło `navy-850`.
-- Tekst: "Jako elektryk i automatyk działam na terenie Tomaszowa Mazowieckiego i okolic. Dla firm i zakładów produkcyjnych możliwe są także dalsze wyjazdy."
+- Tekst: "Jako elektryk automatyk działam na terenie Tomaszowa Mazowieckiego i okolic. Dla firm i zakładów produkcyjnych możliwe są także dalsze wyjazdy."
 - Lista miejscowości (Tomaszów Mazowiecki + wszystkie z `towns`), wąskim krojem, w linii, rozdzielona kreskami 1 px.
 - Obok schemat zasięgu, inline SVG generowany z danych:
   - `viewBox="-200 -190 400 380"`, środek (0,0) = Tomaszów, skala 5 px na km.
@@ -260,7 +260,7 @@ Sekcję zastąpił podział usług na dwie grupy (5.3). Komponent `Audience.astr
 ### 5.8 Pytania (`id="pytania"`)
 
 - H2: "Częste pytania"
-- Sześć `<details>` z danych (`faq`), wspólny atrybut `name="pytania"` (otwarte naraz jedno). `summary` bez domyślnego znacznika, po prawej plus w `wire-soft`, który po otwarciu obraca się o 45°. Linie 1 px między pytaniami. Szerokość do 52rem. Tło `navy-900`.
+- Pięć `<details>` z danych (`faq`), wspólny atrybut `name="pytania"` (otwarte naraz jedno). `summary` bez domyślnego znacznika, po prawej plus w `wire-soft`, który po otwarciu obraca się o 45°. Linie 1 px między pytaniami. Szerokość do 52rem. Tło `navy-900`.
 
 ### 5.9 Kontakt (`id="kontakt"`)
 
@@ -321,9 +321,9 @@ export const site = {
 
   credential: 'SEP G1: eksploatacja i dozór do 1 kV, pomiary',
 
-  title: 'Elektryk i automatyk Tomaszów Mazowiecki – ITECH',
+  title: 'Elektryk automatyk Tomaszów Mazowiecki – ITECH',
   description:
-    'Elektryk i automatyk z Tomaszowa Mazowieckiego: instalacje, rozdzielnice, usuwanie awarii, szafy sterownicze i serwis maszyn. SEP G1. Tel. 504 408 171.',
+    'Elektryk automatyk z Tomaszowa Mazowieckiego: instalacje, rozdzielnice, usuwanie awarii, szafy sterownicze i serwis maszyn. SEP G1. Tel. 504 408 171.',
 };
 
 export const nav = [
@@ -474,12 +474,8 @@ export const faq = [
     a: 'Świadectwa kwalifikacyjne SEP G1 w zakresie eksploatacji i dozoru do 1 kV, obejmujące pomiary.',
   },
   {
-    q: 'Czy współpracuje Pan z zakładami produkcyjnymi?',
-    a: 'Tak. Wspieram działy utrzymania ruchu: diagnozuję i usuwam awarie elektryczne maszyn i linii produkcyjnych, buduję i modernizuję szafy sterownicze, pomagam przy uruchamianiu i relokacji maszyn.',
-  },
-  {
-    q: 'Co zrobić, gdy dojdzie do awarii?',
-    a: 'Najszybciej jest zadzwonić: 504 408 171. Jeśli czuć spaleniznę albo coś iskrzy, najpierw proszę wyłączyć zasilanie wyłącznikiem głównym i nie dotykać uszkodzonych elementów.',
+    q: 'Czy współpracuje Pan z firmami?',
+    a: 'Tak, jestem otwarty na współpracę B2B. Wspieram działy utrzymania ruchu: diagnozuję i usuwam awarie elektryczne maszyn i linii produkcyjnych, buduję i modernizuję szafy sterownicze, pomagam przy uruchamianiu i relokacji maszyn.',
   },
   {
     q: 'Czy otrzymam fakturę?',
@@ -507,7 +503,7 @@ W kodzie:
 - `@astrojs/sitemap` oraz `src/pages/robots.txt.ts`: `User-agent: *`, `Allow: /`, linia `Sitemap:` z adresem z `Astro.site`.
 - `src/pages/404.astro` (noindex) z linkiem do strony głównej i numerem telefonu.
 - `public/_headers` dla Cloudflare Pages: długi cache dla `/_astro/*` (`public, max-age=31536000, immutable`), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`.
-- `public/og-image.png` 1200×630 i `public/apple-touch-icon.png` 180×180: wygeneruj skryptem `scripts/make-images.mjs` z użyciem `sharp` (jest w zależnościach Astro) z SVG złożonego z samych kształtów logo, granatowego tła z siatką i tekstów w kroju Arial (systemowy, więc renderuje się wszędzie): dopisek "Usługi elektrotechniczne", "Elektryk i automatyk", "Tomaszów Mazowiecki i okolice", "tel. 504 408 171".
+- `public/og-image.png` 1200×630 i `public/apple-touch-icon.png` 180×180: wygeneruj skryptem `scripts/make-images.mjs` z użyciem `sharp` (jest w zależnościach Astro) z SVG złożonego z samych kształtów logo, granatowego tła z siatką i tekstów w kroju Arial (systemowy, więc renderuje się wszędzie): dopisek "Usługi elektrotechniczne", "Elektryk automatyk", "Tomaszów Mazowiecki i okolice", "tel. 504 408 171".
 
 Poza kodem (Etap 5): wizytówka Google (Profil Firmy), Search Console z mapą witryny, te same dane firmy wszędzie, gdzie firma jest wpisana, prośba o opinie po zleceniach. Uczciwie wobec klienta: jedna strona nie gwarantuje pozycji; o widoczności lokalnej w dużej mierze decyduje wizytówka Google i opinie.
 
@@ -609,9 +605,9 @@ Nadal otwarte, do omówienia przy pokazaniu projektu:
 2. Lista miejscowości i okręgi 10, 20, 30 km na schemacie okolicy: nasze założenie.
 3. "Elastyczna forma współpracy": nagłówek jest klienta, rozwinięcie nasze (jednorazowe zlecenie, pomoc doraźna, stałe wsparcie utrzymania ruchu). Czy trafne.
 4. Sekcje dopisane przez nas, których klient nie miał w szkielecie: Współpraca (cztery kroki) i Pytania. Do akceptacji albo skrócenia.
-5. Nagłówek: z jego propozycji zostało "Elektryk i automatyk", reszta trafiła do leadu i tabelki (uzasadnienie w 5.2).
+5. Nagłówek: zamknięte decyzją klienta 2026-12-02. H1 brzmi "Elektryk automatyk", bez "i"; reszta jego propozycji w leadzie i tabelce (uzasadnienie w 5.2).
 6. Godziny, w których odbiera telefon.
-7. Logo: czy odrysowany sygnet (ścięta góra litery "I") jest zgodny z jego oczekiwaniem.
+7. Logo: zamknięte decyzją klienta 2026-12-02. Litera "I" bez ścięcia, jako prostokąt (sekcja 4.4).
 8. Domena.
 9. Zgoda na podpis "Realizacja: Connectiva Studio" w stopce.
 
@@ -639,4 +635,5 @@ Nadal otwarte, do omówienia przy pokazaniu projektu:
 - 2026-11-30, poprawka 2.1: po usunięciu "Dla kogo" trzy sekcje z rzędu miały tło `navy-900`, więc tła idą teraz na przemian: hero i usługi `navy-900`, o firmie `navy-850`, współpraca `navy-900`, obszar `navy-850`, pytania `navy-900`, kontakt `navy-950` (zapisane w 4.5, poprawione w 5.5–5.8). Pola symboli schematu zostają na `navy-900`, bo sekcja usług nie zmienia tła.
 - 2026-11-30, Etap 2, przyjęte odstępstwa wykonawcze: (1) kafle symboli bez pionowego paddingu, żeby odcinki przewodu wewnątrz symboli stykały się z przewodem w tle; (2) węzeł r5 przy nagłówku grupy widoczny także na desktopie, jako punkt odgałęzienia od szyny; (3) kolumny grup na desktopie mają różne długości, a uziemienie stoi tuż po ostatniej pozycji grupy; (4) rozmieszczenie i wielkości tekstów na obrazie OG to wybór wykonawczy (SPEC podaje tylko treści napisów).
 - 2026-11-30, poprawka 2.2: (1) lista miejscowości w "Gdzie pracuję" bez kreski na początku zawiniętej linii: opakowanie z `overflow: hidden`, lista z `margin-left: calc(-0.8rem - 1px)`, każdy element z `border-left` 1 px i `padding-left` 0.8rem, bez pseudo-elementów; (2) hero od 1024 px: lead i przyciski tworzą jeden blok (odstęp 1.75rem), wyrównany do dołu ramki obok tabelki.
+- 2026-12-02, Etap 3 runda 1, poprawki klienta: (1) wszędzie "elektryk automatyk" bez "i" (H1, title, description, O firmie, Obszar, obraz OG); najdłuższa linia H1 to teraz "automatyk" (6,70 em, zmierzone), więc dzielnik w `.t-h1` zmienia się z 7.5 na 6.9, limit 6.5rem bez zmian (4.3); (2) litera "I" sygnetu bez ścięcia, jako prostokąt 28×100 (`Logo.astro`, `favicon.svg`, `scripts/make-images.mjs`; obrazy OG i apple-touch wygenerowane ponownie); (3) FAQ bez pytania "Co zrobić, gdy dojdzie do awarii?" — zostaje pięć pytań; (4) pytanie "Czy współpracuje Pan z zakładami produkcyjnymi?" zastąpione pytaniem "Czy współpracuje Pan z firmami?" z odpowiedzią o otwartości na współpracę B2B. Wpisy z 2026-11-30 zostają w brzmieniu historycznym.
 

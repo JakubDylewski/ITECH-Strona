@@ -30,9 +30,9 @@ export const site = {
 
   credential: 'SEP G1: eksploatacja i dozór do 1 kV, pomiary',
 
-  title: 'Elektryk i automatyk Tomaszów Mazowiecki – ITECH',
+  title: 'Elektryk automatyk Tomaszów Mazowiecki – ITECH',
   description:
-    'Elektryk i automatyk z Tomaszowa Mazowieckiego: instalacje, rozdzielnice, usuwanie awarii, szafy sterownicze i serwis maszyn. SEP G1. Tel. 504 408 171.',
+    'Elektryk automatyk z Tomaszowa Mazowieckiego: instalacje, rozdzielnice, usuwanie awarii, szafy sterownicze i serwis maszyn. SEP G1. Tel. 504 408 171.',
 };
 
 export const nav = [
@@ -183,12 +183,8 @@ export const faq = [
     a: 'Świadectwa kwalifikacyjne SEP G1 w zakresie eksploatacji i dozoru do 1 kV, obejmujące pomiary.',
   },
   {
-    q: 'Czy współpracuje Pan z zakładami produkcyjnymi?',
-    a: 'Tak. Wspieram działy utrzymania ruchu: diagnozuję i usuwam awarie elektryczne maszyn i linii produkcyjnych, buduję i modernizuję szafy sterownicze, pomagam przy uruchamianiu i relokacji maszyn.',
-  },
-  {
-    q: 'Co zrobić, gdy dojdzie do awarii?',
-    a: 'Najszybciej jest zadzwonić: 504 408 171. Jeśli czuć spaleniznę albo coś iskrzy, najpierw proszę wyłączyć zasilanie wyłącznikiem głównym i nie dotykać uszkodzonych elementów.',
+    q: 'Czy współpracuje Pan z firmami?',
+    a: 'Tak, jestem otwarty na współpracę B2B. Wspieram działy utrzymania ruchu: diagnozuję i usuwam awarie elektryczne maszyn i linii produkcyjnych, buduję i modernizuję szafy sterownicze, pomagam przy uruchamianiu i relokacji maszyn.',
   },
   {
     q: 'Czy otrzymam fakturę?',
