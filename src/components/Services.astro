@@ -1,13 +1,14 @@
 ---
 // Usługi jako schemat jednokreskowy z dwoma odpływami (SPEC 5.3): z jednej szyny
 // zasilającej wychodzą dwie grupy usług. Mobile: jeden przewód przez całą sekcję.
-// Desktop: pozioma szyna i dwa pionowe przewody, każdy z własnym uziemieniem.
-// Ruch opisany w SPEC 4.6.
+// Desktop: pozioma szyna i dwa pionowe przewody; prawy kończy się uziemieniem,
+// lewy biegnie do dołu schematu (kolumna grupy 1 rozciągnięta do wysokości
+// wiersza) i przechodzi w przewód marginesu (SPEC 5.12). Ruch w SPEC 4.6.
 import ServiceSymbol from './ServiceSymbol.astro';
 import { serviceGroups } from '../data/site';
 
-// Kolejność "podawania napięcia": zasilanie, potem grupa 1 (węzeł, pozycje,
-// uziemienie desktopowe), grupa 2 tak samo, na końcu uziemienie mobilne.
+// Kolejność "podawania napięcia": zasilanie, potem grupa 1 (węzeł i pozycje),
+// grupa 2 tak samo, z uziemieniem na końcu (tylko prawy przewód je ma).
 const krokGrupy = (gi: number) => 1 + gi * 6;
 const opoznienie = (indeks: number) => `--d:${(indeks * 0.22).toFixed(2)}s`;
 ---
@@ -38,7 +39,7 @@ const opoznienie = (indeks: number) => `--d:${(indeks * 0.22).toFixed(2)}s`;
 
       <div class="grupy lg:grid lg:grid-cols-2 lg:items-start lg:gap-16">
         {serviceGroups.map((grupa, gi) => (
-          <section class="grupa relative">
+          <section class:list={['grupa relative', gi === 0 && 'lg:self-stretch']}>
             <div class="przewod-grupy absolute hidden lg:block" aria-hidden="true"></div>
 
             <header class="grid grid-cols-[3.5rem_1fr] items-center gap-x-4 pt-8 lg:grid-cols-[4rem_1fr] lg:gap-x-8 lg:pt-6">
@@ -68,29 +69,20 @@ const opoznienie = (indeks: number) => `--d:${(indeks * 0.22).toFixed(2)}s`;
               ))}
             </ul>
 
-            <div class="hidden lg:grid lg:grid-cols-[4rem_1fr] lg:gap-x-8">
-              <div class="sym flex justify-center" style={opoznienie(krokGrupy(gi) + 5)} aria-hidden="true">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 44" class="h-11 w-14 text-ink" fill="none" stroke-width="2" stroke-linecap="round">
-                  <line x1="28" y1="0" x2="28" y2="20" stroke="var(--color-faza)"></line>
-                  <line x1="14" y1="20" x2="42" y2="20" stroke="currentColor"></line>
-                  <line x1="19" y1="27" x2="37" y2="27" stroke="currentColor"></line>
-                  <line x1="24" y1="34" x2="32" y2="34" stroke="currentColor"></line>
-                </svg>
+            {gi === 1 && (
+              <div class="hidden lg:grid lg:grid-cols-[4rem_1fr] lg:gap-x-8">
+                <div class="sym flex justify-center" style={opoznienie(krokGrupy(gi) + 5)} aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 44" class="h-11 w-14 text-ink" fill="none" stroke-width="2" stroke-linecap="round">
+                    <line x1="28" y1="0" x2="28" y2="20" stroke="var(--color-faza)"></line>
+                    <line x1="14" y1="20" x2="42" y2="20" stroke="currentColor"></line>
+                    <line x1="19" y1="27" x2="37" y2="27" stroke="currentColor"></line>
+                    <line x1="24" y1="34" x2="32" y2="34" stroke="currentColor"></line>
+                  </svg>
+                </div>
               </div>
-            </div>
+            )}
           </section>
         ))}
-      </div>
-
-      <div class="grid grid-cols-[3.5rem_1fr] gap-x-4 lg:hidden">
-        <div class="sym flex justify-center" style={opoznienie(13)} aria-hidden="true">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 44" class="h-11 w-14 text-ink" fill="none" stroke-width="2" stroke-linecap="round">
-            <line x1="28" y1="0" x2="28" y2="20" stroke="var(--color-faza)"></line>
-            <line x1="14" y1="20" x2="42" y2="20" stroke="currentColor"></line>
-            <line x1="19" y1="27" x2="37" y2="27" stroke="currentColor"></line>
-            <line x1="24" y1="34" x2="32" y2="34" stroke="currentColor"></line>
-          </svg>
-        </div>
       </div>
     </div>
   </div>

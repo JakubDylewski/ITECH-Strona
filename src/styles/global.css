@@ -110,8 +110,10 @@
     max-width: 40rem;
   }
 
-  /* Duży numer telefonu w sekcji kontaktu: "504 408 171" = 7,47 em. */
+  /* Duży numer telefonu w sekcji kontaktu: "504 408 171" = 7,47 em.
+     inline-block, żeby puls przewodu (transform, SPEC 4.6) działał na linku. */
   .t-tel {
+    display: inline-block;
     font-stretch: 125%;
     font-weight: 800;
     line-height: 1;
@@ -212,5 +214,219 @@
 
   .skip-link:focus-visible {
     transform: none;
+  }
+
+  /* ===== Przewód w lewym marginesie (SPEC 5.12) =====
+     Jedna warstwa na całą stronę (poprawka 4b.2): nad tłami wszystkich
+     sekcji (z-index 10), pod nagłówkiem (z-50) i paskiem "Zadzwoń" (z-40).
+     Paski sekcji pozycjonuje JS; bez JS warstwa jest ukryta. */
+  .pw-warstwa {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .pw-warstwa.pw-gotowa {
+    visibility: visible;
+  }
+
+  /* Pasek jednej sekcji: top/height ustawia JS, układ w środku liczy CSS. */
+  .pw {
+    position: absolute;
+    left: 0;
+    right: 0;
+    /* Lewa krawędź kontenera w osi strony (procent = szerokość paska). */
+    --pw-marg: max(1.25rem, 50% - 37rem);
+    --pw-pad: clamp(4rem, 9vw, 7.5rem);
+    /* Wąski margines: jedna linia w połowie marginesu, bez załamań. */
+    --pw-x1: calc(var(--pw-marg) / 2 - 1px);
+    --pw-x2: calc(var(--pw-marg) / 2 - 1px);
+  }
+
+  /* Margines od 56 px: pas 24 px, linie 16 px i 40 px przed kontenerem. */
+  @media (min-width: 81rem) {
+    .pw {
+      --pw-x1: calc(var(--pw-marg) - 17px);
+      --pw-x2: calc(var(--pw-marg) - 41px);
+    }
+  }
+
+  .pw-linia-a { --pw-swoja: var(--pw-x1); --pw-obca: var(--pw-x2); }
+  .pw-linia-b { --pw-swoja: var(--pw-x2); --pw-obca: var(--pw-x1); }
+
+  .pw-pion,
+  .pw-poziom,
+  .pw-mostek,
+  .pw-punkt,
+  .pw-iskra,
+  .pw-wezel {
+    position: absolute;
+  }
+
+  .pw-pion {
+    width: 2px;
+    background-color: var(--color-faza);
+    transform-origin: top;
+  }
+
+  .pw-poziom {
+    height: 2px;
+    background-color: var(--color-faza);
+  }
+
+  .pw-od-lewej { transform-origin: left; }
+  .pw-od-prawej { transform-origin: right; }
+
+  /* Wyjście ze schematu usług: 24 px w dół od końca lewego przewodu
+     (koniec = dół kontenera = dół sekcji minus padding), potem w lewo. */
+  .pw-wyjscie-pion {
+    left: calc(var(--pw-marg) + 1.75rem - 1px);
+    bottom: calc(var(--pw-pad) - 24px);
+    height: 24px;
+  }
+
+  .pw-wyjscie-poziom {
+    left: var(--pw-swoja);
+    bottom: calc(var(--pw-pad) - 24px);
+    width: calc(var(--pw-marg) - var(--pw-swoja) + 1.75rem + 1px);
+  }
+
+  @media (min-width: 64rem) {
+    .pw-wyjscie-pion { left: calc(var(--pw-marg) + 2rem - 1px); }
+    .pw-wyjscie-poziom { width: calc(var(--pw-marg) - var(--pw-swoja) + 2rem + 1px); }
+  }
+
+  /* Pion sekcji usług: od wyjścia do przerwy na dolnej granicy. */
+  .pw-start {
+    left: var(--pw-swoja);
+    bottom: 9px;
+    height: calc(var(--pw-pad) - 33px);
+  }
+
+  /* Pod granicą: od dołu przerwy (9 px) do załamania 16 px pod granicą. */
+  .pw-wejscie { left: var(--pw-obca); top: 9px; height: 7px; }
+
+  .pw-skok {
+    left: var(--pw-x2);
+    top: 14px;
+    width: calc(var(--pw-x1) - var(--pw-x2) + 2px);
+  }
+
+  .pw-srodkowy { left: var(--pw-swoja); top: 16px; bottom: 9px; }
+
+  /* Przerwa 18 px na granicy sekcji: mostek domyka ją od góry, punkt r4
+     przykrywa łączenie, iskra wyśrodkowana na przerwie (stany w SPEC 4.6). */
+  .pw-mostek {
+    left: var(--pw-swoja);
+    bottom: -9px;
+    width: 2px;
+    height: 18px;
+    background-color: var(--color-faza);
+    transform-origin: top;
+  }
+
+  .pw-punkt {
+    left: calc(var(--pw-swoja) - 3px);
+    bottom: -4px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--color-wire-soft);
+  }
+
+  /* Iskra: błyskawica z rozbłyskiem. Na wąskim marginesie pudełko 20 px
+     mieści się w pasie 0-20 px od krawędzi okna i nie wchodzi na tekst. */
+  .pw-iskra {
+    left: calc(var(--pw-swoja) - 9px);
+    bottom: -10px;
+    width: 20px;
+    height: 20px;
+    color: var(--color-ink);
+  }
+
+  .pw-iskra-pole,
+  .pw-iskra-blysk {
+    opacity: 0;
+  }
+
+  @media (min-width: 81rem) {
+    .pw-iskra {
+      left: calc(var(--pw-swoja) - 15px);
+      bottom: -16px;
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  /* Końcówka w kontakcie: pion do środka numeru, poziom do 8 px przed
+     numerem, węzeł r4. Dzieci warstwy; wszystkie położenia (top/left/
+     height/width) ustawia JS z pomiaru akapitu numeru i linii marginesu. */
+  .pw-wezel {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--color-faza);
+  }
+
+  /* Stan ożywiony (klasę pw-zywy na <html> dodaje JS): piony dostają scaleY
+     inline, reszta chowa się i wraca klasą pw-on. Bez JS i przy
+     prefers-reduced-motion przewód stoi narysowany, bez iskier i pulsu. */
+  @media (prefers-reduced-motion: no-preference) {
+    .pw-zywy .pw-poziom {
+      transform: scaleX(0);
+      transition: transform 0.12s ease-out;
+    }
+
+    .pw-zywy .pw-poziom.pw-on { transform: scaleX(1); }
+
+    /* Mostek domyka przerwę od góry: scaleY 0 -> 1 w 0,15 s. */
+    .pw-zywy .pw-mostek {
+      transform: scaleY(0);
+      transition: transform 0.15s ease-out;
+    }
+
+    .pw-zywy .pw-mostek.pw-on { transform: scaleY(1); }
+
+    .pw-zywy .pw-punkt,
+    .pw-zywy .pw-wezel {
+      opacity: 0;
+      transition: opacity 0.15s ease-out;
+    }
+
+    .pw-zywy .pw-punkt.pw-on,
+    .pw-zywy .pw-wezel.pw-on { opacity: 1; }
+
+    /* Po domknięciu przerwy odcinki niżej doganiają przewijanie przejściem. */
+    .pw-zywy .pw-dogania { transition: transform 0.25s ease-out; }
+
+    .pw-iskra.pw-blysk .pw-iskra-blysk { animation: pw-iskrzenie 0.7s linear; }
+    .pw-iskra.pw-blysk .pw-iskra-pole { animation: pw-rozblysk 0.7s ease-out; }
+
+    .t-tel.pw-puls { animation: pw-puls 0.3s ease-out; }
+  }
+
+  /* Iskra: cztery błyski opacity w 0,7 s, nierówny rytm (0/1/0/1/0.4/1/0). */
+  @keyframes pw-iskrzenie {
+    0% { opacity: 0; }
+    10% { opacity: 1; }
+    22% { opacity: 0; }
+    36% { opacity: 1; }
+    52% { opacity: 0.4; }
+    72% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  /* Krótki rozbłysk pola pod błyskawicą: 0 -> 0.35 -> 0. */
+  @keyframes pw-rozblysk {
+    0% { opacity: 0; }
+    18% { opacity: 0.35; }
+    55% { opacity: 0; }
+    100% { opacity: 0; }
+  }
+
+  @keyframes pw-puls {
+    50% { transform: scale(1.04); }
   }
 }

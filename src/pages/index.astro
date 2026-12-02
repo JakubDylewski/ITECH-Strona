@@ -1,5 +1,6 @@
 ---
 // Strona główna: kolejność sekcji wg SPEC 5.
+// WireLayer = jedna warstwa przewodu marginesu na całą stronę (SPEC 5.12).
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
@@ -9,13 +10,14 @@ import Process from '../components/Process.astro';
 import Area from '../components/Area.astro';
 import Faq from '../components/Faq.astro';
 import Contact from '../components/Contact.astro';
+import WireLayer from '../components/WireLayer.astro';
 import Footer from '../components/Footer.astro';
 import CallBar from '../components/CallBar.astro';
 ---
 
 <Base schema>
   <Header />
-  <main id="tresc">
+  <main id="tresc" class="relative">
     <Hero />
     <Services />
     <About />
@@ -23,7 +25,259 @@ import CallBar from '../components/CallBar.astro';
     <Area />
     <Faq />
     <Contact />
+    <WireLayer />
   </main>
   <Footer />
   <CallBar />
+
+  <script is:inline>
+    // Przewód w lewym marginesie (SPEC 5.12, ruch w 4.6; poprawka 4b.2).
+    // Jedna warstwa nad tłami sekcji; paski sekcji pozycjonuje ten skrypt.
+    // Geometria liczona poza pętlą przewijania (offset*, odporne na
+    // transformacje); w pętli tylko arytmetyka i zapisy, zero odczytów układu.
+    // Przerwa na granicy sekcji: otwarta (domyślnie, przewód czeka u góry,
+    // niżej wszystko schowane) -> spięcie (iskra 0,7 s na czasie)
+    // -> domykanie (mostek 0,15 s i punkt) -> zamknięta (przewód niżej
+    // dogania przewijanie przejściem 0,25 s).
+    (() => {
+      const warstwa = document.querySelector('.pw-warstwa');
+      const main = document.getElementById('tresc');
+      if (!warstwa || !main) return;
+
+      const spokojnie = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const paski = [...warstwa.querySelectorAll('.pw')];
+      const piony = [...warstwa.querySelectorAll('.pw-pion')];
+      const poziomy = [...warstwa.querySelectorAll('.pw-poziom')];
+      const koncowyPion = warstwa.querySelector('.pw-koncowy-pion');
+      const koncowyPoziom = warstwa.querySelector('.pw-koncowy-poziom');
+      const wezel = warstwa.querySelector('.pw-wezel');
+      const telefon = document.querySelector('.t-tel');
+      const pasekKontaktu = paski.find((el) => el.dataset.sekcja === 'kontakt');
+
+      // Przerwy tworzone raz (pomiar uzupełnia tylko yTop) i DOMYŚLNIE
+      // OTWARTE — także przy wejściu w środek strony (kotwica, przywrócona
+      // pozycja przewijania) przewód buduje się od góry, z iskrami.
+      const przerwy = [...warstwa.querySelectorAll('.pw-mostek')].map((mostek) => ({
+        mostek,
+        punkt: mostek.parentElement.querySelector('.pw-punkt'),
+        iskra: mostek.parentElement.querySelector('.pw-iskra'),
+        yTop: Infinity,
+        stan: 'otwarta',
+        stoper: 0,
+      }));
+
+      let vh = window.innerHeight;
+      let odcinki = []; // piony: postęp = ułamek długości powyżej czubka
+      let progi = []; // poziomy i węzeł: włącz/wyłącz progiem
+      let progPulsu = Infinity;
+      let pulsZbrojny = true;
+      let ostatniTip = -1;
+      let stoperDogania = 0;
+      const tipTeraz = () => window.scrollY + 0.6 * vh;
+
+      const ustawZamknieta = (p, zamknieta) => {
+        p.mostek.classList.toggle('pw-on', zamknieta);
+        if (p.punkt) p.punkt.classList.toggle('pw-on', zamknieta);
+      };
+
+      const dogon = (odTop) => {
+        for (const o of odcinki) if (o.y0 >= odTop) o.el.classList.add('pw-dogania');
+        clearTimeout(stoperDogania);
+        stoperDogania = setTimeout(() => {
+          for (const o of odcinki) o.el.classList.remove('pw-dogania');
+        }, 300);
+      };
+
+      // c) Po iskrze mostek domyka przerwę (0,15 s) i pojawia się punkt...
+      const domknij = (p) => {
+        p.stan = 'domykanie';
+        if (p.iskra) p.iskra.classList.remove('pw-blysk');
+        ustawZamknieta(p, true);
+        p.stoper = setTimeout(() => uwolnij(p), 180);
+      };
+
+      // ...d) a dopiero po punkcie przewód niżej dogania przewijanie.
+      const uwolnij = (p) => {
+        p.stan = 'zamknieta';
+        dogon(p.yTop);
+        ostatniTip = -1;
+        rysuj();
+      };
+
+      const otworz = (p) => {
+        p.stan = 'otwarta';
+        clearTimeout(p.stoper);
+        if (p.iskra) p.iskra.classList.remove('pw-blysk');
+        ustawZamknieta(p, false);
+      };
+
+      const zmierz = () => {
+        vh = window.innerHeight;
+
+        // Paski kryją swoje sekcje co do ułamka piksela (prostokąty, nie
+        // zaokrąglone offsety), żeby przewód stykał się z końcem przewodu
+        // schematu bez szpary i bez nachodzenia.
+        const ramkaMain = main.getBoundingClientRect();
+        for (const pasek of paski) {
+          const sekcja = document.getElementById(pasek.dataset.sekcja);
+          if (!sekcja) continue;
+          const ramka = sekcja.getBoundingClientRect();
+          pasek.style.top = ramka.top - ramkaMain.top + 'px';
+          pasek.style.height = ramka.height + 'px';
+        }
+
+        // Końcówka: pion po linii x2 (z pomiaru załamania w pasku kontaktu),
+        // poziom do 8 px przed numerem, węzeł r4 na wysokości środka numeru.
+        const skok = pasekKontaktu && pasekKontaktu.querySelector('.pw-skok');
+        const akapit = telefon && telefon.parentElement;
+        if (skok && akapit && koncowyPion && koncowyPoziom && wezel) {
+          const lewy = skok.offsetLeft;
+          const gorny = pasekKontaktu.offsetTop + 16; // załamanie 16 px pod granicą
+          const srodek = Math.round(akapit.offsetTop + akapit.offsetHeight / 2);
+          koncowyPion.style.left = lewy + 'px';
+          koncowyPion.style.top = gorny + 'px';
+          koncowyPion.style.height = Math.max(0, srodek + 1 - gorny) + 'px';
+          koncowyPoziom.style.left = lewy + 'px';
+          koncowyPoziom.style.top = srodek - 1 + 'px';
+          koncowyPoziom.style.width = Math.max(0, akapit.offsetLeft - 8 - lewy) + 'px';
+          wezel.style.left = akapit.offsetLeft - 12 + 'px';
+          wezel.style.top = srodek - 4 + 'px';
+        }
+
+        // Pozycja w osi strony przez offsety: element -> pasek -> warstwa.
+        // SVG (iskra) nie ma offsetów i nie ma własnego progu — odpala ją
+        // stan przerwy, mierzony z mostka.
+        const gornaMain = ramkaMain.top + window.scrollY;
+        const gora = (el) =>
+          el.offsetParent ? gornaMain + el.offsetParent.offsetTop + el.offsetTop : null;
+
+        odcinki = piony
+          .map((el) => {
+            const y0 = gora(el);
+            const dl = el.offsetHeight;
+            return y0 === null || !dl ? null : { el, y0, dl, p: -1 };
+          })
+          .filter(Boolean);
+
+        progi = [];
+        for (const el of poziomy) {
+          const y0 = gora(el);
+          if (y0 !== null && el.offsetWidth) progi.push({ el, prog: y0 + 1, stan: null });
+        }
+        const yWezla = wezel ? gora(wezel) : null;
+        if (yWezla !== null) progi.push({ el: wezel, prog: yWezla + wezel.offsetHeight, stan: null });
+
+        for (const p of przerwy) {
+          const yTop = gora(p.mostek); // mostek wypełnia całą przerwę 18 px
+          p.yTop = yTop === null ? Infinity : yTop;
+        }
+
+        progPulsu = yWezla === null ? Infinity : yWezla + 4;
+
+        ostatniTip = -1; // wymuś pełny zapis przy następnym rysowaniu
+      };
+
+      const rysuj = () => {
+        const tip = tipTeraz();
+        if (tip === ostatniTip) return;
+        ostatniTip = tip;
+
+        // a) Przewód staje u góry otwartej przerwy: przerwa jest pusta,
+        // a wszystko poniżej niej czeka schowane, choć przewinięto dalej.
+        let eff = tip;
+        for (const p of przerwy) {
+          if (p.stan === 'zamknieta') {
+            if (tip <= p.yTop - 120) otworz(p); // ponowne uzbrojenie
+            continue;
+          }
+          if (eff < p.yTop) {
+            if (p.stan !== 'otwarta') otworz(p); // zwijanie w górę: bez iskry
+            continue;
+          }
+          if (p.stan === 'otwarta') {
+            // b) Spięcie: iskra w pustej przerwie, 0,7 s na czasie.
+            p.stan = 'spiecie';
+            if (p.iskra) p.iskra.classList.add('pw-blysk');
+            p.stoper = setTimeout(() => domknij(p), 700);
+          }
+          eff = p.yTop; // czubek czeka u góry przerwy
+        }
+
+        for (const o of odcinki) {
+          let postep = (eff - o.y0) / o.dl;
+          postep = postep < 0 ? 0 : postep > 1 ? 1 : postep;
+          if (postep !== o.p) {
+            o.p = postep;
+            o.el.style.transform = 'scaleY(' + postep + ')';
+          }
+        }
+
+        for (const t of progi) {
+          const stan = eff >= t.prog;
+          if (stan !== t.stan) {
+            t.stan = stan;
+            t.el.classList.toggle('pw-on', stan);
+          }
+        }
+
+        if (telefon) {
+          if (pulsZbrojny && eff >= progPulsu) {
+            pulsZbrojny = false;
+            telefon.classList.add('pw-puls');
+          } else if (!pulsZbrojny && eff <= progPulsu - 120) {
+            pulsZbrojny = true;
+          }
+        }
+      };
+
+      for (const p of przerwy) {
+        if (p.iskra) {
+          p.iskra.addEventListener('animationend', () => p.iskra.classList.remove('pw-blysk'));
+        }
+      }
+      if (telefon) {
+        telefon.addEventListener('animationend', () => telefon.classList.remove('pw-puls'));
+      }
+
+      if (!spokojnie) {
+        let czeka = false;
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (czeka) return;
+            czeka = true;
+            requestAnimationFrame(() => {
+              czeka = false;
+              rysuj();
+            });
+          },
+          { passive: true }
+        );
+      }
+
+      // Przy prefers-reduced-motion geometria działa, ale bez klasy pw-zywy
+      // przewód stoi narysowany w całości (stan domyślny CSS), bez iskier.
+      const przelicz = () => {
+        zmierz();
+        warstwa.classList.add('pw-gotowa');
+        if (!spokojnie) rysuj();
+      };
+
+      let stoper = 0;
+      const zaplanuj = () => {
+        clearTimeout(stoper);
+        stoper = setTimeout(przelicz, 150);
+      };
+
+      przelicz();
+      if (!spokojnie) document.documentElement.classList.add('pw-zywy');
+
+      window.addEventListener('resize', zaplanuj);
+      window.addEventListener('load', zaplanuj);
+      if (document.fonts) document.fonts.ready.then(zaplanuj);
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(zaplanuj).observe(main);
+      }
+    })();
+  </script>
 </Base>
