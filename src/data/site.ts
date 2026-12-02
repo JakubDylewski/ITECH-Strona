@@ -9,7 +9,7 @@ export const site = {
   indexable: false,
 
   // Klucz formularza z web3forms.com (generowany na adres e-mail klienta).
-  web3formsKey: 'TODO_WEB3FORMS_KEY',
+  web3formsKey: 'd1cc91e0-240c-412e-b2f5-79d4dbe4b5f9',
 
   brand: 'ITECH',
   name: 'ITECH Usługi elektrotechniczne',
