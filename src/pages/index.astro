@@ -39,6 +39,11 @@ import CallBar from '../components/CallBar.astro';
     // niżej wszystko schowane) -> spięcie (iskra 0,7 s na czasie)
     // -> domykanie (mostek 0,15 s i punkt) -> zamknięta (przewód niżej
     // dogania przewijanie przejściem 0,25 s).
+    // Poprawka 4b.3: sekwencję odgrywa tylko przerwa widoczna w oknie
+    // w chwili minięcia przez czubek; przerwa poza ekranem (oraz wszystkie
+    // na starcie strony: kotwica, przywrócony scroll) domyka się
+    // natychmiast, bez iskry i bez przejść, a doganianie 0,25 s dostają
+    // tylko odcinki widoczne w oknie.
     (() => {
       const warstwa = document.querySelector('.pw-warstwa');
       const main = document.getElementById('tresc');
@@ -75,13 +80,31 @@ import CallBar from '../components/CallBar.astro';
       let stoperDogania = 0;
       const tipTeraz = () => window.scrollY + 0.6 * vh;
 
+      // Cichy start: po wejściu (kotwica w adresie, przywrócona pozycja
+      // przewijania) stan ustawia się od razu, bez iskier i przejść.
+      // Trwa 600 ms, a każde zdarzenie scroll w jego trakcie (np. płynny
+      // dojazd do kotwicy) przedłuża go do 250 ms ciszy; twardy limit 2 s.
+      let cichyStart = true;
+      let stoperCiszy = 0;
+      const koniecCichegoStartu = () => {
+        cichyStart = false;
+      };
+
       const ustawZamknieta = (p, zamknieta) => {
         p.mostek.classList.toggle('pw-on', zamknieta);
         if (p.punkt) p.punkt.classList.toggle('pw-on', zamknieta);
       };
 
+      // Przejście doganiania tylko dla odcinków widocznych w oknie;
+      // odcinki poza ekranem od razu stają pełne (window.scrollY nie
+      // wymusza przeliczenia układu, geometria jest z pamięci).
       const dogon = (odTop) => {
-        for (const o of odcinki) if (o.y0 >= odTop) o.el.classList.add('pw-dogania');
+        const y = window.scrollY;
+        for (const o of odcinki) {
+          if (o.y0 >= odTop && o.y0 < y + vh && o.y0 + o.dl > y) {
+            o.el.classList.add('pw-dogania');
+          }
+        }
         clearTimeout(stoperDogania);
         stoperDogania = setTimeout(() => {
           for (const o of odcinki) o.el.classList.remove('pw-dogania');
@@ -108,7 +131,21 @@ import CallBar from '../components/CallBar.astro';
         p.stan = 'otwarta';
         clearTimeout(p.stoper);
         if (p.iskra) p.iskra.classList.remove('pw-blysk');
+        p.mostek.classList.remove('pw-natychmiast');
+        if (p.punkt) p.punkt.classList.remove('pw-natychmiast');
         ustawZamknieta(p, false);
+      };
+
+      // Przerwa minięta poza ekranem (albo na cichym starcie): mostek
+      // i punkt od razu, bez iskry, bez opóźnienia i bez przejść.
+      const zamknijNatychmiast = (p) => {
+        p.stan = 'zamknieta';
+        clearTimeout(p.stoper);
+        if (p.iskra) p.iskra.classList.remove('pw-blysk');
+        p.mostek.classList.add('pw-natychmiast');
+        if (p.punkt) p.punkt.classList.add('pw-natychmiast');
+        ustawZamknieta(p, true);
+        if (!cichyStart) dogon(p.yTop);
       };
 
       const zmierz = () => {
@@ -184,6 +221,11 @@ import CallBar from '../components/CallBar.astro';
 
         // a) Przewód staje u góry otwartej przerwy: przerwa jest pusta,
         // a wszystko poniżej niej czeka schowane, choć przewinięto dalej.
+        // Sekwencję odgrywa tylko przerwa widoczna w oknie (4b.3); minięta
+        // poza ekranem — także spięta, która wyjechała z okna — domyka się
+        // natychmiast. Pozycje przerw z gotowej geometrii, zero odczytów
+        // układu (window.scrollY nie wymusza przeliczenia).
+        const okno = window.scrollY;
         let eff = tip;
         for (const p of przerwy) {
           if (p.stan === 'zamknieta') {
@@ -193,6 +235,11 @@ import CallBar from '../components/CallBar.astro';
           if (eff < p.yTop) {
             if (p.stan !== 'otwarta') otworz(p); // zwijanie w górę: bez iskry
             continue;
+          }
+          const srodekPrzerwy = p.yTop + 9;
+          if (cichyStart || srodekPrzerwy < okno || srodekPrzerwy > okno + vh) {
+            zamknijNatychmiast(p);
+            continue; // czubek przechodzi dalej bez czekania
           }
           if (p.stan === 'otwarta') {
             // b) Spięcie: iskra w pustej przerwie, 0,7 s na czasie.
@@ -223,7 +270,7 @@ import CallBar from '../components/CallBar.astro';
         if (telefon) {
           if (pulsZbrojny && eff >= progPulsu) {
             pulsZbrojny = false;
-            telefon.classList.add('pw-puls');
+            if (!cichyStart) telefon.classList.add('pw-puls');
           } else if (!pulsZbrojny && eff <= progPulsu - 120) {
             pulsZbrojny = true;
           }
@@ -244,6 +291,10 @@ import CallBar from '../components/CallBar.astro';
         window.addEventListener(
           'scroll',
           () => {
+            if (cichyStart) {
+              clearTimeout(stoperCiszy);
+              stoperCiszy = setTimeout(koniecCichegoStartu, 250);
+            }
             if (czeka) return;
             czeka = true;
             requestAnimationFrame(() => {
@@ -271,6 +322,8 @@ import CallBar from '../components/CallBar.astro';
 
       przelicz();
       if (!spokojnie) document.documentElement.classList.add('pw-zywy');
+      stoperCiszy = setTimeout(koniecCichegoStartu, 600);
+      setTimeout(koniecCichegoStartu, 2000); // twardy limit cichego startu
 
       window.addEventListener('resize', zaplanuj);
       window.addEventListener('load', zaplanuj);

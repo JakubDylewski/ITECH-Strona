@@ -398,6 +398,10 @@
     .pw-zywy .pw-punkt.pw-on,
     .pw-zywy .pw-wezel.pw-on { opacity: 1; }
 
+    /* Domknięcie natychmiastowe (przerwa minięta poza ekranem, 4b.3). */
+    .pw-zywy .pw-mostek.pw-natychmiast,
+    .pw-zywy .pw-punkt.pw-natychmiast { transition: none; }
+
     /* Po domknięciu przerwy odcinki niżej doganiają przewijanie przejściem. */
     .pw-zywy .pw-dogania { transition: transform 0.25s ease-out; }
 
