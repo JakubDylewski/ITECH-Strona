@@ -58,6 +58,9 @@ import CallBar from '../components/CallBar.astro';
       const wezel = warstwa.querySelector('.pw-wezel');
       const telefon = document.querySelector('.t-tel');
       const pasekKontaktu = paski.find((el) => el.dataset.sekcja === 'kontakt');
+      const tloIndygo = document.querySelector('.tlo-indygo');
+      const tloPoswiata = document.querySelector('.tlo-poswiata');
+      const tloLuna = document.querySelector('.tlo-luna');
 
       // Przerwy tworzone raz (pomiar uzupełnia tylko yTop) i DOMYŚLNIE
       // OTWARTE — także przy wejściu w środek strony (kotwica, przywrócona
@@ -78,7 +81,18 @@ import CallBar from '../components/CallBar.astro';
       let pulsZbrojny = true;
       let ostatniTip = -1;
       let stoperDogania = 0;
+      let maxPrzewiniecie = 1; // dla tła: pełna droga przewijania (zmierz)
+      let ostTloZanik = '';
+      let ostTloLuna = '';
+      let ostTloPrzesuw = '';
       const tipTeraz = () => window.scrollY + 0.6 * vh;
+
+      // Wygładzenie przejść tła (smoothstep), zero skoków.
+      const gladko = (a, b, x) => {
+        let t = (x - a) / (b - a);
+        t = t < 0 ? 0 : t > 1 ? 1 : t;
+        return t * t * (3 - 2 * t);
+      };
 
       // Cichy start: po wejściu (kotwica w adresie, przywrócona pozycja
       // przewijania) stan ustawia się od razu, bez iskier i przejść.
@@ -150,6 +164,7 @@ import CallBar from '../components/CallBar.astro';
 
       const zmierz = () => {
         vh = window.innerHeight;
+        maxPrzewiniecie = Math.max(1, document.documentElement.scrollHeight - vh);
 
         // Paski kryją swoje sekcje co do ułamka piksela (prostokąty, nie
         // zaokrąglone offsety), żeby przewód stykał się z końcem przewodu
@@ -215,7 +230,8 @@ import CallBar from '../components/CallBar.astro';
       };
 
       const rysuj = () => {
-        const tip = tipTeraz();
+        const okno = window.scrollY;
+        const tip = okno + 0.6 * vh;
         if (tip === ostatniTip) return;
         ostatniTip = tip;
 
@@ -225,7 +241,6 @@ import CallBar from '../components/CallBar.astro';
         // poza ekranem — także spięta, która wyjechała z okna — domyka się
         // natychmiast. Pozycje przerw z gotowej geometrii, zero odczytów
         // układu (window.scrollY nie wymusza przeliczenia).
-        const okno = window.scrollY;
         let eff = tip;
         for (const p of przerwy) {
           if (p.stan === 'zamknieta') {
@@ -273,6 +288,30 @@ import CallBar from '../components/CallBar.astro';
             if (!cichyStart) telefon.classList.add('pw-puls');
           } else if (!pulsZbrojny && eff <= progPulsu - 120) {
             pulsZbrojny = true;
+          }
+        }
+
+        // Tło zmienne (SPEC 4.7): w tej samej pętli co przewód, tylko zapis
+        // opacity/transform trzech podwarstw, wartości z gotowej geometrii.
+        if (tloIndygo && tloPoswiata && tloLuna) {
+          const zanik = (1 - gladko(0.2 * vh, 1.6 * vh, okno)).toFixed(3);
+          if (zanik !== ostTloZanik) {
+            ostTloZanik = zanik;
+            tloIndygo.style.opacity = zanik;
+            tloPoswiata.style.opacity = zanik;
+          }
+          const luna = (
+            gladko(0.6 * vh, 2 * vh, okno) *
+            (1 - 0.4 * gladko(maxPrzewiniecie - vh, maxPrzewiniecie, okno))
+          ).toFixed(3);
+          if (luna !== ostTloLuna) {
+            ostTloLuna = luna;
+            tloLuna.style.opacity = luna;
+          }
+          const przesuw = (vh * (0.1 - 0.2 * Math.min(1, okno / maxPrzewiniecie))).toFixed(1);
+          if (przesuw !== ostTloPrzesuw) {
+            ostTloPrzesuw = przesuw;
+            tloLuna.style.transform = 'translate3d(0,' + przesuw + 'px,0)';
           }
         }
       };

@@ -1,9 +1,10 @@
 ---
 // Usługi jako schemat jednokreskowy z dwoma odpływami (SPEC 5.3): z jednej szyny
-// zasilającej wychodzą dwie grupy usług. Mobile: jeden przewód przez całą sekcję.
-// Desktop: pozioma szyna i dwa pionowe przewody; prawy kończy się uziemieniem,
-// lewy biegnie do dołu schematu (kolumna grupy 1 rozciągnięta do wysokości
-// wiersza) i przechodzi w przewód marginesu (SPEC 5.12). Ruch w SPEC 4.6.
+// zasilającej wychodzą dwie grupy usług. Przewód składa się z odcinków wokół
+// symboli (pseudoelementy kolumny .sym), bo tło strony jest gradientem (SPEC
+// 4.7) i kafle nie mogą go maskować kolorem. Prawy przewód na desktopie kończy
+// się uziemieniem, lewy biegnie do dołu schematu (ogon w kolumnie grupy 1)
+// i przechodzi w przewód marginesu (SPEC 5.12). Ruch w SPEC 4.6.
 import ServiceSymbol from './ServiceSymbol.astro';
 import { serviceGroups } from '../data/site';
 
@@ -21,10 +22,8 @@ const opoznienie = (indeks: number) => `--d:${(indeks * 0.22).toFixed(2)}s`;
     </p>
 
     <div id="schemat" class="schemat relative mt-14">
-      <div class="przewod-mobile absolute lg:hidden" aria-hidden="true"></div>
-
       <div class="grid grid-cols-[3.5rem_1fr] items-center gap-x-4 lg:grid-cols-[4rem_1fr] lg:gap-x-8">
-        <div class="sym flex justify-center" style={opoznienie(0)} aria-hidden="true">
+        <div class="sym sym-pierwszy flex justify-center" style={opoznienie(0)} aria-hidden="true">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 44" class="h-11 w-14 text-ink" fill="none" stroke-width="2" stroke-linecap="round">
             <line x1="28" y1="0" x2="28" y2="44" stroke="var(--color-faza)"></line>
             <line x1="21" y1="14" x2="35" y2="8" stroke="currentColor"></line>
@@ -39,17 +38,15 @@ const opoznienie = (indeks: number) => `--d:${(indeks * 0.22).toFixed(2)}s`;
 
       <div class="grupy lg:grid lg:grid-cols-2 lg:items-start lg:gap-16">
         {serviceGroups.map((grupa, gi) => (
-          <section class:list={['grupa relative', gi === 0 && 'lg:self-stretch']}>
-            <div class="przewod-grupy absolute hidden lg:block" aria-hidden="true"></div>
-
-            <header class="grid grid-cols-[3.5rem_1fr] items-center gap-x-4 pt-8 lg:grid-cols-[4rem_1fr] lg:gap-x-8 lg:pt-6">
+          <section class:list={['grupa relative', gi === 0 && 'lg:flex lg:flex-col lg:self-stretch']}>
+            <header class="grid grid-cols-[3.5rem_1fr] items-center gap-x-4 lg:grid-cols-[4rem_1fr] lg:gap-x-8">
               <div class="sym flex justify-center" style={opoznienie(krokGrupy(gi))} aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" class="h-14 w-14" fill="none" stroke-width="2" stroke-linecap="round">
                   <line x1="28" y1="0" x2="28" y2="56" stroke="var(--color-faza)"></line>
                   <circle cx="28" cy="28" r="5" fill="var(--color-faza)"></circle>
                 </svg>
               </div>
-              <div>
+              <div class="pt-8 lg:pt-6">
                 <h3 class="t-h3">{grupa.name}</h3>
                 <p class="t-narrow mt-1 text-[0.95rem] text-ink-3">{grupa.note}</p>
               </div>
@@ -69,9 +66,10 @@ const opoznienie = (indeks: number) => `--d:${(indeks * 0.22).toFixed(2)}s`;
               ))}
             </ul>
 
+            {gi === 0 && <div class="przewod-ogon hidden lg:block" aria-hidden="true"></div>}
             {gi === 1 && (
               <div class="hidden lg:grid lg:grid-cols-[4rem_1fr] lg:gap-x-8">
-                <div class="sym flex justify-center" style={opoznienie(krokGrupy(gi) + 5)} aria-hidden="true">
+                <div class="sym sym-ostatni flex justify-center" style={opoznienie(krokGrupy(gi) + 5)} aria-hidden="true">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 44" class="h-11 w-14 text-ink" fill="none" stroke-width="2" stroke-linecap="round">
                     <line x1="28" y1="0" x2="28" y2="20" stroke="var(--color-faza)"></line>
                     <line x1="14" y1="20" x2="42" y2="20" stroke="currentColor"></line>
@@ -89,19 +87,28 @@ const opoznienie = (indeks: number) => `--d:${(indeks * 0.22).toFixed(2)}s`;
 </section>
 
 <style>
-  /* Mobile: jeden przewód 2 px przez środek kolumny symboli (56 px), całą sekcję. */
-  .przewod-mobile {
-    top: 0;
-    bottom: 0;
+  /* Kolumna symbolu rozciąga się na cały wiersz, a przewód to jej dwa
+     odcinki (nad i pod symbolem). Bez maskowania tłem: tło strony jest
+     gradientem (SPEC 4.7), więc kafle z kolorem by się odcinały. */
+  .sym {
+    align-self: stretch;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .sym::before,
+  .sym::after {
+    content: '';
     width: 2px;
-    left: calc(1.75rem - 1px);
+    flex: 1 1 0;
     background-color: var(--color-faza);
   }
 
-  /* Pola symboli mają tło sekcji, więc przerywają przewód tam, gdzie stoi symbol. */
-  .sym {
-    background-color: var(--color-navy-900);
-    align-self: center;
+  /* Pierwszy symbol (zasilanie) bez przewodu nad sobą,
+     ostatni (uziemienie) bez przewodu pod sobą. */
+  .sym-pierwszy::before,
+  .sym-ostatni::after {
+    background-color: transparent;
   }
 
   @media (min-width: 64rem) {
@@ -113,23 +120,18 @@ const opoznienie = (indeks: number) => `--d:${(indeks * 0.22).toFixed(2)}s`;
       width: calc(50% + 2rem + 2px);
     }
 
-    /* Pionowy przewód grupy: od szyny do własnego uziemienia. */
-    .przewod-grupy {
-      top: 0;
-      bottom: 0;
+    /* Ogon grupy 1: wypełnia rozciągniętą kolumnę do dołu schematu,
+       skąd przewód przechodzi w przewód marginesu (SPEC 5.12). */
+    .przewod-ogon {
+      flex: 1;
       width: 2px;
-      left: calc(2rem - 1px);
+      margin-left: calc(2rem - 1px);
       background-color: var(--color-faza);
     }
   }
 
-  /* Ruch (SPEC 4.6): klasę .is-live dodaje dopiero JS, więc bez JS schemat jest narysowany. */
-  .schemat.is-live .przewod-mobile,
-  .schemat.is-live .przewod-grupy {
-    transform-origin: top;
-    animation: rysowanie-pion 1.7s cubic-bezier(0.25, 0.6, 0.35, 1) both;
-  }
-
+  /* Ruch (SPEC 4.6): klasę .is-live dodaje dopiero JS, więc bez JS schemat
+     jest narysowany. Symbole z odcinkami przewodu "dostają napięcie" kolejno. */
   .schemat.is-live .szyna {
     transform-origin: left;
     animation: rysowanie-poziom 0.5s ease-out both;
@@ -138,15 +140,6 @@ const opoznienie = (indeks: number) => `--d:${(indeks * 0.22).toFixed(2)}s`;
   .schemat.is-live .sym {
     animation: napiecie 0.45s ease-out both;
     animation-delay: var(--d, 0s);
-  }
-
-  @keyframes rysowanie-pion {
-    from {
-      transform: scaleY(0);
-    }
-    to {
-      transform: scaleY(1);
-    }
   }
 
   @keyframes rysowanie-poziom {
@@ -168,8 +161,6 @@ const opoznienie = (indeks: number) => `--d:${(indeks * 0.22).toFixed(2)}s`;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .schemat.is-live .przewod-mobile,
-    .schemat.is-live .przewod-grupy,
     .schemat.is-live .szyna,
     .schemat.is-live .sym {
       animation: none;

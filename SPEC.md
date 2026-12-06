@@ -53,7 +53,7 @@ Strona pożycza formę z papierów, którymi elektrotechnik posługuje się na c
 
 1. Hero to arkusz rysunku technicznego: ramka, siatka i tabelka rysunkowa w prawym dolnym rogu.
 2. Usługi to schemat jednokreskowy: z jednej szyny zasilającej wychodzą dwa odpływy, czyli dwie grupy klientów podane przez klienta (przemysł i firmy, dom i mały biznes). Każda usługa jest symbolem na czerwonym przewodzie.
-3. O firmie to kartka dokumentu z odbitą pieczątką klienta.
+3. O firmie to kartka dokumentu (od 6.12.2026 bez pieczątki, sekcja 14).
 
 Mocne miejsce jest jedno: schemat usług. Reszta strony jest spokojna i zdyscyplinowana.
 
@@ -62,12 +62,12 @@ Mocne miejsce jest jedno: schemat usług. Reszta strony jest spokojna i zdyscypl
 ```css
 @theme {
   --font-sans: "Archivo Variable", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-stamp: Georgia, "Times New Roman", Times, serif;
 
-  --color-navy-950: #060d24; /* kontakt, stopka */
-  --color-navy-900: #091330; /* tło strony */
-  --color-navy-850: #0c1838; /* co druga sekcja */
-  --color-navy-800: #111f47; /* pola formularza */
+  /* Paleta Etapu 5: głębszy granat pod tło zmienne z przewijaniem (4.7). */
+  --color-navy-950: #04062a; /* dół gradientu bazy */
+  --color-navy-900: #060838; /* kolor bazowy strony (także na html) */
+  --color-navy-850: #0a0d4a; /* góra gradientu bazy */
+  --color-navy-800: #121766; /* pola formularza */
   --color-navy-700: #1c2e62;
 
   --color-faza: #e0222f;     /* czerwień logo: przewód, przycisk "Zadzwoń", cyfry kroków */
@@ -76,18 +76,18 @@ Mocne miejsce jest jedno: schemat usług. Reszta strony jest spokojna i zdyscypl
   --color-wire-soft: #a9c4ff;/* linki, drobne wyróżnienia tekstowe */
 
   --color-ink: #f2f5fc;      /* nagłówki */
-  --color-ink-2: #b9c5e0;    /* tekst */
-  --color-ink-3: #8a9ac0;    /* podpisy */
+  --color-ink-2: #c3cdec;    /* tekst */
+  --color-ink-3: #98a6d2;    /* podpisy */
 
-  --color-line: rgb(169 196 255 / 0.16);
-  --color-line-strong: rgb(169 196 255 / 0.34);
+  --color-line: rgb(184 204 255 / 0.18);
+  --color-line-strong: rgb(184 204 255 / 0.38);
 }
 ```
 
 Zasady użycia:
-- Czerwień tylko w dużych elementach: logo, przewód schematu, przycisk główny (biały tekst na czerwonym ma kontrast 4,7:1), cyfry kroków, górna krawędź sekcji kontaktu. Nigdy jako kolor drobnego tekstu na granacie (kontrast 3,8:1).
+- Czerwień tylko w dużych elementach: logo, przewód schematu, przycisk główny (biały tekst na czerwonym ma kontrast 4,7:1), cyfry kroków, górna krawędź sekcji kontaktu. Nigdy jako kolor drobnego tekstu na granacie. Czerwień nie leży na jasnoniebieskim (przewód w lewym marginesie, łuna przy prawej krawędzi).
 - Niebieski niesie drobne akcenty i stany: fokus, linki, punkty na mapie, lista prac przy usługach.
-- Granat ma być granatem, nie czernią. Żadnych gradientów dekoracyjnych ani poświat.
+- Granat ma być granatem, nie czernią. Od Etapu 5 gradienty i poświaty żyją wyłącznie w warstwie tła zmiennego (4.7, decyzja klienta 6.12.2026); treść sekcji dalej bez własnych gradientów.
 
 ### 4.3 Typografia
 
@@ -130,7 +130,7 @@ Sygnet słowny z prostych kształtów, wzorowany na logo z koszulki i pieczątek
 <rect x="406" y="37" width="112" height="26"/>                               <!-- H -->
 ```
 
-- Komponent `Logo.astro` z propsami: `lockup` (z dopiskiem) i `mono` (wypełnienie `currentColor`, do pieczątki).
+- Komponent `Logo.astro` z propsami: `lockup` (z dopiskiem) i `mono` (wypełnienie `currentColor`).
 - Wersja z dopiskiem: `viewBox="0 0 518 172"`, pod sygnetem `<text x="0" y="160" textLength="518" lengthAdjust="spacingAndGlyphs" font-size="58" font-weight="700" style="font-stretch:70%" fill="currentColor">Usługi elektrotechniczne</text>`. Dopisek ma szerokość sygnetu, jak na koszulce.
 - Nagłówek strony: sam sygnet (wys. 20 px mobile, 23 px desktop), od 640 px obok niego dopisek jako zwykły tekst. Stopka: wersja z dopiskiem.
 - Favicon (`public/favicon.svg`, 64×64): granatowy kwadrat `#091330`, czerwone "I" i białe "T".
@@ -139,12 +139,12 @@ Sygnet słowny z prostych kształtów, wzorowany na logo z koszulki i pieczątek
 
 - Zaokrąglenie 6 px tylko na przyciskach i polach formularza. Wszystko inne ma ostre narożniki (arkusz, tabelka, kartka dokumentu).
 - Linie 1 px w kolorach `--color-line` i `--color-line-strong`. Przewód schematu 2 px.
-- Tła sekcji na przemian: hero i usługi `navy-900`, o firmie `navy-850`, współpraca `navy-900`, obszar `navy-850`, pytania `navy-900`, kontakt `navy-950`. Odstęp pionowy sekcji: `clamp(4rem, 9vw, 7.5rem)`.
+- Sekcje nie zasłaniają tła zmiennego (4.7): hero, usługi, współpraca i pytania są przezroczyste; o firmie i obszar mają nakładkę `rgb(255 255 255 / 0.03)` (klasa `sekcja-mgla`); kontakt i stopka `rgb(2 3 22 / 0.38)` (klasa `sekcja-cien`). Arkusz papieru w "O firmie", pola formularza i karty zostają kryjące. Odstęp pionowy sekcji: `clamp(4rem, 9vw, 7.5rem)`.
 - Kontener: `width: min(100% - 2.5rem, 74rem)`.
 
 ### 4.6 Ruch
 
-Na etapie wstępnym jeden zaplanowany ruch: gdy schemat usług wchodzi w ekran, czerwone przewody rysują się z góry na dół (`transform: scaleY(0 → 1)`, `transform-origin: top`, ok. 1,7 s; pozioma szyna na desktopie `scaleX` od lewej), a symbole kolejno "dostają napięcie" (`opacity 0.28 → 1`, opóźnienie rosnące co 0,22 s). Dzieje się raz. Tekst usług jest widoczny od początku, niezależnie od JS. Klasę startową animacji dodaje dopiero JS, więc bez JS schemat jest po prostu narysowany.
+Na wejściu schematu usług w ekran: pozioma szyna na desktopie rysuje się od lewej (`scaleX`, 0,5 s), a symbole razem ze swoimi odcinkami przewodu kolejno "dostają napięcie" (`opacity 0.28 → 1`, opóźnienie rosnące co 0,22 s; od Etapu 5 przewód to odcinki w kolumnie symboli, 5.3, więc zapala się częściami wraz z symbolami — osobna animacja rysowania pionów 1,7 s znikła). Dzieje się raz. Tekst usług jest widoczny od początku, niezależnie od JS. Klasę startową animacji dodaje dopiero JS, więc bez JS schemat jest po prostu narysowany.
 
 Poza tym tylko reakcje na działanie użytkownika: hover przycisków, obrót plusa w FAQ, wysuwany pasek "Zadzwoń". Żadnych wjazdów sekcji przy przewijaniu.
 
@@ -157,6 +157,17 @@ Etap 4b, przewód w marginesie (5.12) — jedyny ruch sterowany przewijaniem, w 
 - Jeden pasywny nasłuch scroll z requestAnimationFrame i wyjściem bez pracy, gdy tipY się nie zmienił. Geometria liczona poza pętlą: po załadowaniu, po `document.fonts.ready`, przy resize (z opóźnieniem) i przy zmianie wysokości treści (ResizeObserver na `<main>`, łapie np. otwarcie pytania w FAQ). W pętli tylko arytmetyka i zapis transform/opacity/klas, zero odczytów układu.
 - Przy `prefers-reduced-motion`: przewód stoi narysowany od razu w całości (geometrię nadal ustawia JS), mostki i punkty widoczne, bez iskier i pulsu. Bez JS warstwa przewodu jest ukryta, a strona kompletna bez niej — przewód to ozdoba (poprawka 4b.2).
 
+### 4.7 Tło zmienne z przewijaniem (Etap 5)
+
+Na górze strony tło jest indygo z poświatą w prawym górnym rogu, a w miarę przewijania płynnie przechodzi w nasycony granat z niebieską łuną przy prawej krawędzi. Działa w obie strony.
+
+- Jedna stała warstwa: `div.tlo` jako pierwsze dziecko `<body>`, `aria-hidden`, `pointer-events: none`, `position: fixed`, 100% × 100lvh (zapasowo 100vh), `z-index: -1` — pod całą treścią, nad tłem `html` (kolor bazowy `#060838` także na `html`, żeby odbicie przewijania na iOS nie zmieniało koloru).
+- Cztery podwarstwy (absolutne, inset 0), każda to statyczny gradient malowany raz: `.tlo-baza` linear 180deg `#0a0d4a → #060838 55% → #04062a`; `.tlo-indygo` linear 168deg `#221a86 → #16126a 22% → #0a0d4a 52% → #060838 78% → #04062a`; `.tlo-poswiata` radial `112% 50% at 102% -2%`, `rgba(84,132,255,.56) → 0` przy 72%; `.tlo-luna` radial `105% 58% at 118% 66%`, `rgba(40,96,255,.58) → rgba(24,54,190,.28) 38% → 0` przy 72%, plus miękka smuga światła (`.tlo-smuga`, radial closest-side, obrót −40°, najjaśniejszy punkt poza prawą krawędzią ekranu). Bez `filter: blur`.
+- Sterowanie przewijaniem (h = wysokość okna z cache, y = scrollY): `.tlo-indygo` i `.tlo-poswiata` opacity 1 przy y ≤ 0,2h, do 0 przy y ≥ 1,6h; `.tlo-luna` 0 przy y ≤ 0,6h, do 1 przy y ≥ 2,0h, w ostatnim 1h przed końcem strony spada do 0,6 i przez całą stronę przesuwa się translate3d od +10vh do −10vh. Przejścia wygładzone smoothstep, bez skoków.
+- Wydajność: JS zmienia wyłącznie opacity/transform trzech podwarstw przez `element.style`, w tej samej pasywnej, dławionej przez rAF pętli co przewód (bez drugiego nasłuchu, zero odczytów układu w pętli); h i maksymalne przewinięcie liczone w pomiarze geometrii; `will-change: opacity, transform` na animowanych podwarstwach. Zakazy: `background-attachment: fixed`, animowane filter/backdrop-filter, zmienne CSS na `:root` w pętli, nowe biblioteki.
+- Bez JS i przy `prefers-reduced-motion` tło statyczne: baza + indygo 0,55 + poświata 0,55 + łuna 0,45 (wartości domyślne w CSS; JS przejmuje sterowanie dopiero, gdy działa). Na podstronach (polityka, 404) tło stoi w wartościach domyślnych, bo skrypt mieszka w `index.astro`.
+- Czytelność: tekst podstawowy min. 4,5:1 względem faktycznego tła w każdej sekcji, także pod łuną; czerwone elementy nie leżą na jasnoniebieskim.
+
 ## 5. Struktura strony
 
 Kolejność: nagłówek, hero, usługi, o firmie, współpraca, obszar, pytania, kontakt, stopka. Jeden `<h1>`, każda sekcja ma `<h2>`, grupy i pozycje w sekcjach `<h3>` i `<h4>`. Sekcje nie mają nadtytułów ani numerów.
@@ -166,7 +177,7 @@ Kolejność: nagłówek, hero, usługi, o firmie, współpraca, obszar, pytania,
 - Lewa: logo (link do góry strony, `aria-label="ITECH Usługi elektrotechniczne"`).
 - Środek (od 1024 px): kotwice z `nav` w danych.
 - Prawa: czerwony przycisk z ikoną słuchawki i numerem (poniżej 416 px sam napis "Zadzwoń"), na mobile obok przycisk menu (44×44, `aria-expanded`, `aria-controls`).
-- Tło `rgb(9 19 48 / 0.96)`, dolna linia 1 px. Bez `backdrop-filter`.
+- Tło `rgb(6 8 56 / 0.96)` (półprzezroczysty nowy granat, jak pasek "Zadzwoń"), dolna linia 1 px. Bez `backdrop-filter`.
 - Menu mobilne: panel pod nagłówkiem, duże linki (H3), zamyka się po kliknięciu linku.
 
 ### 5.2 Hero (`id="top"`), arkusz rysunkowy
@@ -207,7 +218,7 @@ mobile                               desktop (od 1024 px)
 - Dane: `serviceGroups`, dwie grupy po cztery pozycje, dokładnie tak, jak podał klient. Grupa: H3 z nazwą i wąski dopisek (`note`) w `ink-3`. Pozycja: symbol na przewodzie, H4 z nazwą (wygląd roli H3 z 4.3) i jedno zdanie opisu.
 - Mobile: jeden przewód 2 px `--color-faza` przez całą sekcję, przez środek kolumny symboli (56 px). Kolejno od góry: element zasilania, grupa 1 (nagłówek obok czerwonego węzła r5 na przewodzie, potem cztery pozycje), grupa 2 (tak samo). Bez symbolu uziemienia na końcu: przewód przechodzi w przewód marginesu (5.12).
 - Desktop (od 1024 px): na górze element zasilania i pozioma szyna 2 px `--color-faza` na szerokość obu kolumn. Z szyny schodzą dwa pionowe przewody, po jednym na grupę; prawy kończy się symbolem uziemienia, lewy biegnie do dołu schematu (kolumna grupy 1 rozciągnięta do wysokości wiersza przez `lg:self-stretch`) i przechodzi w przewód marginesu (5.12). Dwie równe kolumny, odstęp 4rem, kolumna symboli 64 px.
-- Pozycje rozdziela linia 1 px, która zaczyna się za kolumną symbolu. Pola symboli mają tło sekcji, więc przerywają przewód tam, gdzie stoi symbol.
+- Pozycje rozdziela linia 1 px, która zaczyna się za kolumną symbolu. Przewód w kolumnie symboli to odcinki nad i pod każdym symbolem (pseudoelementy rozciągniętej kolumny `.sym`); od Etapu 5 nic nie maskuje przewodu kolorem, bo tło strony jest gradientem (4.7). Pierwszy symbol (zasilanie) bez odcinka nad sobą, uziemienie bez odcinka pod sobą, a kolumna grupy 1 na desktopie kończy się ogonem (`.przewod-ogon`) do dołu schematu.
 - Symbole: `viewBox="0 0 56 56"`, kreska 2 px, `fill="none"`, końcówki zaokrąglone. Odcinki przewodu wewnątrz symbolu w `--color-faza`, sam symbol w `currentColor` (`ink`):
 
 | Klucz | Gdzie | Rysunek |
@@ -231,30 +242,24 @@ Sekcję zastąpił podział usług na dwie grupy (5.3). Komponent `Audience.astr
 ### 5.5 O firmie (`id="o-firmie"`)
 
 - H2: "Jedna osoba odpowiada za całość"
-- Tło `navy-850`.
+- Nakładka `sekcja-mgla` (4.5).
 - Wstęp: "ITECH to działalność, którą prowadzę osobiście: mgr inż. Ireneusz Bykowski, elektryk automatyk z Tomaszowa Mazowieckiego."
 - Pod wstępem trzy wyróżniki z danych (`reasons`): H3 i jedno zdanie. Jeden pod drugim, rozdzielone linią 1 px. Bez ikon, bez kart, bez numerów.
-- Obok (pod tekstem na mobile): kartka dokumentu. Jasny papier `#eef1f7`, tekst `#1b2a57`, obrót 1,4°, miękki cień, szerokość do 23.5rem.
+- Obok (pod tekstem na mobile): kartka dokumentu. Jasny papier `#eef1f7`, tekst `#1b2a57`, obrót 1,4°, miękki cień, szerokość do 23.5rem, `aria-hidden="true"` (czysta ozdoba).
   - Bez tytułu i bez tabeli. Nie sugerujemy protokołu z pomiarów, dopóki klient nie potwierdzi, że sprzedaje pomiary jako usługę (sekcja 12).
-  - Na górze trzy cienkie linie jak na druku (1 px, `#b9c2d8`, różnej długości), niżej wąskim krojem podpis "Wykonał:".
-  - W prawym dolnym rogu pieczątka klienta w niebieskim tuszu `#2446b6`, obrócona o -4°, wyśrodkowana, w układzie z jego prawdziwej pieczątki:
-    - "mgr inż. Ireneusz Bykowski" (Georgia, kursywa, bold),
-    - sygnet ITECH (`mono`, szer. ok. 9.6rem),
-    - "Usługi elektrotechniczne" (bold),
-    - "tel. 504 408 171" (bold).
-  - Lekka nierówność tuszu filtrem SVG: `feTurbulence` (fractalNoise, baseFrequency 0.9, numOctaves 2) + `feDisplacementMap` scale 2.
-  - Cała kartka `aria-hidden="true"` z ukrytym opisem: "Pieczątka firmowa: mgr inż. Ireneusz Bykowski, ITECH Usługi elektrotechniczne".
+  - Na górze trzy cienkie linie jak na druku (1 px, `#b9c2d8`, różnej długości), niżej wąskim krojem podpis "Wykonał:", który domyka kartkę.
+  - Pieczątka usunięta na prośbę klienta (6.12.2026, sekcja 14) razem ze stylami, filtrem SVG i tokenem `--font-stamp`; dane firmy są tekstem w stopce (5.10).
 
 ### 5.6 Współpraca (`id="wspolpraca"`)
 
 - H2: "Jak wygląda współpraca"
 - `<ol>` z czterech kroków (`steps`). Tu numery są uzasadnione, bo to kolejność: duże czerwone cyfry 1–4 (rola H1, 2.6rem mobile, 3.4rem desktop), H3 i akapit.
-- Mobile: kroki jeden pod drugim, cyfra po lewej. Desktop: cztery kolumny, nad nimi wspólna linia 2 px z niebieskim punktem na początku każdego kroku. Tło `navy-900`.
+- Mobile: kroki jeden pod drugim, cyfra po lewej. Desktop: cztery kolumny, nad nimi wspólna linia 2 px z niebieskim punktem na początku każdego kroku. Tło przezroczyste (4.5).
 
 ### 5.7 Obszar (`id="obszar"`)
 
 - H2: "Gdzie pracuję"
-- Tło `navy-850`.
+- Nakładka `sekcja-mgla` (4.5).
 - Tekst: "Jako elektryk automatyk działam na terenie Tomaszowa Mazowieckiego i okolic. Dla firm i zakładów produkcyjnych możliwe są także dalsze wyjazdy."
 - Lista miejscowości (Tomaszów Mazowiecki + wszystkie z `towns`), wąskim krojem, w linii, rozdzielona kreskami 1 px.
 - Obok schemat zasięgu, inline SVG generowany z danych:
@@ -269,11 +274,11 @@ Sekcję zastąpił podział usług na dwie grupy (5.3). Komponent `Audience.astr
 ### 5.8 Pytania (`id="pytania"`)
 
 - H2: "Częste pytania"
-- Pięć `<details>` z danych (`faq`), wspólny atrybut `name="pytania"` (otwarte naraz jedno). `summary` bez domyślnego znacznika, po prawej plus w `wire-soft`, który po otwarciu obraca się o 45°. Linie 1 px między pytaniami. Szerokość do 52rem. Tło `navy-900`.
+- Pięć `<details>` z danych (`faq`), wspólny atrybut `name="pytania"` (otwarte naraz jedno). `summary` bez domyślnego znacznika, po prawej plus w `wire-soft`, który po otwarciu obraca się o 45°. Linie 1 px między pytaniami. Szerokość do 52rem. Tło przezroczyste (4.5).
 
 ### 5.9 Kontakt (`id="kontakt"`)
 
-- Tło `navy-950`, górna krawędź 2 px `--color-faza`.
+- Nakładka `sekcja-cien` (4.5, także na stopce), górna krawędź 2 px `--color-faza`.
 - H2: "Zadzwoń albo opisz zlecenie"
 - Tekst: "Najszybciej przez telefon. Jeśli wygodniej napisać, wystarczy kilka zdań w formularzu, a oddzwonię."
 - Numer jako duży link `tel:` (rola H1, rozmiar z 4.3).
@@ -516,7 +521,7 @@ W kodzie:
 - `<link rel="canonical">` budowany z `Astro.site`.
 - `<meta name="robots">`: gdy `site.indexable` jest `false`, wartość `noindex, nofollow` (etap podglądu). Gdy `true`: `index, follow, max-image-preview:large`.
 - Open Graph i Twitter Card: `og:type=website`, `og:locale=pl_PL`, `og:site_name`, tytuł, opis, URL, obraz `/og-image.png` 1200×630 z wymiarami i altem, `twitter:card=summary_large_image`.
-- `theme-color` `#091330`, `format-detection` `telephone=no`.
+- `theme-color` `#16126a` (górne indygo tła, Etap 5), `format-detection` `telephone=no`.
 - Dane strukturalne JSON-LD, jeden `@graph`:
   - `Electrician` (`@id` = adres strony + `#firma`): `name`, `legalName`, `url`, `telephone` (+48…), `image`, `description`, `email`, `founder` (Person, `honorificPrefix: "mgr inż."`, `hasCredential`: EducationalOccupationalCredential o nazwie "Świadectwo kwalifikacyjne SEP G1: eksploatacja i dozór do 1 kV"), `address` (PostalAddress: ulica, kod, miasto, region, `PL`), `areaServed` (City dla Tomaszowa i każdej miejscowości), `taxID` (NIP bez kresek), `knowsAbout` (nazwy pozycji z obu grup), `hasOfferCatalog` (OfferCatalog z dwoma podkatalogami, po jednym na grupę z `serviceGroups`: `Offer` → `itemOffered: Service` z nazwą i opisem). Bez `geo`, bez `openingHours`, bez `aggregateRating`, dopóki nie ma potwierdzonych danych.
   - `WebSite` (`inLanguage: "pl-PL"`, `publisher` wskazuje na firmę).
@@ -661,4 +666,5 @@ Nadal otwarte, do omówienia przy pokazaniu projektu:
 - 2026-12-02, poprawka 4b.1, wyraźne spięcie na przerwach (4.6, 5.12). Diagnoza: iskra nie odpalała się wcale — `.pw-iskra` to SVG, a SVG nie ma `offsetParent`/`offsetTop`, więc pomiar geometrii zwracał dla niej null i wyrzucał iskry z listy progów (z-index i overflow były w porządku); teraz iskrę odpala stan przerwy mierzony z mostka (div), nie własny próg. Przerwa poszerzona z 14 do 18 px i dostaje trzy stany: otwarta (przewód czeka u góry przerwy, poniżej wszystko schowane, w przerwie ani przewodu, ani punktu) → spięcie (0,6 s na czasie) → zamknięta (mostek scaleY 0→1 w 0,15 s razem z punktem, przewód niżej dogania przewijanie przejściem 0,25 s). Iskra przeprojektowana: błyskawica ok. 26 px z czterema kreskami na boki i kołem r12 jako rozbłyskiem, cztery błyski w 0,6 s; na wąskim marginesie pudełko 20×20 px w pasie 0–20 px od krawędzi. Bez JS i przy prefers-reduced-motion bez zmian: przewód narysowany, mostki i punkty widoczne, bez iskier.
 - 2026-12-02, poprawka 4b.2, dwa błędy przewodu widoczne w przeglądarce (4.6, 5.12). Błąd 1: przewód ucinany na granicach sekcji z własnym tłem (o-firmie, obszar, kontakt) — dodanie sekcjom `position:relative` (kotwiczenie pasków z 4b) przeniosło ich tła z kroku malowania elementów w przepływie do kroku elementów pozycjonowanych w kolejności drzewa, więc tło następnej sekcji malowało się NA wystających w dół mostkach, punktach i wejściu; sekcje bez własnego tła niczego nie malują, stąd tam było dobrze. Naprawa: jedna warstwa `.pw-warstwa` na całą stronę w `<main>` (z-index 10, nad tłami, pod nagłówkiem i paskiem "Zadzwoń"), paski sekcji pozycjonuje JS z prostokątów sekcji, sekcje wracają do stanu bez `position:relative`, `#kontakt` bez `overflow:clip`, `.container-page` bez z-index. Błąd 2: przy wejściu na stronę z kotwicy albo po odświeżeniu w środku strony przerwy powyżej czubka rodziły się w stanie "zamknięta" (punkt i dalszy przewód od razu, bez pustej przerwy i iskry) — teraz przerwy są ZAWSZE domyślnie otwarte. Dodatkowo rozdzielone domykanie: iskra 0,7 s → mostek z punktem (0,15 s) → dopiero potem doganianie (0,25 s). Cena 4b.2: bez JS przewodu nie widać (warstwa `visibility:hidden` do pierwszego pomiaru) — strona jest kompletna bez niego; wymóg "przewód narysowany bez JS" z 4b uchylony, przy prefers-reduced-motion bez zmian (narysowany w całości). Zweryfikowane skryptem w Chrome: 5 granic × 1920 i 390 px, zrzuty po 0,3 s (pusta przerwa z iskrą) i 1,3 s (mostek, pełny punkt, dalszy przewód), powrót w górę zwija przewód bez iskier.
 - 2026-12-03, poprawka 4b.3, przewód po skoku (4.6): po kliknięciu kotwicy w menu przewód doganiał stronę kilka sekund, bo odgrywał po kolei wszystkie pięć iskier. Teraz sekwencję spięcia odgrywa tylko przerwa widoczna w oknie w chwili minięcia przez czubek; minięta poza ekranem (również spięta, która wyjechała z okna) domyka się natychmiast, bez iskry i bez przejść, a doganianie 0,25 s dostają tylko odcinki widoczne w oknie. Przy starcie strony cichy start (600 ms, przedłużany do 250 ms ciszy po każdym zdarzeniu scroll, twardy limit 2 s) ustawia stan od razu — wejście z #kontakt/#pytania i odświeżenie w połowie strony bez kaskady iskier; puls numeru też nie odpala się na starcie. Zweryfikowane w Chrome przy 1920 i 390 px: klik "Kontakt" z góry strony daje kompletny przewód przy numerze 707 ms (1920) i 330 ms (390) po końcu przewijania (limit 1,2 s); wejście z adresu z #pytania — zero iskier, cztery przerwy zamknięte, pion sekcji pytań częściowy, końcówka zwinięta; powolne przewijanie odgrywa spięcie na widocznej przerwie; powrót na górę zwija przewód i chowa mostki z punktami.
+- 2026-12-06, Etap 5 (gałąź animacje): klient zaakceptował animację przewodu. (1) Tło zmienne z przewijaniem na prośbę klienta (dotychczasowy granat uznał za "matowy"): indygo z poświatą w prawym górnym rogu przechodzi w nasycony granat z niebieską łuną przy prawej krawędzi (4.7); nowe tokeny granatu, ink-2/ink-3 i linii (4.2), nagłówek i pasek "Zadzwoń" na półprzezroczystym #060838, theme-color #16126a, sekcje z nakładkami zamiast pełnych teł (4.5, stopka dostaje tę samą nakładkę co kontakt). (2) Pieczątka usunięta na prośbę klienta: kartka w "O firmie" zostaje z liniami druku i podpisem "Wykonał:", bez dziury i bez nowych ozdób; dane firmy są tekstem w stopce; z projektu znika token `--font-stamp`, filtr SVG tuszu i użycie `mono` w About. (3) Domena klienta elektryktomaszowmaz.pl podpięta 3.12.2026 (strefa na koncie Cloudflare Connectiva), ustawiona w `SITE_URL`; canonical, og:url, JSON-LD, sitemap i robots.txt biorą ją z `Astro.site`; `site.indexable` zostaje false. Odstępstwa wykonawcze: (a) kafle symboli schematu nie mogą już maskować przewodu kolorem na gradiencie, więc przewód w kolumnie symboli to odcinki nad/pod symbolem (pseudoelementy `.sym`) plus ogon grupy 1 (5.3); znika animacja rysowania pionów 1,7 s — symbole zapalają się razem ze swoimi odcinkami, szyna dalej rysuje się od lewej (4.6); (b) obraz OG i favicon zostają w starym granacie #091330, do osobnej decyzji przy starcie. Zweryfikowane w Chrome (390 i 1440 px): przejścia tła monotoniczne, krok opacity ≤ 0,142 (czysty smoothstep, bez skoków); kontrast tekstu podstawowego względem faktycznego tła (tekst przezroczysty + próbkowanie pikseli zrzutów) najgorzej 7,52:1 przy 390 px i 10,12:1 przy 1440 px; przewód i iskry bez zmian na wszystkich 5 granicach (1920 i 390 px); bez poziomego przewijania i bez jasnego paska na dole; kartka bez pieczątki; w dist canonical i og:url = https://elektryktomaszowmaz.pl/, robots nadal noindex.
 

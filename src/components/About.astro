@@ -1,12 +1,11 @@
 ---
-// O firmie (SPEC 5.5): wstęp, trzy wyróżniki od klienta i kartka dokumentu
-// z odbitą pieczątką. Bez protokołu, dopóki klient nie potwierdzi pomiarów
-// jako usługi (SPEC, sekcja 12).
-import Logo from './Logo.astro';
+// O firmie (SPEC 5.5): wstęp, trzy wyróżniki od klienta i kartka dokumentu.
+// Pieczątka usunięta na prośbę klienta (6.12.2026, SPEC sekcja 14).
+// Bez protokołu, dopóki klient nie potwierdzi pomiarów jako usługi (sekcja 12).
 import { reasons } from '../data/site';
 ---
 
-<section id="o-firmie" class="section bg-navy-850">
+<section id="o-firmie" class="section sekcja-mgla">
   <div class="container-page grid gap-14 lg:grid-cols-2 lg:items-center lg:gap-16">
     <div>
       <h2 class="t-h2">Jedna osoba odpowiada za całość</h2>
@@ -30,22 +29,7 @@ import { reasons } from '../data/site';
         <div class="kartka-linia" style="width: 82%"></div>
         <div class="kartka-linia" style="width: 64%"></div>
         <p class="kartka-podpis t-narrow">Wykonał:</p>
-        <div class="pieczatka">
-          <p class="pieczatka-imie">mgr inż. Ireneusz Bykowski</p>
-          <div class="pieczatka-sygnet"><Logo mono class="h-auto w-full" /></div>
-          <p class="pieczatka-linia">Usługi elektrotechniczne</p>
-          <p class="pieczatka-linia">tel. 504 408 171</p>
-        </div>
       </div>
-      <p class="sr-only">
-        Pieczątka firmowa: mgr inż. Ireneusz Bykowski, ITECH Usługi elektrotechniczne
-      </p>
-      <svg width="0" height="0" class="absolute" aria-hidden="true">
-        <filter id="tusz">
-          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="szum"></feTurbulence>
-          <feDisplacementMap in="SourceGraphic" in2="szum" scale="2"></feDisplacementMap>
-        </filter>
-      </svg>
     </div>
   </div>
 </section>
@@ -71,39 +55,10 @@ import { reasons } from '../data/site';
     margin-top: 1.5rem;
   }
 
+  /* Podpis "Wykonał:" domyka kartkę po usunięciu pieczątki (bez dziury). */
   .kartka-podpis {
-    margin-top: 2.2rem;
+    margin-top: 2.4rem;
     font-size: 0.9rem;
     color: #5a6a94;
-  }
-
-  /* Pieczątka w niebieskim tuszu, układ z prawdziwej pieczątki klienta. */
-  .pieczatka {
-    margin-top: 0.9rem;
-    margin-left: auto;
-    width: fit-content;
-    text-align: center;
-    color: #2446b6;
-    transform: rotate(-4deg);
-    filter: url(#tusz);
-    line-height: 1.35;
-  }
-
-  .pieczatka-imie {
-    font-family: var(--font-stamp);
-    font-style: italic;
-    font-weight: 700;
-    font-size: 1rem;
-  }
-
-  .pieczatka-sygnet {
-    width: 9.6rem;
-    height: auto;
-    margin: 0.35rem auto 0.3rem;
-  }
-
-  .pieczatka-linia {
-    font-weight: 700;
-    font-size: 0.95rem;
   }
 </style>

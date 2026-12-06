@@ -4,12 +4,12 @@
 
 @theme {
   --font-sans: "Archivo Variable", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-stamp: Georgia, "Times New Roman", Times, serif;
 
-  --color-navy-950: #060d24; /* kontakt, stopka */
-  --color-navy-900: #091330; /* tło strony */
-  --color-navy-850: #0c1838; /* co druga sekcja */
-  --color-navy-800: #111f47; /* pola formularza */
+  /* Paleta Etapu 5: głębszy granat pod tło zmienne z przewijaniem (SPEC 4.7). */
+  --color-navy-950: #04062a; /* dół gradientu bazy */
+  --color-navy-900: #060838; /* kolor bazowy strony (także na html) */
+  --color-navy-850: #0a0d4a; /* góra gradientu bazy */
+  --color-navy-800: #121766; /* pola formularza */
   --color-navy-700: #1c2e62;
 
   --color-faza: #e0222f;     /* czerwień logo: przewód, przycisk "Zadzwoń", cyfry kroków */
@@ -18,11 +18,11 @@
   --color-wire-soft: #a9c4ff;/* linki, drobne wyróżnienia tekstowe */
 
   --color-ink: #f2f5fc;      /* nagłówki */
-  --color-ink-2: #b9c5e0;    /* tekst */
-  --color-ink-3: #8a9ac0;    /* podpisy */
+  --color-ink-2: #c3cdec;    /* tekst */
+  --color-ink-3: #98a6d2;    /* podpisy */
 
-  --color-line: rgb(169 196 255 / 0.16);
-  --color-line-strong: rgb(169 196 255 / 0.34);
+  --color-line: rgb(184 204 255 / 0.18);
+  --color-line-strong: rgb(184 204 255 / 0.38);
 }
 
 @layer base {
@@ -432,5 +432,68 @@
 
   @keyframes pw-puls {
     50% { transform: scale(1.04); }
+  }
+
+  /* ===== Tło zmienne z przewijaniem (SPEC 4.7, Etap 5) =====
+     Jedna stała warstwa pod całą treścią; cztery statyczne gradienty
+     malowane raz, JS zmienia wyłącznie opacity/transform trzech podwarstw
+     w pętli przewodu. Bez JS i przy prefers-reduced-motion stoją wartości
+     domyślne z tego pliku. */
+  .tlo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .tlo > div {
+    position: absolute;
+    inset: 0;
+  }
+
+  .tlo-baza {
+    background: linear-gradient(180deg, #0a0d4a 0%, #060838 55%, #04062a 100%);
+  }
+
+  .tlo-indygo {
+    background: linear-gradient(168deg, #221a86 0%, #16126a 22%, #0a0d4a 52%, #060838 78%, #04062a 100%);
+    opacity: 0.55;
+    will-change: opacity;
+  }
+
+  .tlo-poswiata {
+    background: radial-gradient(112% 50% at 102% -2%, rgba(84, 132, 255, 0.56) 0%, rgba(58, 104, 255, 0) 72%);
+    opacity: 0.55;
+    will-change: opacity;
+  }
+
+  .tlo-luna {
+    background: radial-gradient(105% 58% at 118% 66%, rgba(40, 96, 255, 0.58) 0%, rgba(24, 54, 190, 0.28) 38%, rgba(6, 10, 50, 0) 72%);
+    opacity: 0.45;
+    will-change: opacity, transform;
+  }
+
+  /* Miękka smuga światła: najjaśniejszy punkt (środek) poza prawą krawędzią. */
+  .tlo-smuga {
+    position: absolute;
+    top: 24%;
+    right: -42vw;
+    width: 72vw;
+    height: 36vh;
+    background: radial-gradient(closest-side, rgba(96, 144, 255, 0.34) 0%, rgba(96, 144, 255, 0) 100%);
+    transform: rotate(-40deg);
+  }
+
+  /* Nakładki sekcji zamiast pełnych teł: tło zmienne ma prześwitywać. */
+  .sekcja-mgla {
+    background-color: rgb(255 255 255 / 0.03);
+  }
+
+  .sekcja-cien {
+    background-color: rgb(2 3 22 / 0.38);
   }
 }

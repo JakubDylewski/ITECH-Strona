@@ -108,7 +108,7 @@ const jsonLd = {
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical.href} />
-    <meta name="theme-color" content="#091330" />
+    <meta name="theme-color" content="#16126a" />
     <meta name="format-detection" content="telephone=no" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -128,6 +128,14 @@ const jsonLd = {
     {schema && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
+    <div class="tlo" aria-hidden="true">
+      <div class="tlo-baza"></div>
+      <div class="tlo-indygo"></div>
+      <div class="tlo-poswiata"></div>
+      <div class="tlo-luna">
+        <div class="tlo-smuga"></div>
+      </div>
+    </div>
     <a href="#tresc" class="skip-link">Przejdź do treści</a>
     <slot />
   </body>
