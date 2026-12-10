@@ -1,7 +1,10 @@
 ---
-// O firmie (SPEC 5.5): wstęp i trzy wyróżniki od klienta na pełnej
-// szerokości (desktop: trzy kolumny). Arkusz papieru usunięty w Etapie 6
-// po usunięciu pieczątki (SPEC sekcja 14). Teksty przez typo() (SPEC 4.3).
+// O firmie (SPEC 5.5): dwie kolumny — po lewej nagłówek, wstęp i trzy
+// wyróżniki, po prawej grafika od klienta (Etap 6b, zamiast dawnego arkusza
+// papieru). Telefon i tablet: grafika na pełną szerokość treści, między
+// wstępem a wyróżnikami. Teksty widoczne przez typo() (SPEC 4.3).
+import { Image } from 'astro:assets';
+import oFirmie from '../assets/o-firmie.jpg';
 import { typo } from '../lib/typo';
 import { reasons } from '../data/site';
 ---
@@ -9,16 +12,30 @@ import { reasons } from '../data/site';
 <section id="o-firmie" class="section sekcja-mgla">
   <div class="container-page">
     <h2 class="t-h2">Jedna osoba odpowiada za całość</h2>
-    <p class="t-lead mt-7">
-      {typo('ITECH to działalność, którą prowadzę osobiście: mgr inż. Ireneusz Bykowski, elektryk automatyk z Tomaszowa Mazowieckiego.')}
-    </p>
-    <ul class="mt-9 grid list-none lg:mt-12 lg:grid-cols-3 lg:gap-x-10">
-      {reasons.map((wyroznik) => (
-        <li class="border-t border-line py-5 lg:pt-6">
-          <h3 class="t-h3">{typo(wyroznik.name)}</h3>
-          <p class="mt-2 max-w-[44rem]">{typo(wyroznik.text)}</p>
-        </li>
-      ))}
-    </ul>
+    <div class="mt-7 lg:grid lg:grid-cols-[1fr_45%] lg:gap-x-16">
+      <p class="t-lead">
+        {typo('ITECH to działalność, którą prowadzę osobiście: mgr inż. Ireneusz Bykowski, elektryk automatyk z Tomaszowa Mazowieckiego.')}
+      </p>
+      <div class="mt-10 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:self-start">
+        <Image
+          src={oFirmie}
+          alt="Mierniki, zasilacz i torba z narzędziami elektryka na tle rozdzielnicy – ITECH"
+          format="webp"
+          widths={[480, 720, 1080, 1600]}
+          sizes="(min-width: 1224px) 33rem, (min-width: 1024px) 45vw, calc(100vw - 2.5rem)"
+          loading="lazy"
+          decoding="async"
+          class="h-auto w-full border border-line-strong"
+        />
+      </div>
+      <ul class="mt-10 list-none lg:col-start-1 lg:mt-9">
+        {reasons.map((wyroznik, i) => (
+          <li class:list={['py-5', i > 0 && 'border-t border-line']}>
+            <h3 class="t-h3">{typo(wyroznik.name)}</h3>
+            <p class="mt-2">{typo(wyroznik.text)}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
   </div>
 </section>
