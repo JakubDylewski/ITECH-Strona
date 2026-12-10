@@ -1,6 +1,7 @@
 ---
 // Przyklejony nagłówek (SPEC 5.1): logo, kotwice od 1024 px, przycisk telefonu, menu mobilne.
 import Logo from './Logo.astro';
+import { typo } from '../lib/typo';
 import { site, nav } from '../data/site';
 ---
 
@@ -8,7 +9,7 @@ import { site, nav } from '../data/site';
   <div class="container-page flex h-16 items-center justify-between gap-3">
     <a href="/#top" aria-label="ITECH Usługi elektrotechniczne" class="flex items-center gap-3">
       <Logo class="h-5 w-auto lg:h-[23px]" />
-      <span class="t-narrow hidden text-[0.95rem] text-ink-2 sm:inline">Usługi elektrotechniczne</span>
+      <span class="t-narrow hidden text-[0.95rem] text-ink-2 sm:inline">{typo('Usługi elektrotechniczne')}</span>
     </a>
 
     <nav class="hidden lg:block" aria-label="Nawigacja strony">
@@ -26,7 +27,7 @@ import { site, nav } from '../data/site';
         <svg viewBox="0 0 20 20" class="hidden h-4 w-4 min-[26rem]:block" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M3 3.5C3 2.7 3.7 2 4.5 2h2L8 6 6.2 7.8a12.5 12.5 0 0 0 6 6L14 12l4 1.5v2c0 .8-.7 1.5-1.5 1.5C8.6 17 3 11.4 3 3.5Z"></path>
         </svg>
-        <span class="hidden min-[26rem]:inline">{site.phone}</span>
+        <span class="hidden min-[26rem]:inline">{typo(site.phone)}</span>
         <span class="min-[26rem]:hidden">Zadzwoń</span>
       </a>
       <button

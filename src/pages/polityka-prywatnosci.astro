@@ -4,6 +4,7 @@
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { typo } from '../lib/typo';
 ---
 
 <Base title="Polityka prywatności – ITECH Usługi elektrotechniczne">
@@ -13,35 +14,28 @@ import Footer from '../components/Footer.astro';
       <h1 class="t-h2">Polityka prywatności</h1>
       <ol class="polityka mt-10 max-w-[48rem] list-decimal pl-5">
         <li>
-          <strong>Administrator danych.</strong> ITECH Usługi elektrotechniczne Ireneusz Bykowski,
-          ul. Dzieci Polskich 1 m. 45, 97-200 Tomaszów Mazowiecki, NIP 773-170-82-66,
-          tel. 504 408 171, e-mail ireneuszbykowski@o2.pl.
+          <strong>Administrator danych.</strong>
+          {typo('ITECH Usługi elektrotechniczne Ireneusz Bykowski, ul. Dzieci Polskich 1 m. 45, 97-200 Tomaszów Mazowiecki, NIP 773-170-82-66, tel. 504 408 171, e-mail ireneuszbykowski@o2.pl.')}
         </li>
         <li>
-          <strong>Jakie dane i po co.</strong> Dane z formularza i rozmowy telefonicznej (imię i
-          nazwisko lub firma, telefon, e-mail, miejscowość, opis zlecenia) służą do odpowiedzi na
-          zapytanie, wyceny i wykonania usługi. Podstawa: art. 6 ust. 1 lit. b RODO (działania
-          przed zawarciem umowy) oraz lit. f (prawnie uzasadniony interes: obsługa korespondencji
-          i ewentualnych roszczeń).
+          <strong>Jakie dane i po co.</strong>
+          {typo('Dane z formularza i rozmowy telefonicznej (imię i nazwisko lub firma, telefon, e-mail, miejscowość, opis zlecenia) służą do odpowiedzi na zapytanie, wyceny i wykonania usługi. Podstawa: art. 6 ust. 1 lit. b RODO (działania przed zawarciem umowy) oraz lit. f (prawnie uzasadniony interes: obsługa korespondencji i ewentualnych roszczeń).')}
         </li>
         <li>
-          <strong>Odbiorcy.</strong> Dostawca formularza (Web3Forms), dostawca hostingu
-          (Cloudflare), dostawca poczty e-mail. Dostawcy ci mogą przetwarzać dane poza Europejskim
-          Obszarem Gospodarczym; odbywa się to z zabezpieczeniami wymaganymi przez RODO, np. na
-          podstawie standardowych klauzul umownych.
+          <strong>Odbiorcy.</strong>
+          {typo('Dostawca formularza (Web3Forms), dostawca hostingu (Cloudflare), dostawca poczty e-mail. Dostawcy ci mogą przetwarzać dane poza Europejskim Obszarem Gospodarczym; odbywa się to z zabezpieczeniami wymaganymi przez RODO, np. na podstawie standardowych klauzul umownych.')}
         </li>
         <li>
-          <strong>Okres.</strong> Przez czas korespondencji i realizacji zlecenia, a potem do
-          upływu terminu przedawnienia roszczeń.
+          <strong>Okres.</strong>
+          {typo('Przez czas korespondencji i realizacji zlecenia, a potem do upływu terminu przedawnienia roszczeń.')}
         </li>
         <li>
-          <strong>Prawa.</strong> Dostęp do danych, sprostowanie, usunięcie, ograniczenie
-          przetwarzania, sprzeciw, skarga do Prezesa Urzędu Ochrony Danych Osobowych.
+          <strong>Prawa.</strong>
+          {typo('Dostęp do danych, sprostowanie, usunięcie, ograniczenie przetwarzania, sprzeciw, skarga do Prezesa Urzędu Ochrony Danych Osobowych.')}
         </li>
         <li>
-          <strong>Pliki cookies.</strong> Strona nie używa cookies do statystyk ani reklamy.
-          Serwer zapisuje standardowe logi techniczne (m.in. adres IP) w celu zapewnienia
-          bezpieczeństwa.
+          <strong>Pliki cookies.</strong>
+          {typo('Strona nie używa cookies do statystyk ani reklamy. Serwer zapisuje standardowe logi techniczne (m.in. adres IP) w celu zapewnienia bezpieczeństwa.')}
         </li>
         <li>
           <strong>Data ostatniej aktualizacji:</strong> 30 listopada 2026.

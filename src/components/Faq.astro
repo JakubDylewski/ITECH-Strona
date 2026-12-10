@@ -1,5 +1,6 @@
 ---
 // Częste pytania (SPEC 5.8): <details> z plusem, otwarte naraz jedno pytanie.
+import { typo } from '../lib/typo';
 import { faq } from '../data/site';
 ---
 
@@ -11,10 +12,10 @@ import { faq } from '../data/site';
         {faq.map((pytanie) => (
           <details name="pytania" class="pytanie border-t border-line last:border-b">
             <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-5 py-4">
-              <span class="font-semibold text-ink">{pytanie.q}</span>
+              <span class="font-semibold text-ink">{typo(pytanie.q)}</span>
               <span class="plus" aria-hidden="true"></span>
             </summary>
-            <p class="max-w-[44rem] pb-5">{pytanie.a}</p>
+            <p class="max-w-[44rem] pb-5">{typo(pytanie.a)}</p>
           </details>
         ))}
       </div>

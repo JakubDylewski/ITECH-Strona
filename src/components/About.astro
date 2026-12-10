@@ -1,64 +1,24 @@
 ---
-// O firmie (SPEC 5.5): wstęp, trzy wyróżniki od klienta i kartka dokumentu.
-// Pieczątka usunięta na prośbę klienta (6.12.2026, SPEC sekcja 14).
-// Bez protokołu, dopóki klient nie potwierdzi pomiarów jako usługi (sekcja 12).
+// O firmie (SPEC 5.5): wstęp i trzy wyróżniki od klienta na pełnej
+// szerokości (desktop: trzy kolumny). Arkusz papieru usunięty w Etapie 6
+// po usunięciu pieczątki (SPEC sekcja 14). Teksty przez typo() (SPEC 4.3).
+import { typo } from '../lib/typo';
 import { reasons } from '../data/site';
 ---
 
 <section id="o-firmie" class="section sekcja-mgla">
-  <div class="container-page grid gap-14 lg:grid-cols-2 lg:items-center lg:gap-16">
-    <div>
-      <h2 class="t-h2">Jedna osoba odpowiada za całość</h2>
-      <p class="t-lead mt-7">
-        ITECH to działalność, którą prowadzę osobiście: mgr inż. Ireneusz Bykowski, elektryk
-        automatyk z Tomaszowa Mazowieckiego.
-      </p>
-      <ul class="mt-9 list-none">
-        {reasons.map((wyroznik, i) => (
-          <li class:list={['py-5', i > 0 && 'border-t border-line']}>
-            <h3 class="t-h3">{wyroznik.name}</h3>
-            <p class="mt-2">{wyroznik.text}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-
-    <div>
-      <div class="kartka" aria-hidden="true">
-        <div class="kartka-linia" style="width: 100%"></div>
-        <div class="kartka-linia" style="width: 82%"></div>
-        <div class="kartka-linia" style="width: 64%"></div>
-        <p class="kartka-podpis t-narrow">Wykonał:</p>
-      </div>
-    </div>
+  <div class="container-page">
+    <h2 class="t-h2">Jedna osoba odpowiada za całość</h2>
+    <p class="t-lead mt-7">
+      {typo('ITECH to działalność, którą prowadzę osobiście: mgr inż. Ireneusz Bykowski, elektryk automatyk z Tomaszowa Mazowieckiego.')}
+    </p>
+    <ul class="mt-9 grid list-none lg:mt-12 lg:grid-cols-3 lg:gap-x-10">
+      {reasons.map((wyroznik) => (
+        <li class="border-t border-line py-5 lg:pt-6">
+          <h3 class="t-h3">{typo(wyroznik.name)}</h3>
+          <p class="mt-2 max-w-[44rem]">{typo(wyroznik.text)}</p>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
-
-<style>
-  /* Kartka dokumentu: jasny papier, lekki obrót, miękki cień. */
-  .kartka {
-    max-width: 23.5rem;
-    background-color: #eef1f7;
-    color: #1b2a57;
-    transform: rotate(1.4deg);
-    box-shadow: 0 18px 45px rgb(2 6 20 / 0.45);
-    padding: 1.8rem 1.5rem 1.4rem;
-  }
-
-  /* Trzy cienkie linie jak na druku, różnej długości. */
-  .kartka-linia {
-    height: 1px;
-    background-color: #b9c2d8;
-  }
-
-  .kartka-linia + .kartka-linia {
-    margin-top: 1.5rem;
-  }
-
-  /* Podpis "Wykonał:" domyka kartkę po usunięciu pieczątki (bez dziury). */
-  .kartka-podpis {
-    margin-top: 2.4rem;
-    font-size: 0.9rem;
-    color: #5a6a94;
-  }
-</style>

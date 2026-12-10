@@ -44,6 +44,12 @@
     line-height: 1.6;
   }
 
+  /* Ładniejsze łamanie akapitów (Etap 6, SPEC 4.3). */
+  p,
+  dd {
+    text-wrap: pretty;
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-wire);
     outline-offset: 2px;
@@ -96,6 +102,7 @@
     font-stretch: 112%;
     font-weight: 700;
     font-size: clamp(1.2rem, 1.08rem + 0.5vw, 1.45rem);
+    text-wrap: balance;
     color: var(--color-ink);
   }
 
@@ -214,6 +221,11 @@
 
   .skip-link:focus-visible {
     transform: none;
+  }
+
+  /* Adresy e-mail i www nigdy nie łamią się w środku (Etap 6, SPEC 4.3). */
+  .nierozrywalny {
+    white-space: nowrap;
   }
 
   /* ===== Przewód w lewym marginesie (SPEC 5.12) =====

@@ -1,13 +1,17 @@
 ---
 // Hero jako arkusz rysunku technicznego (SPEC 5.2): siatka, ramka, tabelka rysunkowa.
+// Teksty widoczne przechodzą przez typo() (twarde spacje, SPEC 4.3);
+// komórka wykonawcy przez typoWaski(), bo w ciasnej tabelce wolno złamać
+// tylko przed nazwiskiem.
+import { typo, typoWaski } from '../lib/typo';
 import { site } from '../data/site';
 
 const tabelka = [
-  { etykieta: 'Wykonawca', wartosc: 'mgr inż. Ireneusz Bykowski' },
-  { etykieta: 'Zakres', wartosc: 'Instalacje, serwis maszyn, wsparcie B2B' },
-  { etykieta: 'Uprawnienia', wartosc: 'SEP G1, do 1 kV' },
-  { etykieta: 'Teren', wartosc: 'Tomaszów Mazowiecki i okolice' },
-  { etykieta: 'Telefon', wartosc: site.phone },
+  { etykieta: 'Wykonawca', wartosc: typoWaski('mgr inż. Ireneusz Bykowski') },
+  { etykieta: 'Zakres', wartosc: typo('Instalacje, serwis maszyn, wsparcie B2B') },
+  { etykieta: 'Uprawnienia', wartosc: typo('SEP G1, do 1 kV') },
+  { etykieta: 'Teren', wartosc: typo('Tomaszów Mazowiecki i okolice') },
+  { etykieta: 'Telefon', wartosc: typo(site.phone) },
 ];
 ---
 
@@ -25,17 +29,16 @@ const tabelka = [
       <h1 class="t-h1">
         <span class="block">Elektryk</span>
         <span class="block">automatyk</span>
-        <span class="hero-dopisek mt-3 block">Tomaszów Mazowiecki i okolice</span>
+        <span class="hero-dopisek mt-3 block">{typo('Tomaszów Mazowiecki i okolice')}</span>
       </h1>
 
       <div class="lg:flex lg:items-end lg:justify-between lg:gap-10">
         <div class="lg:min-w-0 lg:flex-1">
           <p class="t-lead mt-7">
-            Usługi elektryczne dla domów i firm oraz wsparcie techniczne dla przemysłu: instalacje,
-            serwis maszyn, szafy sterownicze.
+            {typo('Usługi elektryczne dla domów i firm oraz wsparcie techniczne dla przemysłu: instalacje, serwis maszyn, szafy sterownicze.')}
           </p>
           <div id="hero-cta" class="mt-9 flex flex-col gap-3 sm:flex-row lg:mt-7">
-            <a href={'tel:' + site.phoneE164} class="btn btn-faza w-full sm:w-auto">Zadzwoń teraz: {site.phone}</a>
+            <a href={'tel:' + site.phoneE164} class="btn btn-faza w-full sm:w-auto">Zadzwoń teraz: {typo(site.phone)}</a>
             <a href="#kontakt" class="btn btn-ghost w-full sm:w-auto">Wyślij zapytanie</a>
           </div>
         </div>

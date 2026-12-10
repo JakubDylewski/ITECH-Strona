@@ -1,6 +1,7 @@
 ---
 // Współpraca (SPEC 5.6): cztery kroki z dużymi czerwonymi cyframi.
 // Desktop: cztery kolumny pod wspólną linią 2 px z niebieskimi punktami.
+import { typo } from '../lib/typo';
 import { steps } from '../data/site';
 ---
 
@@ -12,8 +13,8 @@ import { steps } from '../data/site';
         <li class="krok">
           <span class="krok-cyfra">{i + 1}</span>
           <div>
-            <h3 class="t-h3">{krok.name}</h3>
-            <p class="mt-2.5">{krok.text}</p>
+            <h3 class="t-h3">{typo(krok.name)}</h3>
+            <p class="mt-2.5">{typo(krok.text)}</p>
           </div>
         </li>
       ))}

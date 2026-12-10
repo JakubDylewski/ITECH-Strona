@@ -1,6 +1,7 @@
 ---
 // Kontakt (SPEC 5.9) z formularzem Web3Forms (SPEC 8).
 // Bez JS formularz wysyła się zwykłym POST; z JS pokazuje komunikat w role="status".
+import { typo } from '../lib/typo';
 import { site } from '../data/site';
 
 const tematy = [
@@ -19,19 +20,18 @@ const tematy = [
     <div>
       <h2 class="t-h2">Zadzwoń albo opisz zlecenie</h2>
       <p class="t-lead mt-6">
-        Najszybciej przez telefon. Jeśli wygodniej napisać, wystarczy kilka zdań w formularzu, a
-        oddzwonię.
+        {typo('Najszybciej przez telefon. Jeśli wygodniej napisać, wystarczy kilka zdań w formularzu, a oddzwonię.')}
       </p>
       <p class="mt-9">
-        <a href={'tel:' + site.phoneE164} class="t-tel">{site.phone}</a>
+        <a href={'tel:' + site.phoneE164} class="t-tel">{typo(site.phone)}</a>
       </p>
       <p class="mt-5">
         <a href={'mailto:' + site.email} class="kontakt-mail">{site.email}</a>
       </p>
       <p class="mt-8 text-ink-2">
-        {site.legalName}<br />
-        {site.street}, {site.postalCode} {site.city}<br />
-        NIP {site.nip}
+        {typo(site.legalName)}<br />
+        {typo(`${site.street}, ${site.postalCode} ${site.city}`)}<br />
+        {typo(`NIP ${site.nip}`)}
       </p>
     </div>
 
@@ -43,7 +43,7 @@ const tematy = [
 
       <div class="grid gap-5">
         <div>
-          <label for="pole-name" class="mb-1.5 block font-semibold text-ink">Imię i nazwisko lub firma</label>
+          <label for="pole-name" class="mb-1.5 block font-semibold text-ink">{typo('Imię i nazwisko lub firma')}</label>
           <input id="pole-name" name="name" type="text" required autocomplete="name" class="field" />
         </div>
         <div>
@@ -75,7 +75,7 @@ const tematy = [
       <button type="submit" class="btn btn-faza mt-7 w-full sm:w-auto">Wyślij zapytanie</button>
 
       <p class="mt-4 text-[0.95rem] text-ink-3">
-        Dane z formularza służą wyłącznie do odpowiedzi na zapytanie.
+        {typo('Dane z formularza służą wyłącznie do odpowiedzi na zapytanie.')}
         <a href="/polityka-prywatnosci/" class="link">Polityka prywatności</a>
       </p>
 
@@ -85,8 +85,10 @@ const tematy = [
 </section>
 
 <style>
-  /* Adres e-mail pod numerem (SPEC 5.9): weight 600, wire-soft, podkreślenie 1 px. */
+  /* Adres e-mail pod numerem (SPEC 5.9): weight 600, wire-soft, podkreślenie
+     1 px; nigdy nie łamie się w środku (SPEC 4.3). */
   .kontakt-mail {
+    white-space: nowrap;
     font-weight: 600;
     color: var(--color-wire-soft);
     text-decoration: underline;
