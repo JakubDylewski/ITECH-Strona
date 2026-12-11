@@ -1,8 +1,9 @@
 ---
 // O firmie (SPEC 5.5): dwie kolumny — po lewej nagłówek, wstęp i trzy
 // wyróżniki, po prawej grafika od klienta (Etap 6b, zamiast dawnego arkusza
-// papieru). Telefon i tablet: grafika na pełną szerokość treści, między
-// wstępem a wyróżnikami. Teksty widoczne przez typo() (SPEC 4.3).
+// papieru; od 6c wtopiona w tło maską i poświatą, bez ramki). Telefon
+// i tablet: grafika na pełną szerokość treści, między wstępem a wyróżnikami.
+// Teksty widoczne przez typo() (SPEC 4.3).
 import { Image } from 'astro:assets';
 import oFirmie from '../assets/o-firmie.jpg';
 import { typo } from '../lib/typo';
@@ -16,16 +17,16 @@ import { reasons } from '../data/site';
       <p class="t-lead">
         {typo('ITECH to działalność, którą prowadzę osobiście: mgr inż. Ireneusz Bykowski, elektryk automatyk z Tomaszowa Mazowieckiego.')}
       </p>
-      <div class="mt-10 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:self-start">
+      <div class="grafika mt-10 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:self-start">
         <Image
           src={oFirmie}
           alt="Mierniki, zasilacz i torba z narzędziami elektryka na tle rozdzielnicy – ITECH"
           format="webp"
-          widths={[480, 720, 1080, 1600]}
-          sizes="(min-width: 1224px) 33rem, (min-width: 1024px) 45vw, calc(100vw - 2.5rem)"
+          widths={[480, 720, 1080, 1309]}
+          sizes="(min-width: 1224px) 36rem, (min-width: 1024px) 49vw, calc(109vw - 2.72rem)"
           loading="lazy"
           decoding="async"
-          class="h-auto w-full border border-line-strong"
+          class="h-auto w-full"
         />
       </div>
       <ul class="mt-10 list-none lg:col-start-1 lg:mt-9">
@@ -39,3 +40,45 @@ import { reasons } from '../data/site';
     </div>
   </div>
 </section>
+
+<style>
+  /* Wtopienie grafiki w tło (poprawka 6c): bez ramki, krawędzie wygaszone
+     maską, pod spodem poświata. Sekcja przycina poziomy nadmiar poświaty
+     i powiększenia, żeby nie było poziomego przewijania. */
+  section {
+    overflow-x: clip;
+  }
+
+  .grafika {
+    position: relative;
+  }
+
+  /* Poświata pod obrazem: większa od niego, bez filter: blur i bez animacji. */
+  .grafika::before {
+    content: '';
+    position: absolute;
+    inset: -22% -18%;
+    background: radial-gradient(
+      closest-side,
+      rgba(64, 124, 255, 0.5) 0%,
+      rgba(40, 90, 240, 0.22) 55%,
+      rgba(20, 50, 200, 0) 100%
+    );
+  }
+
+  /* Maska wygasza wszystkie cztery boki; skala 1.09 oddaje miejsce zjedzone
+     przez wygaszenie (widoczna część zajmuje tyle, co przed 6c), a układ
+     kolumn zostaje bez zmian, bo transform nie zmienia pudełka. */
+  .grafika :global(img) {
+    position: relative;
+    transform: scale(1.09);
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0, #000 13%, #000 87%, transparent 100%),
+      linear-gradient(to bottom, transparent 0, #000 15%, #000 85%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent 0, #000 13%, #000 87%, transparent 100%),
+      linear-gradient(to bottom, transparent 0, #000 15%, #000 85%, transparent 100%);
+    mask-composite: intersect;
+  }
+</style>
