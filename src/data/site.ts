@@ -4,9 +4,9 @@
 // Treści usług i wyróżników pochodzą od klienta (30.11.2026), patrz SPEC.md sekcja 14.
 
 export const site = {
-  // false = strona ma "noindex" (etap podglądu dla klienta).
-  // Zmień na true dopiero w dniu startu na docelowej domenie.
-  indexable: false,
+  // Jedna flaga steruje meta robots (Base.astro) i robots.txt (robots.txt.ts).
+  // false = "noindex, nofollow" + Disallow (etap podglądu), true = "index, follow" + Allow.
+  indexable: true,
 
   // Klucz formularza z web3forms.com (generowany na adres e-mail klienta).
   web3formsKey: 'd1cc91e0-240c-412e-b2f5-79d4dbe4b5f9',
